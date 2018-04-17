@@ -29,31 +29,33 @@ The following fields are coupled in this prototype:
 | sea surface salinity         |                   |           |
 | surface velocity (2 comps)   |                   |           |
 
-In CMEPS, the atmosphere/ocean fluxes are computed in the Mediator in the `med_phases_atmocn_flux` method and then passed to the atmosphere and ocean models for use.
+In CMEPS, the atmosphere/ocean fluxes are computed in the Mediator in the `med_phases_atmocn_flux` method and then passed to the atmosphere and ocean models.
 
 
 ## Discussion and Limitations
 
-An effort to introduce a version of MOM6 with a NUOPC cap to couple into CMEPS was undertaken over the last couple months.  Several versions of the MOM6 model were available as a starting point,
+### Initial components
 
-A version of MOM6 coupled in NEMS with a NUOPC cap existed.  This model ran coupled with an atmosphere and ice model through the NEMS mediator.
-An initial version of the Community Earth System Model 2 (CESM2) with MOM6 using the Model Coupling Toolkit (MCT) coupler and MCT coupling infrastructure existed within the CESM project.  The MOM6 MCT cap is fairly unique in this implementation and leverages some custom modifications to the top level MOM6 code.
-An early version of CESM2 based on the CMEPS coupling infrastructure was available.  This infrastructure does not fully validate against the MCT version yet.  So far it has been used to couple data, dead, and a limited number of active models together, but never a prognostic ocean model.
+At the start, two versions of the MOM6 model were available in different coupled configurations and an early version of CMEPS.  Specifically, this included:
 
-After some prototyping, it was decided to try to create an initial demonstration of  a coupled datm-dice-drof-MOM6 model leveraging the CMEPS coupling infrastructure in CESM2, the MOM6 model version from the CESM2 coupled MCT configuration but not using the customized top level MOM6 code, and the MOM6 NUOPC cap from NEMS.  The goal was to demonstrate the ability to couple MOM6 to CMEPS using the NEMS NUOPC cap as much as possible.  It would also provide a first step in understanding the mediator and cap differences between the CESM2 and NEMS approaches. 
+* *A version of MOM6 coupled in NEMS with a NUOPC cap* - This model runs coupled with an atmosphere and ice model through the NEMS mediator.
+* *An initial version of the Community Earth System Model 2 (CESM2) with MOM6 using the Model Coupling Toolkit (MCT) coupling infrastructure* - The MOM6 MCT cap is fairly unique in this implementation and leverages some custom modifications to the top level MOM6 code.
+* *An early version of CESM2 based on the CMEPS coupling infrastructure* - This infrastructure does not fully validate against the MCT version yet.  So far it has been used to couple data, dead, and a limited number of active models together, but never a prognostic ocean model.
 
-There were a number of challenges in developing the system.  First, the CMEPS mediator operates with ESMF_Mesh datatypes as the grid representation internally while MOM6 advertises its grid on the ESMF_Grid datatype.  Some work was done to support the transfer of grids to the CMEPS mediator with conversion of the grid to mesh internally within CMEPS.  The initialization and connectors were validated for this step and this is now a basic feature supported in CMEPS.
+After some prototyping, it was decided to try to create an initial demonstration of  a coupled datm-dice-drof-MOM6 model leveraging the CMEPS coupling infrastructure in CESM2, the MOM6 model version from the CESM2 coupled MCT configuration (without using the customized top level MOM6 code), and the MOM6 NUOPC cap from NEMS.  The goal was to demonstrate the ability to couple MOM6 to CMEPS using the NEMS NUOPC cap as much as possible.  It would also provide a first step in understanding the mediator and cap differences between the CESM2 and NEMS approaches. 
 
-Another hurdle that had to be cleared was getting the CMEPS mediator implementation updated to the point where reasonable coupling fields could be passed to a prognostic ocean model.  Finally, the MOM6 cap needed some modifications to support coupling with CMEPS.
+### Mediator updates
+CMEPS uses `ESMF_Mesh` as the internal grid representation while the MOM6 cap advertises its fields using the `ESMF_Grid` data type.  To address this, a new capability was added into CMEPS that converts a transferred `ESMF_Grid` into an `ESMF_Mesh`.  This is now a basic feature supported in CMEPS.
 
-As currently implemented, the following modification were made to the NEMS MOM6 NUOPC cap to be used with CMEPS,
+Additionally, the the atmosphere-ocean flux calculation was verified in the mediator and a new `prep_ocn` mediator method was introduced to generate merged and computed fields to pass to the ocean.
 
-the CMEPS "shared" coupled field lists and infrastructure were used to build a fldList datatype and to advertise and realize the coupling fields in the cap.
-memory for the coupling fields in ESMF import and export States was allocated explicitly WITHOUT pointers to MOM6 memory.  This was done for several reasons
-the coupling fields provided and required in MOM6 do not match up 1:1 with the coupling fields in CMEPS.  It is probably a bad idea to mix pointers and non-pointer memory in the ESMF States as this may introduce some confusion.
-several coupling fields need to be transformed, such as having rotations done or signs changed.  In the MOM6 NEMS cap, this is done "in memory" with the pointers.  This introduces confusion because the import and export fields and the internal memory are then defined in  fundamentally different ways yet they use the same memory locations.
-import and export methods were introduced to copy data from/to ESMF import/export States to the ice_ocean_boundary datatype in MOM6.  Indexing in MOM6 is complex and the "proper" way to index needs to be explored further.
-a dataInitialization method was added to support more complex initialization sequencing in CESM2.  The datainitialize method was not fully validated and coupled fields were ignored for the first 2 coupling periods of the run.
-a MOM6 method was used to allocate memory in the ice_ocean_boundary datatype.  This could be used in NEMS as well.
-support for vector rotation was turned off as the implementation was problematic.
-four downward shortwave fields were introduced in the CMEPS coupling field list for MOM6.  In CESM2, normally just the net shortwave is passed.
+### Cap updates
+The MOM6 cap required modifications to support coupling with CMEPS. The following modification were made to the NEMS MOM6 NUOPC cap:
+
+* The CMEPS shared coupled field infrastructure was used to build the internal field list and to advertise and realize the coupling fields in the cap.  This approach will not be used long term as it introduces a dependency on CMEPS shared functions, which may not be needed or available in all coupled systems.
+* Memory for the coupling fields in ESMF import and export States was allocated explicitly *without* pointers to MOM6 allocated memory.  This was done because (1) the coupling fields provided and required in MOM6 do not match up one-to-one with the coupling fields in CMEPS, and (2) some fields require transformations (such as vector rotation and sign change) and those transformations should not be applied directly to fields inside MOM6 internal memory.
+* Import and export methods were introduced to copy data from/to ESMF import/export States to the ice_ocean_boundary datatype in MOM6.  Field indexing in MOM6 is complex and the cleanest way to index fields needs to be explored further.
+* A `DataInitialization` method was added to support more complex initialization sequencing in CESM2.  The `DataInitialize` method was not fully validated and coupled fields were ignored for the first 2 coupling periods of the run.
+* A MOM6 method was used to allocate memory in the `ice_ocean_boundary` datatype.  
+* Support for vector rotation was turned off as the implementation was problematic.
+* Four downward shortwave fields were introduced in the CMEPS coupling field list for MOM6.  In CESM2, normally just the net shortwave is passed.
