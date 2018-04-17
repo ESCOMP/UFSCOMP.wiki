@@ -1,11 +1,48 @@
 ## Description
 
-In this milestone the Modular Ocean Model 6 (MOM6) was coupled to a data atmosphere (datm), data ice (dice) and data runoff (drof) models using the Community Mediator for Earth Prediction Systems (CMEPS). A goal of the milestone was to use versions of MOM6 and its National Unified Operational Prediction Capability (NUOPC) cap that are as close as possible to the version used for coupling MOM6 within the NOAA Environmental Modeling System (NEMS). CMEPS was based on the NEMS mediator, and shares with it a similar explicit coupling approach.
+In this milestone the [Modular Ocean Model 6 (MOM6)](https://github.com/NOAA-GFDL/MOM6) was coupled to data atmosphere (datm), data ice (dice) and data runoff (drof) models using the Community Mediator for Earth Prediction Systems (CMEPS). A goal of the milestone was to use versions of MOM6 and its [National Unified Operational Prediction Capability (NUOPC)](https://www.earthsystemcog.org/projects/nuopc/) cap that are as close as possible to the version used for coupling MOM6 within the [NOAA Environmental Modeling System (NEMS)](https://vlab.ncep.noaa.gov/web/environmental-modeling-center/nems1). CMEPS is based on the NEMS Mediator, which has been previously validated for a seasonal coupled application including active atmosphere, ocean, and ice components.  The NEMS Mediator and CMEPS share an explicit coupling approach.
 
-MOM6 is running with a global 1 degree grid (gx1). The data atmosphere model is part of the [Common Infrastructure for Modeling the Earth (CIME)](https://github.com/esmci/cime) toolset. In addition, the CIME case control system and workflow are used for running this coupled system. This milestone begins a process of generalizing the MOM6 cap and CMEPS so that they can be shared between the CESM project and the NEMS-based system at the National Weather Service.
+MOM6 is running with a global 1 degree grid (gx1). The data atmosphere, ice, and runoff models are part of the [Common Infrastructure for Modeling the Earth (CIME)](https://github.com/esmci/cime) toolset. The data components are not prognostic, but instead read coupling fields from file. In addition, the CIME case control system and workflow are used for running this coupled system. This milestone begins a process of generalizing the MOM6 cap and CMEPS so that they can be shared between the CESM project and the NEMS-based system at the National Weather Service.
 
-The following fields are coupled in this prototype:  
+### Run Sequence
+```
+runSeq::
+      @1800   #ocean coupling step
+	  MED med_phases_prep_ocn
+	  MED med_connectors_prep_med2ocn
+	  MED -> OCN :remapMethod=redist
+	  OCN
+	  @1800   # atmosphere coupling step
+            MED med_phases_prep_ice
+            MED med_connectors_prep_med2ice
+            MED -> ICE :remapMethod=redist
+            MED med_phases_prep_rof
+            MED med_connectors_prep_med2rof
+            MED -> ROF :remapMethod=redist
+            ICE
+            ROF
+            ROF -> MED :remapMethod=redist
+            MED med_connectors_post_rof2med
+            ICE -> MED :remapMethod=redist
+            MED med_connectors_post_ice2med
+            MED med_fraction_set
+	    MED med_phases_atmocn_flux
+	    MED med_phases_atmocn_ocnalb
+            MED med_phases_prep_atm
+            MED med_connectors_prep_med2atm
+            MED -> ATM :remapMethod=redist
+            ATM
+            ATM -> MED :remapMethod=redist
+            MED med_connectors_post_atm2med
+            MED med_phases_accum_fast
+	  @
+  	  OCN -> MED :remapMethod=redist
+	  MED med_connectors_post_ocn2med
+      @
+::
+```
 
+### Coupling Fields 
 **Mediator to MOM6**
 
 | Coupled Field                |  Standard Name    |   Units   |
@@ -29,7 +66,23 @@ The following fields are coupled in this prototype:
 | sea surface salinity         |                   |           |
 | surface velocity (2 comps)   |                   |           |
 
-In CMEPS, the atmosphere/ocean fluxes are computed in the Mediator in the `med_phases_atmocn_flux` method and then passed to the atmosphere and ocean models.
+## Validation
+
+A full scientific validation was not performed on this limited system. However, 5-day runs of the coupled system show that (1) the ocean state changes dynamically over time as expected when coupled forcings from the data models are turned on, (2) turning off the coupled forcings changes the ocean state compared to the coupled run, and (3) seven fields exported from the Mediator and two fields exported from the MOM6 cap are physically reasonable under visual inspection.
+
+The plotted fields are on the "gx1" global one degree ocean grid and are generated in the MOM6 cap.  Per the run sequence above, the ocean model was forced every 30 minutes by data from the data atmosphere, ice, and runoff models, although the prototype does not take advantage of all potential coupled field exchanges.  
+
+
+The first 7 figures are all import fields coupled from the mediator to MOM6 and include
+atmosphere sea level pressure
+sea ice fraction
+visible diffuse downward shortwave (one of the four downward components)
+rain flux
+snow flux
+sensible heat flux
+evaporation
+These fields are shown to demonstrate "reasonableness" in the coupling.
+
 
 
 ## Discussion and Limitations
@@ -38,19 +91,19 @@ In CMEPS, the atmosphere/ocean fluxes are computed in the Mediator in the `med_p
 
 At the start, two versions of the MOM6 model were available in different coupled configurations and an early version of CMEPS.  Specifically, this included:
 
-* *A version of MOM6 coupled in NEMS with a NUOPC cap* - This model runs coupled with an atmosphere and ice model through the NEMS mediator.
+* *A version of MOM6 coupled in NEMS with a NUOPC cap* - This model runs coupled with an atmosphere and ice model through the NEMS Mediator.
 * *An initial version of the Community Earth System Model 2 (CESM2) with MOM6 using the Model Coupling Toolkit (MCT) coupling infrastructure* - The MOM6 MCT cap is fairly unique in this implementation and leverages some custom modifications to the top level MOM6 code.
 * *An early version of CESM2 based on the CMEPS coupling infrastructure* - This infrastructure does not fully validate against the MCT version yet.  So far it has been used to couple data, dead, and a limited number of active models together, but never a prognostic ocean model.
 
-After some prototyping, it was decided to try to create an initial demonstration of  a coupled datm-dice-drof-MOM6 model leveraging the CMEPS coupling infrastructure in CESM2, the MOM6 model version from the CESM2 coupled MCT configuration (without using the customized top level MOM6 code), and the MOM6 NUOPC cap from NEMS.  The goal was to demonstrate the ability to couple MOM6 to CMEPS using the NEMS NUOPC cap as much as possible.  It would also provide a first step in understanding the mediator and cap differences between the CESM2 and NEMS approaches. 
+This initial demonstration of a coupled DATM-DICE-DROF-MOM6 model uses the CMEPS coupling infrastructure in CESM2, the MOM6 model version from the CESM2 coupled MCT configuration (but without using the customized top level MOM6 code), and the MOM6 NUOPC cap from NEMS, with modifications. A goal was to demonstrate the ability to couple MOM6 to CMEPS using the NEMS NUOPC cap as much as possible. It would also provide a first step in understanding the mediator and cap differences between the CESM2 and NEMS approaches. 
 
 ### Mediator updates
 CMEPS uses `ESMF_Mesh` as the internal grid representation while the MOM6 cap advertises its fields using the `ESMF_Grid` data type.  To address this, a new capability was added into CMEPS that converts a transferred `ESMF_Grid` into an `ESMF_Mesh`.  This is now a basic feature supported in CMEPS.
 
-Additionally, the the atmosphere-ocean flux calculation was verified in the mediator and a new `prep_ocn` mediator method was introduced to generate merged and computed fields to pass to the ocean.
+The atmosphere-ocean fluxes are computed in the `med_phases_atmocn_flux` Mediator phase and then passed to the atmosphere and ocean models. For this milestone, these flux calculations were verified and a new `prep_ocn` mediator method was introduced to generate merged and computed fields to pass to the ocean.
 
 ### Cap updates
-The MOM6 cap required modifications to support coupling with CMEPS. The following modification were made to the NEMS MOM6 NUOPC cap:
+The MOM6 NUOPC cap required modifications to support coupling with CMEPS:
 
 * The CMEPS shared coupled field infrastructure was used to build the internal field list and to advertise and realize the coupling fields in the cap.  This approach will not be used long term as it introduces a dependency on CMEPS shared functions, which may not be needed or available in all coupled systems.
 * Memory for the coupling fields in ESMF import and export States was allocated explicitly *without* pointers to MOM6 allocated memory.  This was done because (1) the coupling fields provided and required in MOM6 do not match up one-to-one with the coupling fields in CMEPS, and (2) some fields require transformations (such as vector rotation and sign change) and those transformations should not be applied directly to fields inside MOM6 internal memory.
