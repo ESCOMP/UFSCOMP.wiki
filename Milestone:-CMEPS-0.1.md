@@ -87,6 +87,7 @@ sensible heat flux
 evaporation
 
 ![atmosphere sea level pressure](images/cmeps_v0.1/pslv.gif)
+<img src="images/cmeps_v0.1/pslv.gif" width="200">
 
 
 ### MOM6 Export Fields (to Mediator)
