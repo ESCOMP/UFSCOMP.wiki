@@ -68,10 +68,11 @@ runSeq::
 
 ## Validation
 
-A full scientific validation was not performed on this limited system. However, 5-day runs of the coupled system show that (1) the ocean state changes dynamically over time as expected when coupled forcings from the data models are turned on, (2) turning off the coupled forcings changes the ocean state compared to the coupled run, and (3) seven fields exported from the Mediator and two fields exported from the MOM6 cap are physically reasonable under visual inspection.
+A full scientific validation was not performed on this limited system. However, 5-day runs of the coupled system show that (1) the ocean state changes dynamically over time as expected when coupled forcings from the data models are turned on, (2) turning off the coupled forcings changes the ocean state compared to the coupled run, and (3) seven fields imported to the MOM6 cap and two fields exported from the cap are physically reasonable under visual inspection.
 
 The plotted fields are on the "gx1" global one degree ocean grid and are generated in the MOM6 cap.  Per the run sequence above, the ocean model was forced every 30 minutes by data from the data atmosphere, ice, and runoff models, although the prototype does not take advantage of all potential coupled field exchanges.  
 
+### MOM6 Import Fields (from Mediator)
 
 The first 7 figures are all import fields coupled from the mediator to MOM6 and include
 atmosphere sea level pressure
@@ -81,7 +82,11 @@ rain flux
 snow flux
 sensible heat flux
 evaporation
-These fields are shown to demonstrate "reasonableness" in the coupling.
+
+### MOM6 Export Fields (to Mediator)
+
+The next two fields are MOM6 model exports and include the sea surface temperature and the sea surface salinity, again to show "reasonableness" in the model demonstration.
+
 
 
 
@@ -112,3 +117,13 @@ The MOM6 NUOPC cap required modifications to support coupling with CMEPS:
 * A MOM6 method was used to allocate memory in the `ice_ocean_boundary` datatype.  
 * Support for vector rotation was turned off as the implementation was problematic.
 * Four downward shortwave fields were introduced in the CMEPS coupling field list for MOM6.  In CESM2, normally just the net shortwave is passed.
+
+### Limitations and next steps
+
+This coupled system is an initial prototype. A number of limitations that must be addressed before a full scientific validation can be performed and before the implementation is fully generalized.  Some outstanding tasks known at this time include:
+* Reconcile differences between the MOM6 MCT-based cap and NUOPC-based cap. This includes issues such as scalar coupling, restart and initialization sequencing, albedo consistency, and use of coupling fields.  Work may be required in the top level MOM6 code to support requirements of both NEMS and CESM models.
+* Generalize the MOM6 NUOPC cap for use in both CMEPS and NEMS.  There are some fundamental differences in approaches such as cap allocation of memory versus pointers into MOM6 memory, how coupling fields are defined, use of MOM6 datatypes in the cap, and initialization sequencing.
+* Provide an ability to couple alternative sets of coupling fields through the Mediator and to respond at run-time to varied coupled configurations.
+
+A longer term goal is for the MOM6 cap to seamlessly move between relatively arbitrary coupled systems without requiring code changes. NUOPC provides the coupling data structures and protocols for this to happen, but there needs to be a broader understanding of the requirements for models, caps, and mediators in order to support that. And then those requirements need to be translated to simpler and more general implementations in all aspects of model coupling development.
+
