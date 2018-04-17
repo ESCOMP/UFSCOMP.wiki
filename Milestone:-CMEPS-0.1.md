@@ -130,3 +130,33 @@ This coupled system is an initial prototype. A number of limitations that must b
 
 A longer term goal is for the MOM6 cap to seamlessly move between relatively arbitrary coupled systems without requiring code changes. NUOPC provides the coupling data structures and protocols for this to happen, but there needs to be a broader understanding of the requirements for models, caps, and mediators in order to support that. And then those requirements need to be translated to simpler and more general implementations in all aspects of model coupling development.
 
+## Download, Build and Run
+
+```
+# Clone UFSCOMP
+$ git clone https://github.com/ESCOMP/UFSCOMP.git
+$ cd UFSCOMP
+$ git checkout cmeps_v0.1
+
+# Check out externals including MOM6 and CIME
+$ ./manage_externals/checkout_externals
+
+# Create new case and build
+$ cd cime/scripts
+$ ./create_newcase --case testmom_nuopc --compset 2000_DATM%NYF_SLND_DICE%SSMI_MOM6_DROF%NYF_SGLC_SWAV --res T62_g16 --run-unsupported --driver nuopc --walltime 00:30
+# NOTE: On Theia, walltime should be 01:00
+
+$ cd testmom_nuopc
+$ ./xmlchange --id DOUT_S --val FALSE  # turn off short term archiving
+$ ./xmlchange --id INFO_DBUG --val 2   # turn on debug output
+$ ./case.setup
+$ ./case.build
+
+# Submit the run
+# On Theia only:
+$ ./xmlchange --id JOB_QUEUE --val batch    # debug queue limited to 30 min
+
+$ ./case.submit
+
+$ ./xmlquery RUNDIR   # Output will be in RUNDIR
+```
