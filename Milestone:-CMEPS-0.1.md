@@ -43,20 +43,20 @@ runSeq::
 ### Coupling Fields 
 **Mediator to MOM6**
 
-| Coupled Field                |  Standard Name                    |   Units  |
-| -----------------------------|-----------------------------------|----------|
-| evaporation (latent heat flux) | surface_upward_latent_heat_flux | W m-2    |
-| longwave heat flux           | downwelling_longwave_flux         | W m-2    |
-| longwave heat flux           | surface_net_upward_longwave_flux  | W m-2    |
+| Coupled Field                |  Standard Name                    |   Units    |
+| -----------------------------|-----------------------------------|------------|
+| evaporation                  | water_evaporation_flux            | kg m-2 s-1 |
+| longwave heat flux           | downwelling_longwave_flux         | W m-2      |
+| longwave heat flux           | surface_net_upward_longwave_flux  | W m-2      |
 | rain                         | rainfall_flux                     | kg m-2 s-1 |
-| sensible heat flux           | surface_upward_sensible_heat_flux | W m-2    |
+| sensible heat flux           | surface_upward_sensible_heat_flux | W m-2      |
 | shortwave heat flux          | surface_downward_diffuse_shortwave_flux_due_to_near_infrared_radiation | W m-2 |
 | shortwave heat flux          | surface_downward_diffuse_shortwave_flux_due_to_visible_radiation       | W m-2 |
 | shortwave heat flux          | surface_downward_direct_shortwave_flux_due_to_near_infrared_radiation  | W m-2 |
 | shortwave heat flux          | surface_downward_direct_shortwave_flux_due_to_visible_radiation        | W m-2 |
 | snow                         | surface_snow_melt_flux            | kg m-2 s-1 | 
-| wind stress (zonal)          | surface_downward_eastward_stress  | N m-2    |
-| wind stress (meridional)     | surface_downward_northward_stress | N m-2    |
+| wind stress (zonal)          | surface_downward_eastward_stress  | N m-2      |
+| wind stress (meridional)     | surface_downward_northward_stress | N m-2      |
 
 
 **MOM6 to Mediator**
@@ -85,6 +85,9 @@ rain flux
 snow flux
 sensible heat flux
 evaporation
+
+![atmosphere sea level pressure](images/cmeps_v0.1/pslv.gif)
+
 
 ### MOM6 Export Fields (to Mediator)
 
