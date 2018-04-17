@@ -1,6 +1,6 @@
 ## Description
 
-In this milestone the [Modular Ocean Model 6 (MOM6)](https://github.com/NOAA-GFDL/MOM6) was coupled to data atmosphere (datm), data ice (dice) and data runoff (drof) models using the Community Mediator for Earth Prediction Systems (CMEPS). A goal of the milestone was to use versions of MOM6 and its [National Unified Operational Prediction Capability (NUOPC)](https://www.earthsystemcog.org/projects/nuopc/) cap that are as close as possible to the version used for coupling MOM6 within the [NOAA Environmental Modeling System (NEMS)](https://vlab.ncep.noaa.gov/web/environmental-modeling-center/nems1). CMEPS is based on the NEMS Mediator, which has been previously validated for a seasonal coupled application including active atmosphere, ocean, and ice components.  The NEMS Mediator and CMEPS share an explicit coupling approach.
+In this milestone the [Modular Ocean Model 6 (MOM6)](https://github.com/NOAA-GFDL/MOM6) was coupled to data atmosphere (DATM), data ice (DICE) and data runoff (DROF) models using the Community Mediator for Earth Prediction Systems (CMEPS). A goal of the milestone was to use versions of MOM6 and its [National Unified Operational Prediction Capability (NUOPC)](https://www.earthsystemcog.org/projects/nuopc/) cap that are as close as possible to the version used for coupling MOM6 within the [NOAA Environmental Modeling System (NEMS)](https://vlab.ncep.noaa.gov/web/environmental-modeling-center/nems1). CMEPS is based on the NEMS Mediator, which has been previously validated for a seasonal coupled application including active atmosphere, ocean, and ice components.  The NEMS Mediator and CMEPS share an explicit coupling approach.
 
 MOM6 is running with a global 1 degree grid (gx1). The data atmosphere, ice, and runoff models are part of the [Common Infrastructure for Modeling the Earth (CIME)](https://github.com/esmci/cime) toolset. The data components are not prognostic, but instead read coupling fields from file. In addition, the CIME case control system and workflow are used for running this coupled system. This milestone begins a process of generalizing the MOM6 cap and CMEPS so that they can be shared between the CESM project and the NEMS-based system at the National Weather Service.
 
@@ -59,12 +59,13 @@ runSeq::
 
 **MOM6 to Mediator**
 
-| Coupled Field                |  Standard Name    |   Units   |
-| -----------------------------|-------------------|-----------|
-| ocean mask                   |                   |           |
-| sea surface temperature      |                   |           |
-| sea surface salinity         |                   |           |
-| surface velocity (2 comps)   |                   |           |
+| Coupled Field                |  Standard Name              |   Units   |
+| -----------------------------|-----------------------------|-----------|
+| ocean mask                   | sea_surface_mask            | 1         |
+| sea surface temperature      | surface_temperature         | K         |
+| sea surface salinity         | sea_surface_salinity        | g kg-1    |
+| surface velocity (zonal)     | eastward_sea_water_velocity | m s-1     |
+| surface velocity (meridional)| northward_sea_water_velocity| m s-1     |
 
 ## Validation
 
