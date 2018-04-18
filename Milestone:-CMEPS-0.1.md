@@ -76,25 +76,24 @@ A full scientific validation was not performed on this limited system. However, 
 The plotted fields are on the "gx1" global one degree ocean grid and are generated in the MOM6 cap.  Per the run sequence above, the ocean model was forced every 30 minutes by data from the data atmosphere, ice, and runoff models, although the prototype does not take advantage of all potential coupled field exchanges.  
 
 ### MOM6 Import Fields (from Mediator)
-
-The first 7 figures are all import fields coupled from the mediator to MOM6 and include
-atmosphere sea level pressure
-sea ice fraction
-visible diffuse downward shortwave (one of the four downward components)
-rain flux
-snow flux
-sensible heat flux
-evaporation
+Fields received in the MOM6 cap import State from the Mediator.
 
 |   |
 |:-:|
 | <img src="images/cmeps_v0.1/pslv.gif" width="500"> |
 | *Figure 1.a: atmosphere sea level pressure* |
 | <img src="images/cmeps_v0.1/ifrac.gif" width="500"> | 
-| *Figure 1.b: atmosphere sea level pressure* | 
+| *Figure 1.b: sea ice fraction* | 
 | <img src="images/cmeps_v0.1/swvdf.gif" width="500"> | 
 | *Figure 1.c: visible diffuse downward shortwave* | 
-
+| <img src="images/cmeps_v0.1/rain.gif" width="500"> | 
+| *Figure 1.d: rain flux* | 
+| <img src="images/cmeps_v0.1/snow.gif" width="500"> | 
+| *Figure 1.e: snow flux* |
+| <img src="images/cmeps_v0.1/sen.gif" width="500"> | 
+| *Figure 1.f: sensible heat flux* |
+| <img src="images/cmeps_v0.1/evap.gif" width="500"> | 
+| *Figure 1.g: evaporation* |
 
 
 ### MOM6 Export Fields (to Mediator)
