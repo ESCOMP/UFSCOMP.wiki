@@ -111,9 +111,9 @@ Fields exported from the MOM6 cap.
 
 At the start, two versions of the MOM6 model were available in different coupled configurations and an early version of CMEPS.  Specifically, this included:
 
-* *A version of MOM6 coupled in NEMS with a NUOPC cap* - This model runs coupled with an atmosphere and ice model through the NEMS Mediator.
-* *An initial version of the Community Earth System Model 2 (CESM2) with MOM6 using the Model Coupling Toolkit (MCT) coupling infrastructure* - The MOM6 MCT cap is fairly unique in this implementation and leverages some custom modifications to the top level MOM6 code.
-* *An early version of CESM2 based on the CMEPS coupling infrastructure* - This infrastructure does not fully validate against the MCT version yet.  So far it has been used to couple data, dead, and a limited number of active models together, but never a prognostic ocean model.
+* *A version of MOM6 coupled in NEMS with a NUOPC cap:* This model runs coupled with an atmosphere and ice model through the NEMS Mediator.
+* *An initial version of the Community Earth System Model 2 (CESM2) with MOM6 using the Model Coupling Toolkit (MCT) coupling infrastructure:* The MOM6 MCT cap is fairly unique in this implementation and leverages some custom modifications to the top level MOM6 code.
+* *An early version of CESM2 based on the CMEPS coupling infrastructure:* This infrastructure does not fully validate against the MCT version yet.  So far it has been used to couple data, dead, and a limited number of active models together, but never a prognostic ocean model.
 
 This initial demonstration of a coupled DATM-DICE-DROF-MOM6 model uses the CMEPS coupling infrastructure in CESM2, the MOM6 model version from the CESM2 coupled MCT configuration (but without using the customized top level MOM6 code), and the MOM6 NUOPC cap from NEMS, with modifications. A goal was to demonstrate the ability to couple MOM6 to CMEPS using the NEMS NUOPC cap as much as possible. It would also provide a first step in understanding the mediator and cap differences between the CESM2 and NEMS approaches. 
 
