@@ -3,6 +3,7 @@ In this milestone the [Modular Ocean Model 6 (MOM6)](https://github.com/NOAA-GFD
 MOM6 is running with a global 1 degree grid (gx1). The data atmosphere, ice, and runoff models are part of the [Common Infrastructure for Modeling the Earth (CIME)](https://github.com/esmci/cime) toolset. The data components are not prognostic, but instead read coupling fields from file. In addition, the CIME case control system and workflow are used for running this coupled system. This milestone begins a process of generalizing the MOM6 cap and CMEPS so that they can be shared between the CESM project and the NEMS-based system at the National Weather Service.
 
 ### Run Sequence
+The application uses the following run sequence.
 ```
 runSeq::
       @1800   #ocean coupling step
