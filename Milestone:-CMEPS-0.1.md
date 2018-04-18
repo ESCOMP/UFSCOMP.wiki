@@ -95,13 +95,15 @@ Fields received in the MOM6 cap import State from the Mediator.
 | <img src="images/cmeps_v0.1/evap.gif" width="500"> | 
 | *Figure 1.g: evaporation* |
 
-
 ### MOM6 Export Fields (to Mediator)
+Fields exported from the MOM6 cap.
 
-The next two fields are MOM6 model exports and include the sea surface temperature and the sea surface salinity, again to show "reasonableness" in the model demonstration.
-
-
-
+|   |
+|:-:|
+| <img src="images/cmeps_v0.1/sst.gif" width="500"> |
+| *Figure 2.a: sea surface temperature* |
+| <img src="images/cmeps_v0.1/sss.gif" width="500"> | 
+| *Figure 2.b: sea surface salinity* | 
 
 ## Discussion and Limitations
 
