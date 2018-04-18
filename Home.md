@@ -1,1 +1,1 @@
-Welcome to the UFSCOMP wiki!
+Welcome to the wiki for the Unified Forecast System Community Portal (UFSCOMP).  UFSCOMP is an entry point for community members interested in obtaining NOAA's Unified Forecast System (UFS) for their own interests and experimentation.
