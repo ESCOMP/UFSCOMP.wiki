@@ -42,6 +42,8 @@ runSeq::
 ```
 
 ### Coupling Fields 
+The application passes a limited set of coupling fields between MOM6 and the Mediator.
+
 **Mediator to MOM6**
 
 | Coupled Field                |  Standard Name                    |   Units    |
