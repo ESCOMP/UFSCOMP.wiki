@@ -138,7 +138,7 @@ The MOM6 NUOPC cap required modifications to support coupling with CMEPS:
 
 ### Limitations and next steps
 
-This coupled system is an initial prototype. A number of limitations that must be addressed before a full scientific validation can be performed and before the implementation is fully generalized.  Some outstanding tasks known at this time include:
+This coupled system is an initial prototype. A number of limitations must be addressed before a full scientific validation can be performed and before the implementation is fully generalized.  Some outstanding tasks known at this time include:
 * *Reconcile differences between the MOM6 MCT-based cap and NUOPC-based cap.* This includes issues such as scalar coupling, restart and initialization sequencing, albedo consistency, and use of coupling fields.  Work may be required in the top level MOM6 code to support requirements of both NEMS and CESM models.
 * *Generalize the MOM6 NUOPC cap for use in both CMEPS and NEMS.*  There are some fundamental differences in approaches such as cap allocation of memory versus pointers into MOM6 memory, how coupling fields are defined, use of MOM6 data types in the cap, and initialization sequencing.
 * *Provide an ability to couple alternative sets of coupling fields through the Mediator and to respond at run-time to varied coupled configurations.*  This would allow the coupled system to adapt dynamically to ocean model components with different sets of physical fields.
