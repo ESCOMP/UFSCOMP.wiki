@@ -130,9 +130,9 @@ The MOM6 NUOPC cap required modifications to support coupling with CMEPS:
 
 * The CMEPS shared coupled field infrastructure was used to build the internal field list and to advertise and realize the coupling fields in the cap.  This approach will not be used long term as it introduces a dependency on CMEPS shared functions, which may not be needed or available in all coupled systems.
 * Memory for the coupling fields in ESMF import and export States was allocated explicitly *without* pointers to MOM6 allocated memory.  This was done because (1) the coupling fields provided and required in MOM6 do not match up one-to-one with the coupling fields in CMEPS, and (2) some fields require transformations (such as vector rotation and sign change) and those transformations should not be applied directly to fields inside MOM6 internal memory.
-* Import and export methods were introduced to copy data from/to ESMF import/export States to the `ice_ocean_boundary` datatype in MOM6.  Field indexing in MOM6 is complex and the cleanest way to index fields needs to be explored further.
+* Import and export methods were introduced to copy data from/to ESMF import/export States to the `ice_ocean_boundary` data type in MOM6.  Field indexing in MOM6 is complex and the cleanest way to index fields needs to be explored further.
 * A `DataInitialization` method was added to support more complex initialization sequencing in CESM2.  The `DataInitialize` method was not fully validated and coupled fields were ignored for the first 2 coupling periods of the run.
-* A MOM6 method was used to allocate memory in the `ice_ocean_boundary` datatype.  
+* A MOM6 method was used to allocate memory in the `ice_ocean_boundary` data type.  
 * Support for vector rotation was turned off as the implementation was problematic.
 * Four downward shortwave fields were introduced in the CMEPS coupling field list for MOM6.  In CESM2, normally just the net shortwave is passed.
 
@@ -140,7 +140,7 @@ The MOM6 NUOPC cap required modifications to support coupling with CMEPS:
 
 This coupled system is an initial prototype. A number of limitations that must be addressed before a full scientific validation can be performed and before the implementation is fully generalized.  Some outstanding tasks known at this time include:
 * *Reconcile differences between the MOM6 MCT-based cap and NUOPC-based cap.* This includes issues such as scalar coupling, restart and initialization sequencing, albedo consistency, and use of coupling fields.  Work may be required in the top level MOM6 code to support requirements of both NEMS and CESM models.
-* *Generalize the MOM6 NUOPC cap for use in both CMEPS and NEMS.*  There are some fundamental differences in approaches such as cap allocation of memory versus pointers into MOM6 memory, how coupling fields are defined, use of MOM6 datatypes in the cap, and initialization sequencing.
+* *Generalize the MOM6 NUOPC cap for use in both CMEPS and NEMS.*  There are some fundamental differences in approaches such as cap allocation of memory versus pointers into MOM6 memory, how coupling fields are defined, use of MOM6 data types in the cap, and initialization sequencing.
 * *Provide an ability to couple alternative sets of coupling fields through the Mediator and to respond at run-time to varied coupled configurations.*  This would allow the coupled system to adapt dynamically to ocean model components with different sets of physical fields.
 
 A longer term goal is for the MOM6 cap to seamlessly move between relatively arbitrary coupled systems without requiring code changes. NUOPC provides the coupling data structures and protocols for this to happen, but there needs to be a broader understanding of the requirements for models, caps, and mediators in order to support that. And then those requirements need to be translated to simpler and more general implementations in all aspects of model coupling development.
