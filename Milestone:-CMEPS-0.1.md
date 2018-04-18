@@ -153,6 +153,9 @@ $ git checkout cmeps_v0.1
 # Check out externals including MOM6 and CIME
 $ ./manage_externals/checkout_externals
 
+# Set environment
+$ export CIME_MODEL=cesm
+
 # Create new case and build
 $ cd cime/scripts
 $ ./create_newcase --case testmom_nuopc --compset 2000_DATM%NYF_SLND_DICE%SSMI_MOM6_DROF%NYF_SGLC_SWAV --res T62_g16 --run-unsupported --driver nuopc --walltime 00:30
