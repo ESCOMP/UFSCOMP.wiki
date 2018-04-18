@@ -130,7 +130,7 @@ The MOM6 NUOPC cap required modifications to support coupling with CMEPS:
 
 * The CMEPS shared coupled field infrastructure was used to build the internal field list and to advertise and realize the coupling fields in the cap.  This approach will not be used long term as it introduces a dependency on CMEPS shared functions, which may not be needed or available in all coupled systems.
 * Memory for the coupling fields in ESMF import and export States was allocated explicitly *without* pointers to MOM6 allocated memory.  This was done because (1) the coupling fields provided and required in MOM6 do not match up one-to-one with the coupling fields in CMEPS, and (2) some fields require transformations (such as vector rotation and sign change) and those transformations should not be applied directly to fields inside MOM6 internal memory.
-* Import and export methods were introduced to copy data from/to ESMF import/export States to the ice_ocean_boundary datatype in MOM6.  Field indexing in MOM6 is complex and the cleanest way to index fields needs to be explored further.
+* Import and export methods were introduced to copy data from/to ESMF import/export States to the `ice_ocean_boundary` datatype in MOM6.  Field indexing in MOM6 is complex and the cleanest way to index fields needs to be explored further.
 * A `DataInitialization` method was added to support more complex initialization sequencing in CESM2.  The `DataInitialize` method was not fully validated and coupled fields were ignored for the first 2 coupling periods of the run.
 * A MOM6 method was used to allocate memory in the `ice_ocean_boundary` datatype.  
 * Support for vector rotation was turned off as the implementation was problematic.
