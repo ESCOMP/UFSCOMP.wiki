@@ -81,19 +81,19 @@ Fields received in the MOM6 cap import State from the Mediator.
 |   |
 |:-:|
 | <img src="images/cmeps_v0.1/pslv.gif" width="500"> |
-| *Figure 1.a: atmosphere sea level pressure* |
+| *Figure 1.a: atmosphere sea level pressure (Pa)* |
 | <img src="images/cmeps_v0.1/ifrac.gif" width="500"> | 
 | *Figure 1.b: sea ice fraction* | 
 | <img src="images/cmeps_v0.1/swvdf.gif" width="500"> | 
-| *Figure 1.c: visible diffuse downward shortwave* | 
+| *Figure 1.c: visible diffuse downward shortwave (W m-2)* | 
 | <img src="images/cmeps_v0.1/rain.gif" width="500"> | 
-| *Figure 1.d: rain flux* | 
+| *Figure 1.d: rain flux (kg m-2 s-1)* | 
 | <img src="images/cmeps_v0.1/snow.gif" width="500"> | 
-| *Figure 1.e: snow flux* |
+| *Figure 1.e: snow flux (kg m-2 s-1)* |
 | <img src="images/cmeps_v0.1/sen.gif" width="500"> | 
-| *Figure 1.f: sensible heat flux* |
+| *Figure 1.f: sensible heat flux (W m-2)* |
 | <img src="images/cmeps_v0.1/evap.gif" width="500"> | 
-| *Figure 1.g: evaporation* |
+| *Figure 1.g: evaporation (kg m-2 s-1)* |
 
 ### MOM6 Export Fields (to Mediator)
 Fields exported from the MOM6 cap.
@@ -101,9 +101,9 @@ Fields exported from the MOM6 cap.
 |   |
 |:-:|
 | <img src="images/cmeps_v0.1/sst.gif" width="500"> |
-| *Figure 2.a: sea surface temperature* |
+| *Figure 2.a: sea surface temperature (K)* |
 | <img src="images/cmeps_v0.1/sss.gif" width="500"> | 
-| *Figure 2.b: sea surface salinity* | 
+| *Figure 2.b: sea surface salinity (g kg-1)* | 
 
 ## Discussion and Limitations
 
