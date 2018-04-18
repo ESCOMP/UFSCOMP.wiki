@@ -88,7 +88,7 @@ evaporation
 
 |   |   |
 |:-:|:-:|
-| <img src="images/cmeps_v0.1/pslv.gif" width="450"> | <img src="images/cmeps_v0.1/ifrac.gif" width="450"> | 
+| <img src="images/cmeps_v0.1/pslv.gif" width="500"> | <img src="images/cmeps_v0.1/ifrac.gif" width="500"> | 
 |*Figure 1.a: atmosphere sea level pressure* | *Figure 1.b: atmosphere sea level pressure* | 
 
 
