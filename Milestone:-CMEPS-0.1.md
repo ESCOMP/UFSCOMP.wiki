@@ -86,6 +86,13 @@ snow flux
 sensible heat flux
 evaporation
 
+| |
+|-|
+| <img src="images/cmeps_v0.1/pslv.gif" width="500"> | 
+|*Figure: atmosphere sea level pressure* | 
+
+-----
+
 <img src="images/cmeps_v0.1/pslv.gif" width="500">
 
 *Figure: atmosphere sea level pressure*
