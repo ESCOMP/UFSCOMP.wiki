@@ -152,7 +152,7 @@ This coupled system is an initial prototype. A number of limitations must be add
 * *Generalize the MOM6 NUOPC cap for use in both CMEPS and NEMS.*  There are some fundamental differences in approaches such as cap allocation of memory versus pointers into MOM6 memory, how coupling fields are defined, use of MOM6 data types in the cap, and initialization sequencing.
 * *Provide an ability to couple alternative sets of coupling fields through the Mediator and to respond at run-time to varied coupled configurations.*  This would allow the coupled system to adapt dynamically to ocean model components with different sets of physical fields.
 
-A longer term goal is for the MOM6 cap to seamlessly move between relatively arbitrary coupled systems without requiring code changes. NUOPC provides the coupling data structures and protocols for this to happen, but there needs to be a broader understanding of the requirements for models, caps, and mediators in order to support that. And then those requirements need to be translated to simpler and more general implementations in all aspects of model coupling development.
+The goal is for the MOM6 cap to move between major U.S. coupled systems without requiring code changes. The NUOPC  Layer provides the coupling data structures and protocols for this to happen, but there needs to be a broader understanding of the requirements for models, caps, and mediators in order to support that. And then those requirements need to be translated to simpler and more general implementations in all aspects of model coupling development.
 
 ## Download, Build and Run
 
