@@ -55,31 +55,31 @@ The application passes a limited set of coupling fields between MOM6 and the Med
 
 **Mediator to MOM6**
 
-| Coupled Field                |  Standard Name                    |   Units    |
-| -----------------------------|-----------------------------------|------------|
-| evaporation                  | water_evaporation_flux            | kg m-2 s-1 |
-| longwave heat flux           | downwelling_longwave_flux         | W m-2      |
-| longwave heat flux           | surface_net_upward_longwave_flux  | W m-2      |
-| rain                         | rainfall_flux                     | kg m-2 s-1 |
-| sensible heat flux           | surface_upward_sensible_heat_flux | W m-2      |
-| shortwave heat flux          | surface_downward_diffuse_shortwave_flux_due_to_near_infrared_radiation | W m-2 |
-| shortwave heat flux          | surface_downward_diffuse_shortwave_flux_due_to_visible_radiation       | W m-2 |
-| shortwave heat flux          | surface_downward_direct_shortwave_flux_due_to_near_infrared_radiation  | W m-2 |
-| shortwave heat flux          | surface_downward_direct_shortwave_flux_due_to_visible_radiation        | W m-2 |
-| snow                         | surface_snow_melt_flux            | kg m-2 s-1 | 
-| wind stress (zonal)          | surface_downward_eastward_stress  | N m-2      |
-| wind stress (meridional)     | surface_downward_northward_stress | N m-2      |
+|  Standard Name                    |   Units    |
+|-----------------------------------|------------|
+| water_evaporation_flux            | kg m-2 s-1 |
+| downwelling_longwave_flux         | W m-2      |
+| surface_net_upward_longwave_flux  | W m-2      |
+| rainfall_flux                     | kg m-2 s-1 |
+| surface_upward_sensible_heat_flux | W m-2      |
+| surface_downward_diffuse_shortwave_flux_due_to_near_infrared_radiation | W m-2 |
+| surface_downward_diffuse_shortwave_flux_due_to_visible_radiation       | W m-2 |
+| surface_downward_direct_shortwave_flux_due_to_near_infrared_radiation  | W m-2 |
+| surface_downward_direct_shortwave_flux_due_to_visible_radiation        | W m-2 |
+| surface_snow_melt_flux            | kg m-2 s-1 | 
+| surface_downward_eastward_stress  | N m-2      |
+| surface_downward_northward_stress | N m-2      |
 
 
 **MOM6 to Mediator**
 
-| Coupled Field                |  Standard Name              |   Units   |
-| -----------------------------|-----------------------------|-----------|
-| ocean mask                   | sea_surface_mask            | 1         |
-| sea surface temperature      | surface_temperature         | K         |
-| sea surface salinity         | sea_surface_salinity        | g kg-1    |
-| surface velocity (zonal)     | eastward_sea_water_velocity | m s-1     |
-| surface velocity (meridional)| northward_sea_water_velocity| m s-1     |
+|  Standard Name              |   Units   |
+|-----------------------------|-----------|
+| sea_surface_mask            | 1         |
+| surface_temperature         | K         |
+| sea_surface_salinity        | g kg-1    |
+| eastward_sea_water_velocity | m s-1     |
+| northward_sea_water_velocity| m s-1     |
 
 ## Validation
 
