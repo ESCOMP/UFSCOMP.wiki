@@ -167,6 +167,7 @@ $ ./manage_externals/checkout_externals
 
 # Set environment
 $ export CIME_MODEL=cesm
+$ export PROJECT=<your project>   # account to charge for run
 
 # Create new case and build
 $ cd cime/scripts
