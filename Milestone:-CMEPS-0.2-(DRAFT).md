@@ -10,7 +10,7 @@ This milestone has been tested successfully on these platforms:
 ### Supported Compsets
 Two validated compsets are included with this milestone:
 - _2000_DATM%NYF_SLND_CICE_MOM6_DROF%NYF_SGLC_SWAV_:  [Coordinated Ocean-ice Reference Experiments version 2 (COREv2)](http://data1.gfdl.noaa.gov/nomads/forms/core/COREv2.html) Normal Year Forcings are provide via a data atmosphere model and used to force active sea ice (Los Alamos CICE) and ocean components (Modular Ocean Model version 6, MOM6). COREv2 river runoff forcings are provided via a data runoff component.
-- _2000_CAM40_CLM45%SP_CICE_MOM6_SROF_SGLC_SWAV_:  A fully coupled system with four active components: the Community Atmosphere Model (CAM) with version 4 physics, the Community Land Model version 4.5 (CLM), Los Alamos CICE, and MOM6.
+- _2000_CAM40_CLM45%SP_CICE_MOM6_DROF_SGLC_SWAV_:  A fully coupled system with four active components: the Community Atmosphere Model (CAM) with version 4 physics, the Community Land Model version 4.5 (CLM), Los Alamos CICE, and MOM6.
 
 ### Initial Conditions
 MOM6 is started at rest and uses initial temperature and salinity conditions from the [World Ocean Atlas 2005 (WOA2005) dataset](https://www.nodc.noaa.gov/OC5/WOA05/pr_woa05.html).  These and other required input files are available on the supported platforms.  In addition, if this milestone is ported to another platform, the CIME case control system will automatically retrieve input data from the CESM input data subversion repository.
