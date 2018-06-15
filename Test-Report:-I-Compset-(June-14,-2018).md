@@ -1,6 +1,14 @@
 ## Test Description
 This is a test of a Community Earth System Model (CESM) I compset, which includes a data atmosphere (DATM) and active land model (Community Land Model version 5.0), driven by the CESM NUOPC Driver with the Community Mediator for Earth Predictive Systems (CMEPS). The purpose of the test is to demonstrate correct data flow of coupling fields through the Mediator. Validation was performed by comparing history output of CLM for a 5 timestep run to the same run with the previously validated Model Coupling Toolkit (MCT-) based system.
 
+## Tags
+| Repository                    | Tag                    |
+| ----------------------------- |----------------------- |
+| UFSCOMP (Umbrella repository) | [cesm-cmeps-v0.2](https://github.com/ESCOMP/UFSCOMP/tree/cesm-cmeps-v0.2)    |
+| CIME                          | [nuopc-cmeps-v0.6](https://github.com/ESMCI/cmeps-cime/tree/nuopc-cmeps-v0.6)|
+| CLM                           | nuopc_cap_n06_clm4_5_16_r253  (subversion repository - not on GitHub) |
+
+
 ## Test Details
 
 | Name                    | Value                                                                               |
@@ -16,7 +24,7 @@ This is a test of a Community Earth System Model (CESM) I compset, which include
 ```
 $ git clone https://github.com/ESCOMP/UFSCOMP.git
 $ cd UFSCOMP
-$ git checkout nuopc-cmeps-v0.1
+$ git checkout nuopc-cmeps-v0.2
 $ ./manage_externals/checkout_externals
 $ cd cime/scripts
 
