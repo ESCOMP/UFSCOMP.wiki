@@ -46,3 +46,9 @@ $ ./case.setup --reset
 $ ./case.build
 $ ./case.submit
 ```
+
+## Validation
+
+The test was performed on the NCAR Cheyenne machine.  Results indicate that the MCT and NUOPC cases are bit-for-bit reproducing on the 5th timestep.  This was confirmed using the nccmp tool on Cheyenne.  Output from sample runs are available in the directory:  `/glade/scratch/dunlap/testreports/cmeps-nuopc-v0.6`.
+
+
