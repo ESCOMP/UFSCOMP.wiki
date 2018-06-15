@@ -1,5 +1,5 @@
 ## Test Description
-This is a test of a Community Earth System Model (CESM) F compset, which includes active atmosphere (Community Atmosphere Model with version 4.0 physics), active land model (Community Land Model version 5.0), prescribed sea ice (CICE), and a data ocean driven by the CESM NUOPC Driver with the Community Mediator for Earth Predictive Systems (CMEPS). All components share the same 4x5 degree global grid.  The purpose of the test is to demonstrate correct data flow of coupling fields through the Mediator. Validation was performed by comparing history output of ???? for a 5 timestep run to the same run with the previously validated Model Coupling Toolkit (MCT-) based system.
+This is a test of a Community Earth System Model (CESM) F compset, which includes active atmosphere (Community Atmosphere Model with version 4.0 physics), active land model (Community Land Model version 5.0), prescribed sea ice (CICE), and a data ocean driven by the CESM NUOPC Driver with the Community Mediator for Earth Predictive Systems (CMEPS). All components share the same 4x5 degree global grid.  The purpose of the test is to demonstrate correct data flow of coupling fields through the Mediator. Validation was performed by comparing history output of CAM and CLM for a 5 timestep run to the same run with the previously validated Model Coupling Toolkit (MCT-) based system.
 
 ## Tags
 | Repository                    | Tag                    |
@@ -9,7 +9,6 @@ This is a test of a Community Earth System Model (CESM) F compset, which include
 | CAM                           | nuopc_cap_n11_cam5_4_143 (subversion repository - not on GitHub)      |
 | CLM                           | nuopc_cap_n06_clm4_5_16_r253  (subversion repository - not on GitHub) |
 | CICE                          | nuopc_cap_n06_cice5_2017120 (subversion repository - not on GitHub)   |
-
 
 ## Test Details
 
