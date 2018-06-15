@@ -35,5 +35,5 @@ $ cd cime/scripts
 $ ./create_test SMS_Vnuopc_Ln5.f45_f45_mg37.F2000Nuopc.cheyenne_intel.cam-nuopc_cap
 
 # Create and run the MCT test case
-$ ./create_test --no-setup SMS_Vmct_Ln5.f45_f45_mg37.F2000Nuopc.cheyenne_intel.cam-nuopc_cap
+$ ./create_test SMS_Vmct_Ln5.f45_f45_mg37.F2000Nuopc.cheyenne_intel.cam-nuopc_cap
 ```
