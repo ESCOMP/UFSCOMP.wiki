@@ -31,21 +31,9 @@ $ git checkout nuopc-cmeps-v0.2
 $ ./manage_externals/checkout_externals
 $ cd cime/scripts
 
-# Create the NUOPC test case
-$ ./create_test --no-setup SMS_Vnuopc_Ln5.f45_f45_mg37.F2000Nuopc.cheyenne_intel.cam-nuopc_cap
-$ cd <case directory created above>
-$ ./xmlchange NTASKS=36
-$ ./xmlchange ROOTPE=0
-$ ./case.setup --reset
-$ ./case.build
-$ ./case.submit
+# Create and run the NUOPC test case
+$ ./create_test SMS_Vnuopc_Ln5.f45_f45_mg37.F2000Nuopc.cheyenne_intel.cam-nuopc_cap
 
-# Create the MCT test case
+# Create and run the MCT test case
 $ ./create_test --no-setup SMS_Vmct_Ln5.f45_f45_mg37.F2000Nuopc.cheyenne_intel.cam-nuopc_cap
-$ cd <case directory created above>
-$ ./xmlchange NTASKS=36
-$ ./xmlchange ROOTPE=0
-$ ./case.setup --reset
-$ ./case.build
-$ ./case.submit
 ```
