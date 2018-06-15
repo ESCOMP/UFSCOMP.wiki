@@ -36,3 +36,7 @@ $ ./create_test SMS_Vnuopc_Ln5.f45_f45_mg37.F2000Nuopc.cheyenne_intel.cam-nuopc_
 # Create and run the MCT test case
 $ ./create_test SMS_Vmct_Ln5.f45_f45_mg37.F2000Nuopc.cheyenne_intel.cam-nuopc_cap
 ```
+
+## Validation
+
+The test was performed on the NCAR Cheyenne machine.  Results indicate that the MCT and NUOPC cases have *roundoff level* differences at the 5th timestep.  This was confirmed using the nccmp tool on Cheyenne.  Output from sample runs are available in the directory:  `/glade/scratch/dunlap/testreports/cmeps-nuopc-v0.6`.
