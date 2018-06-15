@@ -1,47 +1,40 @@
 ## Test Description
-This is a test of a CESM I compset, which includes a data atmosphere (DATM) and active land model (CLM 5.0), driven by the CESM NUOPC Driver with the Community Mediator for Earth Predictive Systems (CMEPS).
+This is a test of a Community Earth System Model (CESM) I compset, which includes a data atmosphere (DATM) and active land model (Community Land Model version 5.0), driven by the CESM NUOPC Driver with the Community Mediator for Earth Predictive Systems (CMEPS). The purpose of the test is to demonstrate correct data flow of coupling fields through the Mediator. Validation was performed by comparing history output of CLM for a 5 timestep run to the same run with the previously validated Model Coupling Toolkit (MCT-) based system.
 
+## Test Details
 
+| Name                    | Value                                                                               |
+| ----------------------- |------------------------------------------------------------------------------------ |
+| Test name               | SMS_Vnuopc_Ln5.f45_f45_mg37.I2000Clm50SpNuopc.cheyenne_intel.clm-nuopc_cap          |
+| Compset long name       | 2000_DATM%GSWP3v1_CLM50%SP_SICE_SOCN_SROF_SGLC_SWAV                                 |
+| ATM Grid                | 4x5 degree global |
+| LND Grid                | 4x5 degree global | 
+| Atmospheric forcings    | GSWP3v1 data set  |
 
-SMS_Vnuopc_Ln5.f45_f45_mg37.I2000Clm50SpNuopc.cheyenne_intel.clm-nuopc_cap
+## Create and Run Test
 
- ---------------------------------------------------
-2018-06-14 18:39:32: Compset longname is 2000_DATM%GSWP3v1_CLM50%SP_SICE_SOCN_SROF_SGLC_SWAV
- ---------------------------------------------------
-2018-06-14 18:39:32: Compset specification file is /glade/u/home/dunlap/UFSCOMP.cesm/components/clm//cime_config/config_compsets.x
-ml
- ---------------------------------------------------
-2018-06-14 18:39:32: Pes     specification file is /glade/u/home/dunlap/UFSCOMP.cesm/components/clm//cime_config/config_pes.xml
- ---------------------------------------------------
-2018-06-14 18:39:32: Forcing is 1972-2004
- ---------------------------------------------------
-2018-06-14 18:39:32: Using None coupler instances
- ---------------------------------------------------
-2018-06-14 18:39:32: Component ATM is  Data driven ATM  GSWP3v1 data set 
- ---------------------------------------------------
-2018-06-14 18:39:32: ATM_GRID is 4x5
- ---------------------------------------------------
-2018-06-14 18:39:32: Component LND is clm5.0 Satellite phenology:
- ---------------------------------------------------
-2018-06-14 18:39:32: LND_GRID is 4x5
- ---------------------------------------------------
-2018-06-14 18:39:32: Component ICE is Stub ice component
- ---------------------------------------------------
-2018-06-14 18:39:32: ICE_GRID is null
- ---------------------------------------------------
-2018-06-14 18:39:32: Component OCN is Stub ocn component
- ---------------------------------------------------
-2018-06-14 18:39:32: OCN_GRID is null
- ---------------------------------------------------
-2018-06-14 18:39:32: Component ROF is Stub river component
- ---------------------------------------------------
-2018-06-14 18:39:32: ROF_GRID is null
- ---------------------------------------------------
-2018-06-14 18:39:32: Component GLC is Stub glacier (land ice) component
- ---------------------------------------------------
-2018-06-14 18:39:32: GLC_GRID is null
- ---------------------------------------------------
-2018-06-14 18:39:32: Component WAV is Stub wave component
- ---------------------------------------------------
-2018-06-14 18:39:32: WAV_GRID is null
- ---------------------------------------------------
+```
+$ git clone https://github.com/ESCOMP/UFSCOMP.git
+$ cd UFSCOMP
+$ git checkout nuopc-cmeps-v0.1
+$ ./manage_externals/checkout_externals
+$ cd cime/scripts
+
+# Create the NUOPC test case
+$ ./create_test --no-setup SMS_Vnuopc_Ln5.f45_f45_mg37.I2000Clm50SpNuopc.cheyenne_intel.clm-nuopc_cap
+$ cd <case directory created above>
+$ ./xmlchange NTASKS=36
+$ ./xmlchange ROOTPE=0
+$ ./case.setup --reset
+$ ./case.build
+$ ./case.submit
+
+# Create the MCT test case
+$ ./create_test --no-setup SMS_Vmct_Ln5.f45_f45_mg37.I2000Clm50SpNuopc.cheyenne_intel.clm-nuopc_cap
+$ cd <case directory created above>
+$ ./xmlchange NTASKS=36
+$ ./xmlchange ROOTPE=0
+$ ./case.setup --reset
+$ ./case.build
+$ ./case.submit
+```
