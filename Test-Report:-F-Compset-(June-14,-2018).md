@@ -1,0 +1,50 @@
+## Test Description
+This is a test of a Community Earth System Model (CESM) F compset, which includes active atmosphere (Community Atmosphere Model), active land model (Community Land Model version 5.0), prescribed sea ice (CICE), and a data ocean driven by the CESM NUOPC Driver with the Community Mediator for Earth Predictive Systems (CMEPS). The purpose of the test is to demonstrate correct data flow of coupling fields through the Mediator. Validation was performed by comparing history output of ???? for a 5 timestep run to the same run with the previously validated Model Coupling Toolkit (MCT-) based system.
+
+## Tags
+| Repository                    | Tag                    |
+| ----------------------------- |----------------------- |
+| UFSCOMP (Umbrella repository) | [cesm-cmeps-v0.2](https://github.com/ESCOMP/UFSCOMP/tree/cesm-cmeps-v0.2)    |
+| CIME                          | [nuopc-cmeps-v0.6](https://github.com/ESMCI/cmeps-cime/tree/nuopc-cmeps-v0.6)|
+| CAM                           | nuopc_cap_n11_cam5_4_143 (subversion repository - not on GitHub)      |
+| CLM                           | nuopc_cap_n06_clm4_5_16_r253  (subversion repository - not on GitHub) |
+| CICE                          | nuopc_cap_n06_cice5_2017120 (subversion repository - not on GitHub)   |
+
+
+## Test Details
+
+| Name                    | Value                                                                               |
+| ----------------------- |------------------------------------------------------------------------------------ |
+| Test name               | SMS_Vnuopc_Ln5.f45_f45_mg37.F2000Nuopc.cheyenne_intel.cam-nuopc_cap                 |
+| Compset long name       |                                 |
+| ATM Grid                | 4x5 degree global |
+| LND Grid                | 4x5 degree global | 
+| OCN Grid                |                   |
+
+## Create and Run Test
+
+```
+$ git clone https://github.com/ESCOMP/UFSCOMP.git
+$ cd UFSCOMP
+$ git checkout nuopc-cmeps-v0.2
+$ ./manage_externals/checkout_externals
+$ cd cime/scripts
+
+# Create the NUOPC test case
+$ ./create_test --no-setup SMS_Vnuopc_Ln5.f45_f45_mg37.F2000Nuopc.cheyenne_intel.cam-nuopc_cap
+$ cd <case directory created above>
+$ ./xmlchange NTASKS=36
+$ ./xmlchange ROOTPE=0
+$ ./case.setup --reset
+$ ./case.build
+$ ./case.submit
+
+# Create the MCT test case
+$ ./create_test --no-setup SMS_Vmct_Ln5.f45_f45_mg37.F2000Nuopc.cheyenne_intel.cam-nuopc_cap
+$ cd <case directory created above>
+$ ./xmlchange NTASKS=36
+$ ./xmlchange ROOTPE=0
+$ ./case.setup --reset
+$ ./case.build
+$ ./case.submit
+```
