@@ -1,5 +1,5 @@
 ## Test Description
-This is a test of a Community Earth System Model (CESM) F compset, which includes active atmosphere (Community Atmosphere Model), active land model (Community Land Model version 5.0), prescribed sea ice (CICE), and a data ocean driven by the CESM NUOPC Driver with the Community Mediator for Earth Predictive Systems (CMEPS). The purpose of the test is to demonstrate correct data flow of coupling fields through the Mediator. Validation was performed by comparing history output of ???? for a 5 timestep run to the same run with the previously validated Model Coupling Toolkit (MCT-) based system.
+This is a test of a Community Earth System Model (CESM) F compset, which includes active atmosphere (Community Atmosphere Model with version 4.0 physics), active land model (Community Land Model version 5.0), prescribed sea ice (CICE), and a data ocean driven by the CESM NUOPC Driver with the Community Mediator for Earth Predictive Systems (CMEPS). All components share the same 4x5 degree global grid.  The purpose of the test is to demonstrate correct data flow of coupling fields through the Mediator. Validation was performed by comparing history output of ???? for a 5 timestep run to the same run with the previously validated Model Coupling Toolkit (MCT-) based system.
 
 ## Tags
 | Repository                    | Tag                    |
@@ -16,10 +16,11 @@ This is a test of a Community Earth System Model (CESM) F compset, which include
 | Name                    | Value                                                                               |
 | ----------------------- |------------------------------------------------------------------------------------ |
 | Test name               | SMS_Vnuopc_Ln5.f45_f45_mg37.F2000Nuopc.cheyenne_intel.cam-nuopc_cap                 |
-| Compset long name       |                                 |
+| Compset long name       | 2000_CAM40_CLM50%SP_CICE%PRES_DOCN%DOM_SROF_SGLC_SWAV                               |
 | ATM Grid                | 4x5 degree global |
 | LND Grid                | 4x5 degree global | 
-| OCN Grid                |                   |
+| OCN Grid                | 4x5 degree global |
+| ICE Grid                | 4x5 degree global |
 
 ## Create and Run Test
 
