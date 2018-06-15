@@ -17,7 +17,7 @@ This is a test of a Community Earth System Model (CESM) I compset, which include
 | Compset long name       | 2000_DATM%GSWP3v1_CLM50%SP_SICE_SOCN_SROF_SGLC_SWAV                                 |
 | ATM Grid                | 4x5 degree global |
 | LND Grid                | 4x5 degree global | 
-| Atmospheric forcings    | GSWP3v1 data set  |
+| Atmospheric forcings    | [Global Soil Wetness Project Phase 3](http://www.cesm.ucar.edu/models/cesm2/whatsnew.html#DATM) (GSWP3v1) data set  |
 
 ## Create and Run Test
 
