@@ -12,6 +12,41 @@ Two validated compsets are included with this milestone:
 - _2000_DATM%NYF_SLND_CICE_MOM6_DROF%NYF_SGLC_SWAV_:  [Coordinated Ocean-ice Reference Experiments version 2 (COREv2)](http://data1.gfdl.noaa.gov/nomads/forms/core/COREv2.html) Normal Year Forcings are provide via a data atmosphere model and used to force active sea ice (Los Alamos CICE) and ocean components (Modular Ocean Model version 6, MOM6). COREv2 river runoff forcings are provided via a data runoff component.
 - _2000_CAM40_CLM45%SP_CICE_MOM6_DROF_SGLC_SWAV_:  A fully coupled system with four active components: the Community Atmosphere Model (CAM) with version 4 physics, the Community Land Model version 4.5 (CLM), Los Alamos CICE, and MOM6.
 
+
+### Included Test Suite
+
+A test suite is included with the milestone that automatically exercises all of the supported compsets and compares the output against previously generated baseline results on the supported platforms.  Each test follows a naming convention defined by CIME. The full explanation of the test naming convention is available in the [CIME documentation](http://esmci.github.io/cime/users_guide/testing.html). Here we give a brief summary of the parts of the test naming convention relevant to this milestone.  The general format for a test name is:
+
+`TESTTYPE[_MODIFIERS].GRID.COMPSET[.MACHINE_COMPILER[.TESTMODS]]`
+
+* All tests in this suite have TESTTYPE of SMS, which is a "smoke startup test."
+* The
+
+|  Test                    |
+|--------------------------|
+|SMS_Vnuopc_Ld5.f19_g16.BMOM.cheyenne_intel.allactive-nuopc_cap_io |
+|SMS_Vmct_Ld5.f19_g16.BMOM.cheyenne_intel.allactive-nuopc_cap_io   |
+|SMS_Vmct_Ld5.T62_g16.CMOM.cheyenne_intel.mom-nuopc_cap            |
+|SMS_Vnuopc_Ld5.T62_g16.CMOM.cheyenne_intel.mom-nuopc_cap          |
+|SMS_Vnuopc_Ld5.T62_g16.GMOM.cheyenne_intel.mom-nuopc_cap          |
+|SMS_Vmct_Ld5.T62_g16.GMOM.cheyenne_intel.mom-nuopc_cap            |
+|SMS_Vnuopc_Ln5.T62_g37.DTEST.cheyenne_intel.cice-nuopc_cap        |
+|SMS_Vmct_Ln5.T62_g37.DTEST.cheyenne_intel.cice-nuopc_cap          |
+|SMS_Vnuopc_Ln5.f19_g16.F2000Nuopc.cheyenne_intel.cam-nuopc_cap    |
+|SMS_Vmct_Ln5.f19_g16.F2000Nuopc.cheyenne_intel.cam-nuopc_cap      |
+|SMS_Vnuopc.f19_g16.X.cheyenne_intel                               |
+|SMS_Vmct.f19_g16.X.cheyenne_intel                                 |
+|SMS_Vnuopc_Ld1.T31_g37_rx1.A.cheyenne_intel                       |
+|SMS_Vmct_Ld1.T31_g37_rx1.A.cheyenne_intel                         |
+|SMS_Vnuopc_Ld2.ww3a.ADWAV.cheyenne_intel                          |
+|SMS_Vmct_Ld2.ww3a.ADWAV.cheyenne_intel                            |
+|SMS_Vnuopc_Ln5.f45_f45_mg37.I2000Clm50SpNuopc.cheyenne_intel.clm-nuopc_cap |
+|SMS_Vmct_Ln5.f45_f45_mg37.I2000Clm50SpNuopc.cheyenne_intel.clm-nuopc_cap   |
+|SMS_Vnuopc_Ln5.ne16_ne16_mg17.QPC4.cheyenne_intel.cam-nuopc_cap            |
+|SMS_Vmct_Ln5.ne16_ne16_mg17.QPC4.cheyenne_intel.cam-nuopc_cap              |
+
+
+
 ### Initial Conditions
 MOM6 is started at rest and uses initial temperature and salinity conditions from the [World Ocean Atlas 2005 (WOA2005) dataset](https://www.nodc.noaa.gov/OC5/WOA05/pr_woa05.html).  These and other required input files are available on the supported platforms.  In addition, if this milestone is ported to another platform, the CIME case control system will automatically retrieve input data from the CESM input data subversion repository.
 
