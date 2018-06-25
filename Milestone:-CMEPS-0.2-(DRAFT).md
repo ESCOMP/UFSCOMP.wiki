@@ -18,8 +18,8 @@ Component sets or *compsets* are a shorthand for known configurations of model c
 - **F2000Nuopc** (2000_CAM40_CLM50%SP_CICE%PRES_DOCN%DOM_SROF_SGLC_SWAV): Active atmosphere (CAM with version 4.0 physics), active land (CLM version 5.0), prescribed sea ice (CICE), and a data ocean model with prescribed climatological SST and ice-coverage.
 - **I2000Clm50SpNuopc** (2000_DATM%GSWP3v1_CLM50%SP_SICE_SOCN_SROF_SGLC_SWAV):  Active land (CLM version 5.0) forced by a data atmosphere using Global Soil Wetness Project Phase 3 (GSWP3v1) forcings.
 - **DTEST** (2000_DATM%NYF_SLND_CICE_DOCN%SOM_DROF%NYF_SGLC_SWAV_TEST):
-- **X**
-- **A**
+- **X** (2000_XATM_XLND_XICE_XOCN_XROF_XGLC_XWAV): All dead components. This configuration used for testing basic data flow through the Mediator.
+- **A** ():
 - **ADWAV**
 
 Two validated compsets are included with this milestone:
