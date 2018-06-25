@@ -19,8 +19,9 @@ A test suite is included with the milestone that automatically exercises all of 
 
 `TESTTYPE[_MODIFIERS].GRID.COMPSET[.MACHINE_COMPILER[.TESTMODS]]`
 
-* All tests in this suite have TESTTYPE of SMS, which is a "smoke startup test."
-* The
+* All tests in this suite have TESTTYPE of `SMS`, which is a "smoke startup test."
+* The MODIFIERS `_Vnuopc` and `_Vmct` refer to the use of the NUOPC/CMEPS infrastructure and the MCT infrastructure, respectively. The purpose of running both is to compare results of the NUOPC version against previously validated MCT versions.  The _L options indicate the run length, e.g. `_Ld5` is a five day run and `_Ln5` is a five timestep run.
+* The GRID specification is of the form `f19_g16` where the `f19` indicates the atmosphere/land grid are on a 1.9x2.5 degree grid and the `g16` indicates the ocean/ice are on 1 degree displaced pole grid.  See the [CIME user's guide for more information about available grids](http://esmci.github.io/cime/users_guide/grids.html).
 
 |  Test                    |
 |--------------------------|
