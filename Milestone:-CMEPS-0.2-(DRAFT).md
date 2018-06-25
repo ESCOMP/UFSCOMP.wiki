@@ -18,13 +18,9 @@ Component sets or *compsets* are a shorthand for known configurations of model c
 - **F2000Nuopc** (2000_CAM40_CLM50%SP_CICE%PRES_DOCN%DOM_SROF_SGLC_SWAV): Active atmosphere (CAM with version 4.0 physics), active land (CLM version 5.0), prescribed sea ice (CICE), and a data ocean model with prescribed climatological SST and ice-coverage.
 - **I2000Clm50SpNuopc** (2000_DATM%GSWP3v1_CLM50%SP_SICE_SOCN_SROF_SGLC_SWAV):  Active land (CLM version 5.0) forced by a data atmosphere using Global Soil Wetness Project Phase 3 (GSWP3v1) forcings.
 - **DTEST** (2000_DATM%NYF_SLND_CICE_DOCN%SOM_DROF%NYF_SGLC_SWAV_TEST):
-- **X** (2000_XATM_XLND_XICE_XOCN_XROF_XGLC_XWAV): All dead components. This configuration used for testing basic data flow through the Mediator.
-- **A** ():
-- **ADWAV**
-
-Two validated compsets are included with this milestone:
-- _2000_DATM%NYF_SLND_CICE_MOM6_DROF%NYF_SGLC_SWAV_:  [Coordinated Ocean-ice Reference Experiments version 2 (COREv2)](http://data1.gfdl.noaa.gov/nomads/forms/core/COREv2.html) Normal Year Forcings are provide via a data atmosphere model and used to force active sea ice (Los Alamos CICE) and ocean components (Modular Ocean Model version 6, MOM6). COREv2 river runoff forcings are provided via a data runoff component.
-- _2000_CAM40_CLM45%SP_CICE_MOM6_DROF_SGLC_SWAV_:  A fully coupled system with four active components: the Community Atmosphere Model (CAM) with version 4 physics, the Community Land Model version 4.5 (CLM), Los Alamos CICE, and MOM6.
+- **X** (2000_XATM_XLND_XICE_XOCN_XROF_XGLC_XWAV): All dead components. This configuration used for testing data flow through the Mediator.
+- **A** (2000_DATM%NYF_SLND_DICE%SSMI_DOCN%DOM_DROF%NYF_SGLC_SWAV):
+- **ADWAV** (2000_SATM_SLND_SICE_SOCN_SROF_SGLC_DWAV%CLIMO):
 
 
 ### Included Test Suite
