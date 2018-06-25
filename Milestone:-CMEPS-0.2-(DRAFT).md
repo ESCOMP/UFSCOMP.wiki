@@ -8,6 +8,13 @@ This milestone has been tested successfully on these platforms:
 - Theia/NOAA
 
 ### Supported Compsets
+Component sets or *compsets* are a shorthand for known configurations of model components. This milestone release includes the following validated compsets:
+
+- **BMOM** (2000_CAM40_CLM45%SP_CICE_MOM6_SROF_SGLC_SWAV):  A fully coupled system with four active components: the Community Atmosphere Model (CAM) with version 4 physics, the Community Land Model (CLM) version 4.5, Los Alamos Sea Ice Model (CICE), and the Modular Ocean Model version 6 (MOM6).
+- **CMOM** (2000_DATM%NYF_SLND_DICE%SSMI_MOM6_DROF%NYF_SGLC_SWAV): Active ocean (MOM6) forced by a data atmosphere with [Coordinated Ocean-ice Reference Experiments version 2 (COREv2)](http://data1.gfdl.noaa.gov/nomads/forms/core/COREv2.html) Normal Year Forcings (NYF). The data ice component reads sea ice extent from Special Sensor Microwave Imager (SSMI) climatological data and computes a surface flux which is sent to the Mediator. The data river provides climatological normal year forcings.
+- **CMOM_IAF** (2000_DATM%IAF_SLND_DICE%IAF_MOM6_DROF%IAF_SGLC_SWAV): Same as CMOM compset, but uses the COREv2 Interannual Forcings (IAF) instead of Normal Year Forcings.
+
+
 Two validated compsets are included with this milestone:
 - _2000_DATM%NYF_SLND_CICE_MOM6_DROF%NYF_SGLC_SWAV_:  [Coordinated Ocean-ice Reference Experiments version 2 (COREv2)](http://data1.gfdl.noaa.gov/nomads/forms/core/COREv2.html) Normal Year Forcings are provide via a data atmosphere model and used to force active sea ice (Los Alamos CICE) and ocean components (Modular Ocean Model version 6, MOM6). COREv2 river runoff forcings are provided via a data runoff component.
 - _2000_CAM40_CLM45%SP_CICE_MOM6_DROF_SGLC_SWAV_:  A fully coupled system with four active components: the Community Atmosphere Model (CAM) with version 4 physics, the Community Land Model version 4.5 (CLM), Los Alamos CICE, and MOM6.
