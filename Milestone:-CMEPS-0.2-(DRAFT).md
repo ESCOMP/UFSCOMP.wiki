@@ -8,7 +8,7 @@ This milestone has been tested successfully on these platforms:
 - Theia/NOAA
 
 ### Supported Compsets
-Component sets or *compsets* are a shorthand for known configurations of model components. This milestone release includes the compsets listed below.
+Component sets or *compsets* are a shorthand for known configurations of model components. This milestone release includes the compsets listed below.  More information about compsets and the compset naming convention is available in the [CIME documentation](http://esmci.github.io/cime/users_guide/compsets.html).
 
 - **BMOM** (2000_CAM40_CLM45%SP_CICE_MOM6_SROF_SGLC_SWAV):  A fully coupled system with four active components: the Community Atmosphere Model (CAM) with version 4 physics, the Community Land Model (CLM) version 4.5, Los Alamos Sea Ice Model (CICE), and the Modular Ocean Model version 6 (MOM6).
 - **CMOM** (2000_DATM%NYF_SLND_DICE%SSMI_MOM6_DROF%NYF_SGLC_SWAV): Active ocean (MOM6) forced by a data atmosphere with [Coordinated Ocean-ice Reference Experiments version 2 (COREv2)](http://data1.gfdl.noaa.gov/nomads/forms/core/COREv2.html) Normal Year Forcings (NYF). The data ice component reads sea ice extent from Special Sensor Microwave Imager (SSMI) climatological data and computes a surface flux which is sent to the Mediator. The data river provides climatological normal year forcings.
