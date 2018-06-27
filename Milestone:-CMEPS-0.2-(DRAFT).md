@@ -20,7 +20,6 @@ Component sets or *compsets* are a shorthand for known configurations of model c
 - **DTEST** (2000_DATM%NYF_SLND_CICE_DOCN%SOM_DROF%NYF_SGLC_SWAV_TEST): A compset with a data ocean in the slab ocean model mode (SOM), which computes a prognostic sea surface temperature and a freeze/melt potential (surface Q-flux) used by the sea ice model. This is used to test the ocean-ice interaction with the ice model in relative isolation and to test regridding in the Mediator.
 - **X** (2000_XATM_XLND_XICE_XOCN_XROF_XGLC_XWAV): All dead components. This configuration used for testing data flow through the Mediator.
 - **A** (2000_DATM%NYF_SLND_DICE%SSMI_DOCN%DOM_DROF%NYF_SGLC_SWAV): A compset with all data models. This is used to test the CIME infrastructure, especially when porting to new platforms.
-- **ADWAV** (2000_SATM_SLND_SICE_SOCN_SROF_SGLC_DWAV%CLIMO): Data wave running in climatological mode. This is used to test the data wave "cap" and wave communication with the Mediator.
 
 
 ### Included Test Suite
@@ -52,8 +51,6 @@ A test suite is included with the milestone that automatically exercises all of 
 |SMS_Vmct.f19_g16.X.cheyenne_intel                                 |
 |SMS_Vnuopc_Ld1.T31_g37_rx1.A.cheyenne_intel                       |
 |SMS_Vmct_Ld1.T31_g37_rx1.A.cheyenne_intel                         |
-|SMS_Vnuopc_Ld2.ww3a.ADWAV.cheyenne_intel                          |
-|SMS_Vmct_Ld2.ww3a.ADWAV.cheyenne_intel                            |
 |SMS_Vnuopc_Ln5.f45_f45_mg37.I2000Clm50SpNuopc.cheyenne_intel.clm-nuopc_cap |
 |SMS_Vmct_Ln5.f45_f45_mg37.I2000Clm50SpNuopc.cheyenne_intel.clm-nuopc_cap   |
 |SMS_Vnuopc_Ln5.ne16_ne16_mg17.QPC4.cheyenne_intel.cam-nuopc_cap            |
