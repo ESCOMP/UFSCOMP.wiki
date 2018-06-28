@@ -118,49 +118,49 @@ CIME includes three NUOPC run sequences, one of which is selected depending on t
   @
 ```
 
+For compsets that do not have an ocean model (i.e., the compset long name includes SOCN) the following run sequence is used.
 
 ```
-@atm_cpl_dt  # atmosphere coupling step
-            MED med_phases_prep_ice
-            MED med_connectors_prep_med2ice
-            MED -> ICE :remapMethod=redist
-            MED med_phases_prep_wav
-            MED med_connectors_prep_med2wav
-            MED -> WAV :remapMethod=redist
-            MED med_phases_prep_lnd
-            MED med_connectors_prep_med2lnd
-            MED -> LND :remapMethod=redist
-            MED med_phases_prep_glc
-            MED med_connectors_prep_med2glc
-            MED -> GLC :remapMethod=redist
-            MED med_phases_prep_rof
-            MED med_connectors_prep_med2rof
-            MED -> ROF :remapMethod=redist
-            ICE
-            LND
-            ROF
-	    WAV
-            ROF -> MED :remapMethod=redist
-            MED med_connectors_post_rof2med
-            LND -> MED :remapMethod=redist
-            MED med_connectors_post_lnd2med
-            ICE -> MED :remapMethod=redist
-            MED med_connectors_post_ice2med
-            MED med_fraction_set
-            MED med_phases_prep_atm
-            MED med_connectors_prep_med2atm
-            MED -> ATM :remapMethod=redist
-            ATM
-	    GLC
-            WAV -> MED :remapMethod=redist
-            MED med_connectors_post_wav2med
-            GLC -> MED :remapMethod=redist
-            MED med_connectors_post_glc2med
-            ATM -> MED :remapMethod=redist
-            MED med_connectors_post_atm2med
-            MED med_phases_history
-	  @
-
+  @1800  # atmosphere coupling step
+     MED med_phases_prep_ice
+     MED med_connectors_prep_med2ice
+     MED -> ICE :remapMethod=redist
+     MED med_phases_prep_wav
+     MED med_connectors_prep_med2wav
+     MED -> WAV :remapMethod=redist
+     MED med_phases_prep_lnd
+     MED med_connectors_prep_med2lnd
+     MED -> LND :remapMethod=redist
+     MED med_phases_prep_glc
+     MED med_connectors_prep_med2glc
+     MED -> GLC :remapMethod=redist
+     MED med_phases_prep_rof
+     MED med_connectors_prep_med2rof
+     MED -> ROF :remapMethod=redist
+     ICE
+     LND
+     ROF
+     WAV
+     ROF -> MED :remapMethod=redist
+     MED med_connectors_post_rof2med
+     LND -> MED :remapMethod=redist
+     MED med_connectors_post_lnd2med
+     ICE -> MED :remapMethod=redist
+     MED med_connectors_post_ice2med
+     MED med_fraction_set
+     MED med_phases_prep_atm
+     MED med_connectors_prep_med2atm
+     MED -> ATM :remapMethod=redist
+     ATM
+     GLC
+     WAV -> MED :remapMethod=redist
+     MED med_connectors_post_wav2med
+     GLC -> MED :remapMethod=redist
+     MED med_connectors_post_glc2med
+     ATM -> MED :remapMethod=redist
+     MED med_connectors_post_atm2med
+     MED med_phases_history
+  @
 ```
 
 
