@@ -100,46 +100,9 @@ runSeq::
 ::
 ```
 
-### Coupling Fields 
-The application passes a limited set of coupling fields between MOM6 and the Mediator.
-
-**Mediator to MOM6**
-
-|  Standard Name                    |   Units    |
-|-----------------------------------|------------|
-| water_evaporation_flux            | kg m-2 s-1 |
-| downwelling_longwave_flux         | W m-2      |
-| surface_net_upward_longwave_flux  | W m-2      |
-| rainfall_flux                     | kg m-2 s-1 |
-| surface_upward_sensible_heat_flux | W m-2      |
-| surface_downward_diffuse_shortwave_flux_due_to_near_infrared_radiation | W m-2 |
-| surface_downward_diffuse_shortwave_flux_due_to_visible_radiation       | W m-2 |
-| surface_downward_direct_shortwave_flux_due_to_near_infrared_radiation  | W m-2 |
-| surface_downward_direct_shortwave_flux_due_to_visible_radiation        | W m-2 |
-| surface_snow_melt_flux            | kg m-2 s-1 | 
-| surface_downward_eastward_stress  | N m-2      |
-| surface_downward_northward_stress | N m-2      |
-
-
-**MOM6 to Mediator**
-
-|  Standard Name              |   Units   |
-|-----------------------------|-----------|
-| sea_surface_mask            | 1         |
-| surface_temperature         | K         |
-| sea_surface_salinity        | g kg-1    |
-| eastward_sea_water_velocity | m s-1     |
-| northward_sea_water_velocity| m s-1     |
-
 ## Validation
 
 ## Discussion and Limitations
-
-### Mediator updates
-
-### Cap updates
-
-### Limitations
 
 ## Download, Build and Run
 
@@ -147,7 +110,7 @@ The application passes a limited set of coupling fields between MOM6 and the Med
 # Clone UFSCOMP
 $ git clone https://github.com/ESCOMP/UFSCOMP.git
 $ cd UFSCOMP
-$ git checkout cmeps_v0.1
+$ git checkout cmeps_v0.2
 
 # Check out externals including MOM6 and CIME
 $ ./manage_externals/checkout_externals
@@ -156,22 +119,8 @@ $ ./manage_externals/checkout_externals
 $ export CIME_MODEL=cesm
 $ export PROJECT=<your project>   # account to charge for run
 
-# Create new case and build
+# Run all tests
 $ cd cime/scripts
-$ ./create_newcase --case testmom_nuopc --compset 2000_DATM%NYF_SLND_DICE%SSMI_MOM6_DROF%NYF_SGLC_SWAV --res T62_g16 --run-unsupported --driver nuopc --walltime 00:30
-# NOTE: On Theia, walltime should be 01:00
+$ 
 
-$ cd testmom_nuopc
-$ ./xmlchange --id DOUT_S --val FALSE  # turn off short term archiving
-$ ./xmlchange --id INFO_DBUG --val 2   # turn on debug output
-$ ./case.setup
-$ ./case.build
-
-# Submit the run
-# On Theia only:
-$ ./xmlchange --id JOB_QUEUE --val batch    # debug queue limited to 30 min
-
-$ ./case.submit
-
-$ ./xmlquery RUNDIR   # Output will be in RUNDIR
 ```
