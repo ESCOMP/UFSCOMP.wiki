@@ -60,7 +60,7 @@ A test suite is included with the milestone that automatically exercises all of 
 MOM6 is started at rest and uses initial temperature and salinity conditions from the [World Ocean Atlas 2005 (WOA2005) dataset](https://www.nodc.noaa.gov/OC5/WOA05/pr_woa05.html).  These and other required input files are available on the supported platforms.  In addition, if this milestone is ported to another platform, the CIME case control system will automatically retrieve input data from the CESM input data subversion repository.
 
 ### Run Sequences
-CIME includes three NUOPC run sequences, one of which is selected depending on the selected compset.  The default run sequence below is used by most compsets.  In cases where the compset does not include a component (e.g., the CMOM compset does not include a land model) then those phases are automatically removed from the run sequence, but the order of the phases does not change.
+CIME includes three NUOPC run sequences, one of which is selected depending on the compset.  The default run sequence below is used by most compsets.  In cases where the compset does not include a component (e.g., the CMOM compset does not include a land model) then those phases are automatically removed from the run sequence, but the order of the phases does not change.
 
 ```
   @1800   #ocean coupling step
