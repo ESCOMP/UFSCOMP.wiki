@@ -241,11 +241,12 @@ $ export PROJECT=<your project>   # account to charge for run
 
 # Build and run test suite
 $ cd cime/scripts
-$ ./create_test --testfile ./testlist_cmeps.txt --test-id cmepsv02
 
-# NOTE: On Cheyenne the above command should be run on a compute node
-# instead of the login node.  Use qcmd to submit the command:
+# Command on Cheyenne:
 $ qcmd -- ./create_test --testfile ./testlist_cmeps.txt --test-id cmepsv02
+
+# Command on Theia:
+$ ./create_test --testfile ./testlist_cmeps.Theia.txt --test-id cmepsv02
 
 
 ```
