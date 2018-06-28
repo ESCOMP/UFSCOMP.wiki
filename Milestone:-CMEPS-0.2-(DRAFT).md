@@ -104,6 +104,9 @@ runSeq::
 
 ## Discussion and Limitations
 
+### Some Component Repositories are Not Public
+CESM is in the process of transitioning all of their model components from private Subversion repositories into public Git repositories on GitHub.  During this transitional period, three repositories are not yet available publicly: CAM, CLM, and CICE. This creates an issue for community members who which to download and run this milestone but do not have CESM Subversion access.  Therefore, as a stop gap solution, local copies of the affected component repositories are provided on the supported platforms.  *The only change in workflow required is to use the Externals.<MACHINE>.cfg file instead of the default Externals.cfg file.*  The machine-specific externals specification points to the local copies of the respective component repositories.  The aim in the next release is to ensure at least read-only access to all component repositories without requiring special credentials.
+
 ## Download, Build and Run
 
 ```
@@ -112,15 +115,30 @@ $ git clone https://github.com/ESCOMP/UFSCOMP.git
 $ cd UFSCOMP
 $ git checkout cmeps_v0.2
 
-# Check out externals including MOM6 and CIME
+# Check out all model components and CIME
+# IMPORTANT NOTE:  If you have CESM SVN developer access, use the default
+# Externals.cfg by running this command:
 $ ./manage_externals/checkout_externals
+
+# If you do NOT have CESM SVN developer access, local copies of CAM,
+# CLM, and CICE are provided on each supported platform.  
+# On Cheyenne use:  
+$ ./manage_externals/checkout_externals -e Externals.Cheyenne.cfg
+
+# On Theia use:  
+$ ./manage_externals/checkout_externals -e Externals.Theia.cfg
 
 # Set environment
 $ export CIME_MODEL=cesm
 $ export PROJECT=<your project>   # account to charge for run
 
-# Run all tests
+# Build and run test suite
 $ cd cime/scripts
-$ 
+$ ./create_test --testfile ./testlist_cmeps.txt --test-id cmepsv02
+
+# NOTE: On Cheyenne the above command should be run on a compute node
+# instead of the login node.  Use qcmd to submit the command:
+$ qcmd -- ./create_test --testfile ./testlist_cmeps.txt --test-id cmepsv02
+
 
 ```
