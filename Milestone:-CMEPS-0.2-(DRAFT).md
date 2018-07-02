@@ -247,10 +247,9 @@ $ export PROJECT=<your project>   # account to charge for run
 $ cd cime/scripts
 
 # Command on Cheyenne:
-$ qcmd -- ./create_test --testfile ./testlist_cmeps.txt --test-id cmepsv02
+$ qcmd -- ./create_test --xml-testlist ./testlist_cmeps.xml --xml-category prealpha --xml-machine cheyenne --test-id cmepsv02
 
 # Command on Theia:
-$ ./create_test --testfile ./testlist_cmeps.Theia.txt --test-id cmepsv02
-
+$ ./create_test --xml-testlist ./testlist_cmeps.xml --xml-category prealpha --xml-machine theia --test-id cmepsv02
 
 ```
