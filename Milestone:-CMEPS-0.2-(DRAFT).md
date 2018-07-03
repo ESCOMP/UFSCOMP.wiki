@@ -239,7 +239,7 @@ Validation was performed on the fully coupled system (BMOM compset) by comparing
 | <img src="images/cmeps_v0.2/prog.temp.png"> |
 | *Figure 2.c: Comparison of potential temperature* |
 | <img src="images/cmeps_v0.2/prog.salt.png"> |  
-| *Figure 2.d: Comparison of saltinity* |
+| *Figure 2.d: Comparison of salinity* |
 
 ## <a name="limitations"/> Limitations
 
