@@ -218,10 +218,15 @@ Validation was performed on the fully coupled system (BMOM compset) by comparing
 | <img src="images/cmeps_v0.2/frc.taux.png"> |
 | *Figure 1.a: Comparison of taux* |
 | <img src="images/cmeps_v0.2/frc.tauy.png"> | 
+| *Figure 1.b: Comparison of tauy* |
 | <img src="images/cmeps_v0.2/frc.precip.png"> |
+| *Figure 1.c: Comparison of precipitation* |
 | <img src="images/cmeps_v0.2/frc.sw.png"> |
+| *Figure 1.d: Comparison of shortware radiation* |
 | <img src="images/cmeps_v0.2/frc.sensible.png"> |
+| *Figure 1.e: Comparison of sensible heat flux* |
 | <img src="images/cmeps_v0.2/frc.latent.png"> |
+| *Figure 1.f: Comparison of latent heat flux* |
 
 ### MOM6 Prognostic Output
 
