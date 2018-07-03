@@ -210,11 +210,17 @@ When the compset includes an active atmosphere (CAM) and data ocean (DOCN), the 
 
 ## Validation
 
+Validation was performed on the fully coupled system (BMOM compset) by comparing MOM6 forcings and prognostic output of the NUOPC-based system against the same runs using the MCT-based coupler, which was previously validated.  Each plot below has two panels: the top panel shows a variable from the MCT-based run and the bottom panel shows a variable from the NUOPC-based run.  All plots are shown at day 5 and indicate strong similarity under visual comparison.
+
 ### Forcings to MOM6
 |   |
 |:-:|
 | <img src="images/cmeps_v0.2/frc.taux.png"> |
 | <img src="images/cmeps_v0.2/frc.tauy.png"> | 
+| <img src="images/cmeps_v0.2/frc.precip.png"> |
+| <img src="images/cmeps_v0.2/frc.sw.png"> |
+| <img src="images/cmeps_v0.2/frc.sensible.png"> |
+| <img src="images/cmeps_v0.2/frc.latent.png"> |
 
 ### MOM6 Prognostic Output
 
