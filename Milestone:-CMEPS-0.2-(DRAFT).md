@@ -233,10 +233,13 @@ Validation was performed on the fully coupled system (BMOM compset) by comparing
 |   |
 |:-:|
 | <img src="images/cmeps_v0.2/prog.u.png"> |
+| *Figure 2.a: Comparison of u velocity* |
 | <img src="images/cmeps_v0.2/prog.v.png"> | 
+| *Figure 2.b: Comparison of v velocity* |
 | <img src="images/cmeps_v0.2/prog.temp.png"> |
+| *Figure 2.c: Comparison of potential temperature* |
 | <img src="images/cmeps_v0.2/prog.salt.png"> |  
-
+| *Figure 2.d: Comparison of saltinity* |
 
 ## <a name="limitations"/> Limitations
 
