@@ -210,6 +210,14 @@ When the compset includes an active atmosphere (CAM) and data ocean (DOCN), the 
 
 ## Validation
 
+|   |
+|:-:|
+| <img src="images/cmeps_v0.2/frc.taux.png"> |
+| *Figure 1.a* |
+| <img src="images/cmeps_v0.2/frc.tauy.png"> | 
+| *Figure 1.b* | 
+
+
 ## <a name="limitations"/> Limitations
 
 ### Local Copies of Component Repositories
