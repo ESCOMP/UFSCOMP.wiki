@@ -216,6 +216,7 @@ Validation was performed on the fully coupled system (BMOM compset) by comparing
 |   |
 |:-:|
 | <img src="images/cmeps_v0.2/frc.taux.png"> |
+| *Figure 1.a: Comparison of taux* |
 | <img src="images/cmeps_v0.2/frc.tauy.png"> | 
 | <img src="images/cmeps_v0.2/frc.precip.png"> |
 | <img src="images/cmeps_v0.2/frc.sw.png"> |
