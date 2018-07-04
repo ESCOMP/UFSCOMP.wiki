@@ -280,10 +280,27 @@ $ export PROJECT=<your project>   # account to charge for run
 # Build and run test suite
 $ cd cime/scripts
 
+# The following commands will run all of the included tests and compare
+# the results against previously generated baselines.
+
 # Command on Cheyenne:
-$ qcmd -- ./create_test --xml-testlist ./testlist_cmeps.xml --xml-category prealpha --xml-machine cheyenne --test-id cmepsv02
+$ qcmd -- ./create_test --xml-testlist ./testlist_cmeps.xml --xml-category prealpha --xml-machine cheyenne --test-id cmepsv02  --compare cmepsv02 --baseline-root /glade/work/dunlap/BASELINES
 
 # Command on Theia:
-$ ./create_test --xml-testlist ./testlist_cmeps.xml --xml-category prealpha --xml-machine theia --test-id cmepsv02
+$ ./create_test --xml-testlist ./testlist_cmeps.xml --xml-category prealpha --xml-machine theia --test-id cmepsv02 --compare cmepsv02
+
+# Check status of tests
+# The test suite may take some time to run, depending mostly on
+# how long each test must wait in the batch system queue.
+# After the test script completes, you can check the status of
+# the tests using the script cs.status.<test-id> in the scratch directory.
+
+# On Cheyenne:
+$ cd /glade/scratch/<user>
+$ ./cs.status.cmepsv02
+
+# On Theia:
+$ cd /scratch4/NCEPDEV/nems/noscrub/<user>/cimecases
+$ ./cs.status.cmepsv02
 
 ```
