@@ -250,7 +250,10 @@ CESM is in the process of transitioning all of their model components from priva
 CIME automatically downloads needed datasets such as forcing files and files containing grid remapping weights. There are several supported protocols for retrieving these datasets, including Subversion, GridFTP, ftp, and wget.  However, the Theia machine does not allow general outbound access via these protocols, so CIME is not able to retrieve this data.  As a workaround, all required input data for the supported compsets and tests have been provided in a local directory on Theia.  In the future, we will consider how to better support automatic retrieval on input data on Theia, including working with Theia system administrators to see if access can be opened for a trusted site that includes input data for community components.  More information about CIME's input data tools can be found in the [CIME User's Guide](http://esmci.github.io/cime/users_guide/building-a-case.html#input-data).
 
 ### Runs are Not Optimized
-No attempt has been made to optimize the included compsets/tests for performance.  The test runs have logs set to a high level of verbosity for debugging and diagnostics, leading to a large amount of I/O.  
+No attempt has been made to optimize the included compsets/tests for performance.  The test runs have logs set to a high level of verbosity for debugging and diagnostics, leading to a large amount of I/O.
+
+### Known Bug with CMOM Compset Test Case
+The CMOM test case fails its comparison against the baseline run.  This issue has been tracked down to two variables in the Mediator output that do not always match.  This likely indicates an issue inside the Mediator code and is actively being investigated.  
 
 ## Download, Build and Run
 
