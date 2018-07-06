@@ -307,7 +307,7 @@ $ ./cs.status.cmepsv02
 
 ```
 
-Here is example output from running the test status script above on Cheyenne.  All tests should indicate PASS, with the exception of the CMOM test case BASELINE comparison.  This is a known bug that will be resolved in the next release.
+Here is example output from running the test status script above on Cheyenne.  **All tests should indicate PASS, with the exception of the CMOM test case BASELINE comparison.**  This is a known bug that will be resolved in the next release.
 
 ### Example Test Suite Output
 
