@@ -11,7 +11,6 @@ The milestone also demonstrates an approach to repository management in which a 
 ### Supported Platforms
 This milestone has been tested successfully on these platforms:
 - Cheyenne/NCAR
-- Hobart/NCAR
 - Theia/NOAA
 
 ### Supported Compsets
