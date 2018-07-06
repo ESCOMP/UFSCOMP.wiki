@@ -251,8 +251,8 @@ CIME automatically downloads needed datasets such as forcing files and files con
 ### Runs are Not Optimized
 No attempt has been made to optimize the included compsets/tests for performance.  The test runs have logs set to a high level of verbosity for debugging and diagnostics, leading to a large amount of I/O.
 
-### Known Bug with CMOM Compset Test Case
-The CMOM test case fails its comparison against the baseline run.  This issue has been tracked down to two variables in the Mediator output that do not always match.  This likely indicates an issue inside the Mediator code and is actively being investigated.  
+### Known Bug with CMOM and GMOM Compset Test Cases
+The CMOM and GMOM test cases may fail their comparison against the baseline run.  This issue has been tracked down to two diagnostic variables in the Mediator history output that do not always match.  This likely indicates an issue inside the Mediator code and is actively being investigated.  
 
 ## Download, Build and Run
 
@@ -307,7 +307,7 @@ $ ./cs.status.cmepsv02
 
 ```
 
-Here is example output from running the test status script above on Cheyenne.  **All tests should indicate PASS, with the exception of the CMOM test case BASELINE comparison.**  This is a known bug that will be resolved in the next release.
+Here is example output from running the test status script above on Cheyenne.  **All tests should indicate PASS, with the exception of the CMOM and GMOM test case BASELINE comparisons.**  This is a known bug affecting two Mediator diagnostic fields and will be resolved in the next release.
 
 ### Example Test Suite Output
 
