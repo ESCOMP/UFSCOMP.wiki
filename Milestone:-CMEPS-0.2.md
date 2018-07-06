@@ -304,3 +304,209 @@ $ cd /scratch4/NCEPDEV/nems/noscrub/<user>/cimecases
 $ ./cs.status.cmepsv02
 
 ```
+
+Here is example output from running the test status script above on Cheyenne.  All tests should indicate PASS, with the exception of the CMOM test case BASELINE comparison.  This is a known bug that will be resolved in the next release.
+
+### Example Test Suite Output
+
+```
+  SMS_Vmct.f19_g16.X.cheyenne_intel (Overall: PASS) details:
+    PASS SMS_Vmct.f19_g16.X.cheyenne_intel CREATE_NEWCASE
+    PASS SMS_Vmct.f19_g16.X.cheyenne_intel XML
+    PASS SMS_Vmct.f19_g16.X.cheyenne_intel SETUP
+    PASS SMS_Vmct.f19_g16.X.cheyenne_intel SHAREDLIB_BUILD time=3
+    PASS SMS_Vmct.f19_g16.X.cheyenne_intel NLCOMP
+    PASS SMS_Vmct.f19_g16.X.cheyenne_intel MODEL_BUILD time=24
+    PASS SMS_Vmct.f19_g16.X.cheyenne_intel SUBMIT
+    PASS SMS_Vmct.f19_g16.X.cheyenne_intel RUN time=42
+    PASS SMS_Vmct.f19_g16.X.cheyenne_intel BASELINE cmepsv02
+    PASS SMS_Vmct.f19_g16.X.cheyenne_intel MEMCOMP
+    PASS SMS_Vmct.f19_g16.X.cheyenne_intel TPUTCOMP
+    PASS SMS_Vmct.f19_g16.X.cheyenne_intel MEMLEAK
+  SMS_Vmct_Ld1.T31_g37_rx1.A.cheyenne_intel (Overall: PASS) details:
+    PASS SMS_Vmct_Ld1.T31_g37_rx1.A.cheyenne_intel CREATE_NEWCASE
+    PASS SMS_Vmct_Ld1.T31_g37_rx1.A.cheyenne_intel XML
+    PASS SMS_Vmct_Ld1.T31_g37_rx1.A.cheyenne_intel SETUP
+    PASS SMS_Vmct_Ld1.T31_g37_rx1.A.cheyenne_intel SHAREDLIB_BUILD time=3
+    PASS SMS_Vmct_Ld1.T31_g37_rx1.A.cheyenne_intel NLCOMP
+    PASS SMS_Vmct_Ld1.T31_g37_rx1.A.cheyenne_intel MODEL_BUILD time=26
+    PASS SMS_Vmct_Ld1.T31_g37_rx1.A.cheyenne_intel SUBMIT
+    PASS SMS_Vmct_Ld1.T31_g37_rx1.A.cheyenne_intel RUN time=7
+    PASS SMS_Vmct_Ld1.T31_g37_rx1.A.cheyenne_intel BASELINE cmepsv02
+    PASS SMS_Vmct_Ld1.T31_g37_rx1.A.cheyenne_intel MEMLEAK insuffiencient data for memleak test
+  SMS_Vmct_Ld5.f19_g16.BMOM.cheyenne_intel.allactive-nuopc_cap_io (Overall: PASS) details:
+    PASS SMS_Vmct_Ld5.f19_g16.BMOM.cheyenne_intel.allactive-nuopc_cap_io CREATE_NEWCASE
+    PASS SMS_Vmct_Ld5.f19_g16.BMOM.cheyenne_intel.allactive-nuopc_cap_io XML
+    PASS SMS_Vmct_Ld5.f19_g16.BMOM.cheyenne_intel.allactive-nuopc_cap_io SETUP
+    PASS SMS_Vmct_Ld5.f19_g16.BMOM.cheyenne_intel.allactive-nuopc_cap_io SHAREDLIB_BUILD time=153
+    PASS SMS_Vmct_Ld5.f19_g16.BMOM.cheyenne_intel.allactive-nuopc_cap_io NLCOMP
+    PASS SMS_Vmct_Ld5.f19_g16.BMOM.cheyenne_intel.allactive-nuopc_cap_io MODEL_BUILD time=317
+    PASS SMS_Vmct_Ld5.f19_g16.BMOM.cheyenne_intel.allactive-nuopc_cap_io SUBMIT
+    PASS SMS_Vmct_Ld5.f19_g16.BMOM.cheyenne_intel.allactive-nuopc_cap_io RUN time=273
+    PASS SMS_Vmct_Ld5.f19_g16.BMOM.cheyenne_intel.allactive-nuopc_cap_io BASELINE cmepsv02
+    PASS SMS_Vmct_Ld5.f19_g16.BMOM.cheyenne_intel.allactive-nuopc_cap_io MEMCOMP
+    PASS SMS_Vmct_Ld5.f19_g16.BMOM.cheyenne_intel.allactive-nuopc_cap_io TPUTCOMP
+    PASS SMS_Vmct_Ld5.f19_g16.BMOM.cheyenne_intel.allactive-nuopc_cap_io MEMLEAK
+  SMS_Vmct_Ld5.T62_g16.CMOM.cheyenne_intel.mom-nuopc_cap (Overall: PASS) details:
+    PASS SMS_Vmct_Ld5.T62_g16.CMOM.cheyenne_intel.mom-nuopc_cap CREATE_NEWCASE
+    PASS SMS_Vmct_Ld5.T62_g16.CMOM.cheyenne_intel.mom-nuopc_cap XML
+    PASS SMS_Vmct_Ld5.T62_g16.CMOM.cheyenne_intel.mom-nuopc_cap SETUP
+    PASS SMS_Vmct_Ld5.T62_g16.CMOM.cheyenne_intel.mom-nuopc_cap SHAREDLIB_BUILD time=4
+    PASS SMS_Vmct_Ld5.T62_g16.CMOM.cheyenne_intel.mom-nuopc_cap NLCOMP
+    PASS SMS_Vmct_Ld5.T62_g16.CMOM.cheyenne_intel.mom-nuopc_cap MODEL_BUILD time=306
+    PASS SMS_Vmct_Ld5.T62_g16.CMOM.cheyenne_intel.mom-nuopc_cap SUBMIT
+    PASS SMS_Vmct_Ld5.T62_g16.CMOM.cheyenne_intel.mom-nuopc_cap RUN time=250
+    PASS SMS_Vmct_Ld5.T62_g16.CMOM.cheyenne_intel.mom-nuopc_cap BASELINE cmepsv02
+    PASS SMS_Vmct_Ld5.T62_g16.CMOM.cheyenne_intel.mom-nuopc_cap MEMCOMP
+    PASS SMS_Vmct_Ld5.T62_g16.CMOM.cheyenne_intel.mom-nuopc_cap TPUTCOMP
+    PASS SMS_Vmct_Ld5.T62_g16.CMOM.cheyenne_intel.mom-nuopc_cap MEMLEAK
+  SMS_Vmct_Ld5.T62_g16.GMOM.cheyenne_intel.mom-nuopc_cap (Overall: PASS) details:
+    PASS SMS_Vmct_Ld5.T62_g16.GMOM.cheyenne_intel.mom-nuopc_cap CREATE_NEWCASE
+    PASS SMS_Vmct_Ld5.T62_g16.GMOM.cheyenne_intel.mom-nuopc_cap XML
+    PASS SMS_Vmct_Ld5.T62_g16.GMOM.cheyenne_intel.mom-nuopc_cap SETUP
+    PASS SMS_Vmct_Ld5.T62_g16.GMOM.cheyenne_intel.mom-nuopc_cap SHAREDLIB_BUILD time=4
+    PASS SMS_Vmct_Ld5.T62_g16.GMOM.cheyenne_intel.mom-nuopc_cap NLCOMP
+    PASS SMS_Vmct_Ld5.T62_g16.GMOM.cheyenne_intel.mom-nuopc_cap MODEL_BUILD time=306
+    PASS SMS_Vmct_Ld5.T62_g16.GMOM.cheyenne_intel.mom-nuopc_cap SUBMIT
+    PASS SMS_Vmct_Ld5.T62_g16.GMOM.cheyenne_intel.mom-nuopc_cap RUN time=543
+    PASS SMS_Vmct_Ld5.T62_g16.GMOM.cheyenne_intel.mom-nuopc_cap BASELINE cmepsv02
+    PASS SMS_Vmct_Ld5.T62_g16.GMOM.cheyenne_intel.mom-nuopc_cap MEMCOMP
+    PASS SMS_Vmct_Ld5.T62_g16.GMOM.cheyenne_intel.mom-nuopc_cap TPUTCOMP
+    PASS SMS_Vmct_Ld5.T62_g16.GMOM.cheyenne_intel.mom-nuopc_cap MEMLEAK
+  SMS_Vmct_Ld5.T62_g37.DTEST.cheyenne_intel.cice-nuopc_cap (Overall: PASS) details:
+    PASS SMS_Vmct_Ld5.T62_g37.DTEST.cheyenne_intel.cice-nuopc_cap CREATE_NEWCASE
+    PASS SMS_Vmct_Ld5.T62_g37.DTEST.cheyenne_intel.cice-nuopc_cap XML
+    PASS SMS_Vmct_Ld5.T62_g37.DTEST.cheyenne_intel.cice-nuopc_cap SETUP
+    PASS SMS_Vmct_Ld5.T62_g37.DTEST.cheyenne_intel.cice-nuopc_cap SHAREDLIB_BUILD time=4
+    PASS SMS_Vmct_Ld5.T62_g37.DTEST.cheyenne_intel.cice-nuopc_cap NLCOMP
+    PASS SMS_Vmct_Ld5.T62_g37.DTEST.cheyenne_intel.cice-nuopc_cap MODEL_BUILD time=303
+    PASS SMS_Vmct_Ld5.T62_g37.DTEST.cheyenne_intel.cice-nuopc_cap SUBMIT
+    PASS SMS_Vmct_Ld5.T62_g37.DTEST.cheyenne_intel.cice-nuopc_cap RUN time=35
+    PASS SMS_Vmct_Ld5.T62_g37.DTEST.cheyenne_intel.cice-nuopc_cap BASELINE cmepsv02
+    PASS SMS_Vmct_Ld5.T62_g37.DTEST.cheyenne_intel.cice-nuopc_cap MEMCOMP
+    PASS SMS_Vmct_Ld5.T62_g37.DTEST.cheyenne_intel.cice-nuopc_cap TPUTCOMP
+    PASS SMS_Vmct_Ld5.T62_g37.DTEST.cheyenne_intel.cice-nuopc_cap MEMLEAK
+  SMS_Vmct_Ln5.f19_g16.F2000Nuopc.cheyenne_intel.cam-nuopc_cap (Overall: PASS) details:
+    PASS SMS_Vmct_Ln5.f19_g16.F2000Nuopc.cheyenne_intel.cam-nuopc_cap CREATE_NEWCASE
+    PASS SMS_Vmct_Ln5.f19_g16.F2000Nuopc.cheyenne_intel.cam-nuopc_cap XML
+    PASS SMS_Vmct_Ln5.f19_g16.F2000Nuopc.cheyenne_intel.cam-nuopc_cap SETUP
+    PASS SMS_Vmct_Ln5.f19_g16.F2000Nuopc.cheyenne_intel.cam-nuopc_cap SHAREDLIB_BUILD time=146
+    PASS SMS_Vmct_Ln5.f19_g16.F2000Nuopc.cheyenne_intel.cam-nuopc_cap NLCOMP
+    PASS SMS_Vmct_Ln5.f19_g16.F2000Nuopc.cheyenne_intel.cam-nuopc_cap MODEL_BUILD time=129
+    PASS SMS_Vmct_Ln5.f19_g16.F2000Nuopc.cheyenne_intel.cam-nuopc_cap SUBMIT
+    PASS SMS_Vmct_Ln5.f19_g16.F2000Nuopc.cheyenne_intel.cam-nuopc_cap RUN time=60
+    PASS SMS_Vmct_Ln5.f19_g16.F2000Nuopc.cheyenne_intel.cam-nuopc_cap BASELINE cmepsv02
+    PASS SMS_Vmct_Ln5.f19_g16.F2000Nuopc.cheyenne_intel.cam-nuopc_cap MEMLEAK insuffiencient data for memleak test
+  SMS_Vmct_Ln5.f45_f45_mg37.I2000Clm50SpNuopc.cheyenne_intel.clm-nuopc_cap (Overall: PASS) details:
+    PASS SMS_Vmct_Ln5.f45_f45_mg37.I2000Clm50SpNuopc.cheyenne_intel.clm-nuopc_cap CREATE_NEWCASE
+    PASS SMS_Vmct_Ln5.f45_f45_mg37.I2000Clm50SpNuopc.cheyenne_intel.clm-nuopc_cap XML
+    PASS SMS_Vmct_Ln5.f45_f45_mg37.I2000Clm50SpNuopc.cheyenne_intel.clm-nuopc_cap SETUP
+    PASS SMS_Vmct_Ln5.f45_f45_mg37.I2000Clm50SpNuopc.cheyenne_intel.clm-nuopc_cap SHAREDLIB_BUILD time=117
+    PASS SMS_Vmct_Ln5.f45_f45_mg37.I2000Clm50SpNuopc.cheyenne_intel.clm-nuopc_cap NLCOMP
+    PASS SMS_Vmct_Ln5.f45_f45_mg37.I2000Clm50SpNuopc.cheyenne_intel.clm-nuopc_cap MODEL_BUILD time=27
+    PASS SMS_Vmct_Ln5.f45_f45_mg37.I2000Clm50SpNuopc.cheyenne_intel.clm-nuopc_cap SUBMIT
+    PASS SMS_Vmct_Ln5.f45_f45_mg37.I2000Clm50SpNuopc.cheyenne_intel.clm-nuopc_cap RUN time=29
+    PASS SMS_Vmct_Ln5.f45_f45_mg37.I2000Clm50SpNuopc.cheyenne_intel.clm-nuopc_cap BASELINE cmepsv02
+    PASS SMS_Vmct_Ln5.f45_f45_mg37.I2000Clm50SpNuopc.cheyenne_intel.clm-nuopc_cap MEMLEAK insuffiencient data for memleak test
+  SMS_Vmct_Ln5.ne16_ne16_mg17.QPC4.cheyenne_intel.cam-nuopc_cap (Overall: PASS) details:
+    PASS SMS_Vmct_Ln5.ne16_ne16_mg17.QPC4.cheyenne_intel.cam-nuopc_cap CREATE_NEWCASE
+    PASS SMS_Vmct_Ln5.ne16_ne16_mg17.QPC4.cheyenne_intel.cam-nuopc_cap XML
+    PASS SMS_Vmct_Ln5.ne16_ne16_mg17.QPC4.cheyenne_intel.cam-nuopc_cap SETUP
+    PASS SMS_Vmct_Ln5.ne16_ne16_mg17.QPC4.cheyenne_intel.cam-nuopc_cap SHAREDLIB_BUILD time=4
+    PASS SMS_Vmct_Ln5.ne16_ne16_mg17.QPC4.cheyenne_intel.cam-nuopc_cap NLCOMP
+    PASS SMS_Vmct_Ln5.ne16_ne16_mg17.QPC4.cheyenne_intel.cam-nuopc_cap MODEL_BUILD time=133
+    PASS SMS_Vmct_Ln5.ne16_ne16_mg17.QPC4.cheyenne_intel.cam-nuopc_cap SUBMIT
+    PASS SMS_Vmct_Ln5.ne16_ne16_mg17.QPC4.cheyenne_intel.cam-nuopc_cap RUN time=9
+    PASS SMS_Vmct_Ln5.ne16_ne16_mg17.QPC4.cheyenne_intel.cam-nuopc_cap BASELINE cmepsv02
+    PASS SMS_Vmct_Ln5.ne16_ne16_mg17.QPC4.cheyenne_intel.cam-nuopc_cap MEMLEAK insuffiencient data for memleak test
+  SMS_Vnuopc.f19_g16.X.cheyenne_intel (Overall: PASS) details:
+    PASS SMS_Vnuopc.f19_g16.X.cheyenne_intel CREATE_NEWCASE
+    PASS SMS_Vnuopc.f19_g16.X.cheyenne_intel XML
+    PASS SMS_Vnuopc.f19_g16.X.cheyenne_intel SETUP
+    PASS SMS_Vnuopc.f19_g16.X.cheyenne_intel SHAREDLIB_BUILD time=104
+    PASS SMS_Vnuopc.f19_g16.X.cheyenne_intel NLCOMP
+    PASS SMS_Vnuopc.f19_g16.X.cheyenne_intel MODEL_BUILD time=36
+    PASS SMS_Vnuopc.f19_g16.X.cheyenne_intel SUBMIT
+    PASS SMS_Vnuopc.f19_g16.X.cheyenne_intel RUN time=109
+    PASS SMS_Vnuopc.f19_g16.X.cheyenne_intel BASELINE cmepsv02
+  SMS_Vnuopc_Ld1.T31_g37_rx1.A.cheyenne_intel (Overall: PASS) details:
+    PASS SMS_Vnuopc_Ld1.T31_g37_rx1.A.cheyenne_intel CREATE_NEWCASE
+    PASS SMS_Vnuopc_Ld1.T31_g37_rx1.A.cheyenne_intel XML
+    PASS SMS_Vnuopc_Ld1.T31_g37_rx1.A.cheyenne_intel SETUP
+    PASS SMS_Vnuopc_Ld1.T31_g37_rx1.A.cheyenne_intel SHAREDLIB_BUILD time=4
+    PASS SMS_Vnuopc_Ld1.T31_g37_rx1.A.cheyenne_intel NLCOMP
+    PASS SMS_Vnuopc_Ld1.T31_g37_rx1.A.cheyenne_intel MODEL_BUILD time=35
+    PASS SMS_Vnuopc_Ld1.T31_g37_rx1.A.cheyenne_intel SUBMIT
+    PASS SMS_Vnuopc_Ld1.T31_g37_rx1.A.cheyenne_intel RUN time=16
+    PASS SMS_Vnuopc_Ld1.T31_g37_rx1.A.cheyenne_intel BASELINE cmepsv02
+  SMS_Vnuopc_Ld5.f19_g16.BMOM.cheyenne_intel.allactive-nuopc_cap_io (Overall: PASS) details:
+    PASS SMS_Vnuopc_Ld5.f19_g16.BMOM.cheyenne_intel.allactive-nuopc_cap_io CREATE_NEWCASE
+    PASS SMS_Vnuopc_Ld5.f19_g16.BMOM.cheyenne_intel.allactive-nuopc_cap_io XML
+    PASS SMS_Vnuopc_Ld5.f19_g16.BMOM.cheyenne_intel.allactive-nuopc_cap_io SETUP
+    PASS SMS_Vnuopc_Ld5.f19_g16.BMOM.cheyenne_intel.allactive-nuopc_cap_io SHAREDLIB_BUILD time=128
+    PASS SMS_Vnuopc_Ld5.f19_g16.BMOM.cheyenne_intel.allactive-nuopc_cap_io NLCOMP
+    PASS SMS_Vnuopc_Ld5.f19_g16.BMOM.cheyenne_intel.allactive-nuopc_cap_io MODEL_BUILD time=338
+    PASS SMS_Vnuopc_Ld5.f19_g16.BMOM.cheyenne_intel.allactive-nuopc_cap_io SUBMIT
+    PASS SMS_Vnuopc_Ld5.f19_g16.BMOM.cheyenne_intel.allactive-nuopc_cap_io RUN time=321
+    PASS SMS_Vnuopc_Ld5.f19_g16.BMOM.cheyenne_intel.allactive-nuopc_cap_io BASELINE cmepsv02
+  SMS_Vnuopc_Ld5.T62_g16.CMOM.cheyenne_intel.mom-nuopc_cap (Overall: DIFF) details:
+    PASS SMS_Vnuopc_Ld5.T62_g16.CMOM.cheyenne_intel.mom-nuopc_cap CREATE_NEWCASE
+    PASS SMS_Vnuopc_Ld5.T62_g16.CMOM.cheyenne_intel.mom-nuopc_cap XML
+    PASS SMS_Vnuopc_Ld5.T62_g16.CMOM.cheyenne_intel.mom-nuopc_cap SETUP
+    PASS SMS_Vnuopc_Ld5.T62_g16.CMOM.cheyenne_intel.mom-nuopc_cap SHAREDLIB_BUILD time=4
+    PASS SMS_Vnuopc_Ld5.T62_g16.CMOM.cheyenne_intel.mom-nuopc_cap NLCOMP
+    PASS SMS_Vnuopc_Ld5.T62_g16.CMOM.cheyenne_intel.mom-nuopc_cap MODEL_BUILD time=324
+    PASS SMS_Vnuopc_Ld5.T62_g16.CMOM.cheyenne_intel.mom-nuopc_cap SUBMIT
+    PASS SMS_Vnuopc_Ld5.T62_g16.CMOM.cheyenne_intel.mom-nuopc_cap RUN time=276
+    FAIL SMS_Vnuopc_Ld5.T62_g16.CMOM.cheyenne_intel.mom-nuopc_cap BASELINE cmepsv02
+  SMS_Vnuopc_Ld5.T62_g16.GMOM.cheyenne_intel.mom-nuopc_cap (Overall: PASS) details:
+    PASS SMS_Vnuopc_Ld5.T62_g16.GMOM.cheyenne_intel.mom-nuopc_cap CREATE_NEWCASE
+    PASS SMS_Vnuopc_Ld5.T62_g16.GMOM.cheyenne_intel.mom-nuopc_cap XML
+    PASS SMS_Vnuopc_Ld5.T62_g16.GMOM.cheyenne_intel.mom-nuopc_cap SETUP
+    PASS SMS_Vnuopc_Ld5.T62_g16.GMOM.cheyenne_intel.mom-nuopc_cap SHAREDLIB_BUILD time=4
+    PASS SMS_Vnuopc_Ld5.T62_g16.GMOM.cheyenne_intel.mom-nuopc_cap NLCOMP
+    PASS SMS_Vnuopc_Ld5.T62_g16.GMOM.cheyenne_intel.mom-nuopc_cap MODEL_BUILD time=327
+    PASS SMS_Vnuopc_Ld5.T62_g16.GMOM.cheyenne_intel.mom-nuopc_cap SUBMIT
+    PASS SMS_Vnuopc_Ld5.T62_g16.GMOM.cheyenne_intel.mom-nuopc_cap RUN time=570
+    PASS SMS_Vnuopc_Ld5.T62_g16.GMOM.cheyenne_intel.mom-nuopc_cap BASELINE cmepsv02
+  SMS_Vnuopc_Ld5.T62_g37.DTEST.cheyenne_intel.cice-nuopc_cap (Overall: PASS) details:
+    PASS SMS_Vnuopc_Ld5.T62_g37.DTEST.cheyenne_intel.cice-nuopc_cap CREATE_NEWCASE
+    PASS SMS_Vnuopc_Ld5.T62_g37.DTEST.cheyenne_intel.cice-nuopc_cap XML
+    PASS SMS_Vnuopc_Ld5.T62_g37.DTEST.cheyenne_intel.cice-nuopc_cap SETUP
+    PASS SMS_Vnuopc_Ld5.T62_g37.DTEST.cheyenne_intel.cice-nuopc_cap SHAREDLIB_BUILD time=4
+    PASS SMS_Vnuopc_Ld5.T62_g37.DTEST.cheyenne_intel.cice-nuopc_cap NLCOMP
+    PASS SMS_Vnuopc_Ld5.T62_g37.DTEST.cheyenne_intel.cice-nuopc_cap MODEL_BUILD time=321
+    PASS SMS_Vnuopc_Ld5.T62_g37.DTEST.cheyenne_intel.cice-nuopc_cap SUBMIT
+    PASS SMS_Vnuopc_Ld5.T62_g37.DTEST.cheyenne_intel.cice-nuopc_cap RUN time=47
+    PASS SMS_Vnuopc_Ld5.T62_g37.DTEST.cheyenne_intel.cice-nuopc_cap BASELINE cmepsv02
+  SMS_Vnuopc_Ln5.f19_g16.F2000Nuopc.cheyenne_intel.cam-nuopc_cap (Overall: PASS) details:
+    PASS SMS_Vnuopc_Ln5.f19_g16.F2000Nuopc.cheyenne_intel.cam-nuopc_cap CREATE_NEWCASE
+    PASS SMS_Vnuopc_Ln5.f19_g16.F2000Nuopc.cheyenne_intel.cam-nuopc_cap XML
+    PASS SMS_Vnuopc_Ln5.f19_g16.F2000Nuopc.cheyenne_intel.cam-nuopc_cap SETUP
+    PASS SMS_Vnuopc_Ln5.f19_g16.F2000Nuopc.cheyenne_intel.cam-nuopc_cap SHAREDLIB_BUILD time=153
+    PASS SMS_Vnuopc_Ln5.f19_g16.F2000Nuopc.cheyenne_intel.cam-nuopc_cap NLCOMP
+    PASS SMS_Vnuopc_Ln5.f19_g16.F2000Nuopc.cheyenne_intel.cam-nuopc_cap MODEL_BUILD time=146
+    PASS SMS_Vnuopc_Ln5.f19_g16.F2000Nuopc.cheyenne_intel.cam-nuopc_cap SUBMIT
+    PASS SMS_Vnuopc_Ln5.f19_g16.F2000Nuopc.cheyenne_intel.cam-nuopc_cap RUN time=73
+    PASS SMS_Vnuopc_Ln5.f19_g16.F2000Nuopc.cheyenne_intel.cam-nuopc_cap BASELINE cmepsv02
+  SMS_Vnuopc_Ln5.f45_f45_mg37.I2000Clm50SpNuopc.cheyenne_intel.clm-nuopc_cap (Overall: PASS) details:
+    PASS SMS_Vnuopc_Ln5.f45_f45_mg37.I2000Clm50SpNuopc.cheyenne_intel.clm-nuopc_cap CREATE_NEWCASE
+    PASS SMS_Vnuopc_Ln5.f45_f45_mg37.I2000Clm50SpNuopc.cheyenne_intel.clm-nuopc_cap XML
+    PASS SMS_Vnuopc_Ln5.f45_f45_mg37.I2000Clm50SpNuopc.cheyenne_intel.clm-nuopc_cap SETUP
+    PASS SMS_Vnuopc_Ln5.f45_f45_mg37.I2000Clm50SpNuopc.cheyenne_intel.clm-nuopc_cap SHAREDLIB_BUILD time=154
+    PASS SMS_Vnuopc_Ln5.f45_f45_mg37.I2000Clm50SpNuopc.cheyenne_intel.clm-nuopc_cap NLCOMP
+    PASS SMS_Vnuopc_Ln5.f45_f45_mg37.I2000Clm50SpNuopc.cheyenne_intel.clm-nuopc_cap MODEL_BUILD time=38
+    PASS SMS_Vnuopc_Ln5.f45_f45_mg37.I2000Clm50SpNuopc.cheyenne_intel.clm-nuopc_cap SUBMIT
+    PASS SMS_Vnuopc_Ln5.f45_f45_mg37.I2000Clm50SpNuopc.cheyenne_intel.clm-nuopc_cap RUN time=30
+    PASS SMS_Vnuopc_Ln5.f45_f45_mg37.I2000Clm50SpNuopc.cheyenne_intel.clm-nuopc_cap BASELINE cmepsv02
+  SMS_Vnuopc_Ln5.ne16_ne16_mg17.QPC4.cheyenne_intel.cam-nuopc_cap (Overall: PASS) details:
+    PASS SMS_Vnuopc_Ln5.ne16_ne16_mg17.QPC4.cheyenne_intel.cam-nuopc_cap CREATE_NEWCASE
+    PASS SMS_Vnuopc_Ln5.ne16_ne16_mg17.QPC4.cheyenne_intel.cam-nuopc_cap XML
+    PASS SMS_Vnuopc_Ln5.ne16_ne16_mg17.QPC4.cheyenne_intel.cam-nuopc_cap SETUP
+    PASS SMS_Vnuopc_Ln5.ne16_ne16_mg17.QPC4.cheyenne_intel.cam-nuopc_cap SHAREDLIB_BUILD time=4
+    PASS SMS_Vnuopc_Ln5.ne16_ne16_mg17.QPC4.cheyenne_intel.cam-nuopc_cap NLCOMP
+    PASS SMS_Vnuopc_Ln5.ne16_ne16_mg17.QPC4.cheyenne_intel.cam-nuopc_cap MODEL_BUILD time=144
+    PASS SMS_Vnuopc_Ln5.ne16_ne16_mg17.QPC4.cheyenne_intel.cam-nuopc_cap SUBMIT
+    PASS SMS_Vnuopc_Ln5.ne16_ne16_mg17.QPC4.cheyenne_intel.cam-nuopc_cap RUN time=14
+    PASS SMS_Vnuopc_Ln5.ne16_ne16_mg17.QPC4.cheyenne_intel.cam-nuopc_cap BASELINE cmepsv02
+```
