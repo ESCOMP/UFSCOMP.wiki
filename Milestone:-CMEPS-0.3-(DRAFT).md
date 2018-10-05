@@ -18,7 +18,7 @@ ifrad - fraction of ocn on a grid at last radiation time
 ofrad - fraction of ice on a grid at last radiation time
 ```
 
-The set of fractions for a particular grid (such as the atmosphere grid) are maintained in a field bundle. The actual field bundles are stored in the array `FBFrac(compid)`. In shorthand notation, the fractions bundles are:
+The set of fractions for a particular grid (such as the atmosphere grid) are maintained in a field bundle. The actual field bundles are stored in the array `FBFrac(compid)`. Using a shorthand notation, the fractions bundles are:
 ```
 fractions_atm - fractions on the atmosphere grid (afrac, ifrac, ofrac, lfrac, lfrin)
 fractions_ocn - fractions on the ocean grid (afrac, ifrac, ofrac, ifrad, ofrad)
@@ -35,6 +35,9 @@ The Mediator makes the following assumptions:
 - The land fraction is static, so once initialized it never changes. 
 
 #### Initialization of Fractions
+
+Initialization of the fractions happens during the DataInitialize phase of the NUOPC initialization sequence. The basic procedure is:
+
 
 
 
