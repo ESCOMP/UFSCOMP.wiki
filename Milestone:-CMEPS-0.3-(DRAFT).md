@@ -1,6 +1,11 @@
 (This page is in progress...)
 
-This milestone enables FV3GFS coupled with the CMEPS mediator using the CIME workflow.
+This milestone is a release of the Community Mediator for Earth Prediction Systems (CMEPS) that supports coupling with NOAA's FV3GFS global atmosphere model.  The release includes two compset configurations:
+
+* F2000fv3gfs - Active atmosphere (FV3GFS) coupled to a data ocean model and Los Alamos Sea Ice (CICE5) model using prescribed ice dynamics.
+* B2000fv3gfs - Active atmosphere (FV3GFS), ocean (MOM6) and sea ice (CICE5).
+
+The workflow is provided by the Common Infrastructure for Modeling the Earth (CIME).
 
 ## Masking and Fractional Cells
 
