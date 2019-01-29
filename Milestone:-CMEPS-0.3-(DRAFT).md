@@ -38,6 +38,9 @@ $ ./create_newcase --compset UFS_S2S --res C96_t016 --case ufs.s2s  \
 $ ./case.setup
 $ ./case.build
 
+# Turn off Restarts
+$ ./xmlchange REST_OPTION=never
+
 # Submit the Run
 $ ./case.submit
 
