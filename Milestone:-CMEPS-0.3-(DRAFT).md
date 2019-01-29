@@ -1,4 +1,52 @@
 (This page is in progress...)
 
-This milestone is a release of the Community Mediator for Earth Prediction Systems (CMEPS) that supports coupling with NOAA's FV3GFS global atmosphere model.  The release include a compset configuration of the Unified Forecast System (UFS) Subseasonal to Seasonal coupled application with FV3GFS, MOM6 and CICE5. The workflow is provided by the Common Infrastructure for Modeling the Earth (CIME).
+This milestone is a release of the Community Mediator for Earth Prediction Systems (CMEPS) that supports coupling with NOAA's FV3GFS global atmosphere model.  The release include a compset configuration of the Unified Forecast System (UFS) Subseasonal to Seasonal coupled application with FV3GFS, MOM6 and CICE5. The workflow is provided by the Common Infrastructure for Modeling the Earth (CIME). 
 
+## Current Limitations and Known Bugs
+Please be aware of the following limitations that we are working to address:
+1. Repository
+2. Restarts
+3. ESMF tag
+
+## Download, Build and Run
+
+```
+# Clone UFSCOMP umbrella repository
+$ git clone https://github.com/ESCOMP/UFSCOMP.git
+$ cd UFSCOMP
+$ git checkout app_fv3gfs-cmeps
+
+# Check out all model components and CIME
+# IMPORTANT: Use the appropriate Externals files for your platform
+
+# Cheyenne:
+$ ./manage_externals/checkout_externals
+
+# Stampede2:
+$ ./manage_externals/checkout_externals -e Externals.Stampede2.cfg
+
+# Theia:  
+$ ./manage_externals/checkout_externals -e Externals.Theia.cfg
+
+# Create UFS S2S case using the name "ufs.s2s" (the user can choose any name)
+$ cd cime/scripts
+$ ./create_newcase --compset UFS_S2S --res C96_t016 --case ufs.s2s --driver nuopc --run-unsupported
+
+# Setup and Build
+$ ./case.setup
+$ ./case.build
+
+# Submit the Run
+$ ./case.submit
+
+# Output appears in the case run directory:
+# On Cheyenne:
+$ cd /glade/scratch/<user>/ufs.s2s
+
+# On Stampede2:
+$ cd $SCRATCH/ufs.s2s
+
+# On Theia:
+$ cd /scratch4/NCEPDEV/nems/noscrub/<user>/cimecases/ufs.s2s
+
+```
