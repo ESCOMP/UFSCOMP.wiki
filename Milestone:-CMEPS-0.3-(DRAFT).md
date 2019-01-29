@@ -8,6 +8,7 @@ Please be aware of the following limitations that we are working to address:
 2. The mediator is currently failing when attempting to write restart files. That option is turned off in order to complete the runs.
 3. A snapshot tag of ESMF is needed.
 4. MOM6 and FV3 must be run on separate sets of processors due to an interaction with FMS when both are called on the same processors. This is the default configuration and is preferable anyway because it allows for concurrency in the system.
+5. Only the C96 atmosphere and 2/3 degree tripolar ocean/ice grid resolutions are set up.
 
 ## Download, Build and Run
 
