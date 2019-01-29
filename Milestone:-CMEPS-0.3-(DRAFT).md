@@ -4,9 +4,9 @@ This milestone is a release of the Community Mediator for Earth Prediction Syste
 
 ## Current Limitations and Known Bugs
 Please be aware of the following limitations that we are working to address:
-1. Repository
-2. Restarts
-3. ESMF tag
+1. The FV3GFS repository is not publicly available so a local git repository is provided on local platforms.
+2. The mediator is currently failing when attempting to write restart files. That option is turned off in order to complete the runs.
+3. A snapshot tag of ESMF is needed.
 
 ## Download, Build and Run
 
