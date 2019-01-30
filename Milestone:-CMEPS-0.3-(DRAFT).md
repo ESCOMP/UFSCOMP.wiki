@@ -40,6 +40,7 @@ $ ./case.setup
 $ ./case.build
 
 # Turn off Restarts
+# NOTE: This currently required due to known issue in writing mediator restart files
 $ ./xmlchange REST_OPTION=never
 
 # Submit the Run
