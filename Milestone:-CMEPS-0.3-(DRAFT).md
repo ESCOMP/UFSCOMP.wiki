@@ -32,7 +32,7 @@ $ ./manage_externals/checkout_externals -e Externals.Theia.cfg
 
 # Create UFS S2S case using the name "ufs.s2s" (the user can choose any name)
 $ cd cime/scripts
-$ ./create_newcase --compset UFS_S2S --res C96_t016 --case ufs.s2s  \ 
+$ ./create_newcase --compset UFS_S2S --res C96_t061 --case ufs.s2s  \ 
      --driver nuopc --run-unsupported
 
 # Setup and Build
