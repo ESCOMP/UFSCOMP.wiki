@@ -5,10 +5,8 @@ This milestone is a release of the Community Mediator for Earth Prediction Syste
 ## Current Limitations and Known Bugs
 Please be aware of the following limitations that we are working to address:
 1. The FV3GFS repository is not publicly available so a local git repository is provided on local platforms.
-2. The mediator is currently failing when attempting to write restart files. That option is turned off in order to complete the runs.
-3. A snapshot tag of ESMF is needed.
-4. MOM6 and FV3 must be run on separate sets of processors due to an interaction with FMS when both are called on the same processors. This is the default configuration and is preferable anyway because it allows for concurrency in the system.
-5. Only the C96 atmosphere and 2/3 degree tripolar ocean/ice grid resolutions are set up.
+2. Only the C96 atmosphere and 2/3 degree tripolar ocean/ice grid resolutions are set up.
+3. MOM6 and FV3 must be run on separate sets of processors due to an interaction with FMS when both are called on the same processors. This is the default configuration and is preferable anyway because it allows for concurrency in the system.
 
 ## Download, Build and Run
 
@@ -40,9 +38,8 @@ $ cd ufs.s2s
 $ ./case.setup
 $ ./case.build
 
-# Turn off Restarts
-# NOTE: This currently required due to known issue in writing mediator restart files
-$ ./xmlchange REST_OPTION=never
+# Turn off short term archiving
+$ ./xmlchange DOUT_S=FALSE
 
 # Submit the Run
 $ ./case.submit
