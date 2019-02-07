@@ -63,3 +63,19 @@ $ ./xmlchange STOP_OPTION=ndays
 $ ./xmlchange STOP_N=5
 $ ./case.submit
 ```
+
+## FAQ
+
+### How do I compile/run in debug mode?
+Running in debug mode will enable compiler checks and turn on additional diagnostic output include the ESMF PET logs (one for each MPI task).  Running in debug mode is recommended if you run into an issue or plan to make any code changes.
+
+In your case directory:
+```
+$ ./xmlchange DEBUG=TRUE
+$ ./case.build --clean-all
+$ ./case.build
+```
+
+### Where do I see the timing profile of a run?
+
+After a run completes, the timing information is copied into the `timing` directory under your case root. The timing summary file has the name `cesm_timing.CASE-NAME.XXX.YYY`. Detailed timing of individual parts of the system is available in the `cesm.ESMF_Profile.summary.XXX.YYY` file.
