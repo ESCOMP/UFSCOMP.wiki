@@ -36,6 +36,7 @@ $ ./create_newcase --compset UFS_S2S --res C96_t061 --case ufs.s2s  \
      --driver nuopc --run-unsupported
 
 # Setup and Build
+$ cd ufs.s2s
 $ ./case.setup
 $ ./case.build
 
