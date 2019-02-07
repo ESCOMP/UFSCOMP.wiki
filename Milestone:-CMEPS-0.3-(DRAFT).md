@@ -34,14 +34,16 @@ $ ./create_newcase --compset UFS_S2S --res C96_t061 --case ufs.s2s  \
      --driver nuopc --run-unsupported
 
 # Setup and Build
-$ cd ufs.s2s
+$ cd ufs.s2s  # this is your "case root" directory
 $ ./case.setup
 $ ./case.build
 
 # Turn off short term archiving
 $ ./xmlchange DOUT_S=FALSE
 
-# Submit the Run
+# Submit a 1 hour cold start run to generate mediator restart
+$ ./xmlchange STOP_OPTION=nhours
+$ ./xmlchange STOP_N=1
 $ ./case.submit
 
 # Output appears in the case run directory:
@@ -54,4 +56,10 @@ $ cd $SCRATCH/ufs.s2s
 # On Theia:
 $ cd /scratch4/NCEPDEV/nems/noscrub/<user>/cimecases/ufs.s2s
 
+# Re-submit job with warm start run sequence using mediator restart
+$ cd /path/to/UFSCOMP/cime/script/ufs.s2s  # back to your case root
+$ ./xmlchange CONTINUE_RUN=TRUE
+$ ./xmlchange STOP_OPTION=ndays
+$ ./xmlchange STOP_N=5
+$ ./case.submit
 ```
