@@ -101,7 +101,7 @@ cd /path/to/UFSCOMP/cime/script/ufs.s2s.c384_t025
 ./pelayout
 ```
 
-To change the default PE layout **temporarily**, xmlchange commands are used. For example, following command is used to assign custom PE layout for c384_t025 case:
+To change the default PE layout **temporarily**, xmlchange command is used. For example, following commands are used to assign custom PE layout for c384_t025 case:
 ```
 cd /path/to/UFSCOMP/cime/script/ufs.s2s.c384_t025
 ./xmlchange NTASKS_CPL=312
