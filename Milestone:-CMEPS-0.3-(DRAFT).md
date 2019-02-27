@@ -79,3 +79,44 @@ $ ./case.build
 ### Where do I see the timing profile of a run?
 
 After a run completes, the timing information is copied into the `timing` directory under your case root. The timing summary file has the name `cesm_timing.CASE-NAME.XXX.YYY`. Detailed timing of individual parts of the system is available in the `cesm.ESMF_Profile.summary.XXX.YYY` file.
+
+### How do I change the model resolutions?
+
+The **--res** flag is used to create a case with different horizontal resolution. For example, following commands modify horizontal resolution of the underlying model components for **UFS_S2S** compset:
+```
+# FV3 is in C96 (1.0­ degree) and MOM (and CICE) is in 0.25­ degree resolution
+./create_newcase --compset UFS_S2S --res C96_t025 --case ufs.s2s.c96_t025 --driver nuopc --run-unsupported
+
+# FV3 is in C384 (0.25­ degree) and MOM (and CICE) is in 0.25­ degree resolution
+./create_newcase --compset UFS_S2S --res C384_t025 --case ufs.s2s.c384_t025 --driver nuopc --run-unsupported
+```
+
+### How do I change the PE layout?
+
+Changing default PE layout allows to run modeling system more efficiently and adapt it for different applications such as high-resolution cases.
+ 
+The following commands basically shows the default PE layout of the case:
+```
+cd /path/to/UFSCOMP/cime/script/ufs.s2s.c384_t025
+./pelayout
+```
+
+To change the default PE layout **temporarily**, xmlchange commands are used. For example, following command is used to assign custom PE layout for c384_t025 case:
+```
+cd /path/to/UFSCOMP/cime/script/ufs.s2s.c384_t025
+./xmlchange NTASKS_CPL=312
+./xmlchange NTASKS_ATM=312
+./xmlchange NTASKS_OCN=360
+./xmlchange NTASKS_ICE=24
+./xmlchange ROOTPE_OCN=312
+./xmlchange ROOTPE_ICE=672
+```
+This will assign 312 cores to ATM and CPL, 360 cores to OCN and 24 cores to ICE components. In this setup, all the model components run concurrently and PEs will be distributed as 0-311 for ATM and CPL, 312-671 for OCN and 672-696 for ICE components.
+
+To change the default PE layout **permanently** for specific case:
+```
+# Goto main configuration file used to define PE layout
+cd /path/to/UFSCOMP/components/fv3/cime_config/config_pes.xml
+# And find specific case and edit **ntasks** and **rootpe** elements in the XML file.
+# For example, a%C384.+oi%tx0.25v1 is used to modify default PE layout for c384_t025 case. 
+```
