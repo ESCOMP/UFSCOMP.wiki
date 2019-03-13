@@ -116,6 +116,31 @@ To change the default PE layout **permanently** for specific case:
 ```
 # Goto main configuration file used to define PE layout
 cd /path/to/UFSCOMP/components/fv3/cime_config/config_pes.xml
-# And find specific case and edit **ntasks** and **rootpe** elements in the XML file.
+# And find specific case and edit ntasks and rootpe elements in the XML file.
 # For example, a%C384.+oi%tx0.25v1 is used to modify default PE layout for c384_t025 case. 
+```
+
+### How do I restart only mediator component?
+
+To support mediator only restart feature, a new XML configuration option (**MEDIATOR_READ_RESTART**) is implemented. The following example case demonstrates the new feature.
+
+**1)** Run the model for 1 hour to produce required restart files.
+
+```
+./create_newcase --compset UFS_S2S --res C384_t025 --case ufs.s2s.c384_t025.bench.2012040100 --driver nuopc --run-unsupported
+cd ufs.s2s.c384_t025.bench.2012040100
+./case.setup
+./case.build
+./xmlchange DOUT_S=FALSE
+./xmlchange STOP_N=1
+./xmlchange STOP_OPTION=nhours
+./case.submit
+```
+
+**2)** Restart modeling system by only restarting mediator component.
+```
+./xmlchange MEDIATOR_READ_RESTART=TRUE
+./xmlchange STOP_OPTION=ndays
+./xmlchange STOP_N=1
+./case.submit
 ```
