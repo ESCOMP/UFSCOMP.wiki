@@ -54,13 +54,6 @@ $ cd $SCRATCH/ufs.s2s
 
 # On Theia:
 $ cd /scratch4/NCEPDEV/nems/noscrub/<user>/cimecases/ufs.s2s
-
-# Re-submit job with warm start run sequence using mediator restart
-$ cd /path/to/UFSCOMP/cime/script/ufs.s2s  # back to your case root
-$ ./xmlchange CONTINUE_RUN=TRUE
-$ ./xmlchange STOP_OPTION=ndays
-$ ./xmlchange STOP_N=5
-$ ./case.submit
 ```
 
 ## FAQ
@@ -118,6 +111,18 @@ To change the default PE layout **permanently** for specific case:
 cd /path/to/UFSCOMP/components/fv3/cime_config/config_pes.xml
 # And find specific case and edit ntasks and rootpe elements in the XML file.
 # For example, a%C384.+oi%tx0.25v1 is used to modify default PE layout for c384_t025 case. 
+```
+
+### How do I restart the model?
+
+To restart the model, the user need to re-submit the job by setting **CONTINUE_RUN** XML option as **TRUE**
+
+```
+$ cd /path/to/UFSCOMP/cime/script/ufs.s2s  # back to your case root
+$ ./xmlchange CONTINUE_RUN=TRUE
+$ ./xmlchange STOP_OPTION=ndays
+$ ./xmlchange STOP_N=1
+$ ./case.submit
 ```
 
 ### How do I restart only mediator component?
