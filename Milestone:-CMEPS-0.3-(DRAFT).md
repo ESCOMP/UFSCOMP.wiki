@@ -29,8 +29,7 @@ $ ./manage_externals/checkout_externals -e Externals.Theia.cfg
 
 # Create UFS S2S case using the name "ufs.s2s" (the user can choose any name)
 $ cd cime/scripts
-$ ./create_newcase --compset UFS_S2S --res C96_t061 --case ufs.s2s  \ 
-     --driver nuopc --run-unsupported
+$ ./create_newcase --compset UFS_S2S --res C384_t025 --case ufs.s2s.c384_t025 --driver nuopc --run-unsupported
 
 # Setup and Build
 $ cd ufs.s2s  # this is your "case root" directory
@@ -87,7 +86,7 @@ The **--res** flag is used to create a case with different horizontal resolution
 
 Changing default PE layout allows to run modeling system more efficiently and adapt it for different applications such as high-resolution cases.
  
-The following commands basically shows the default PE layout of the case:
+The following command shows the default PE layout of the case:
 ```
 cd /path/to/UFSCOMP/cime/script/ufs.s2s.c384_t025
 ./pelayout
