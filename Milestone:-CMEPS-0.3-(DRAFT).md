@@ -148,3 +148,20 @@ cd ufs.s2s.c384_t025.bench.2012040100
 ./xmlchange STOP_N=1
 ./case.submit
 ```
+
+### How do I change the initial condition of CICE ice component?
+
+To change the initial condition, user need to modify **user_nl_cice** file and add the full path of new initial condition,
+
+For example, C384 initial condition for 2012010100 can be provided as follows,
+
+```
+Cheyenne:
+ice_ic = "/glade/work/turuncu/FV3GFS/benchmark-inputs/2012010100/gfs/fcst/cice5_model.res_2012010100.nc"
+
+Stampede2:
+ice_ic = "/work/06242/tg855414/stampede2/FV3GFS/benchmark-inputs/2012010100/gfs/fcst/cice5_model.res_2012010100.nc"
+
+Theia:
+ice_ic = "/scratch4/NCEPDEV/nems/noscrub/Rocky.Dunlap/INPUTDATA/benchmark-inputs/2012010100/gfs/fcst/cice5_model.res_2012010100.nc"
+```
