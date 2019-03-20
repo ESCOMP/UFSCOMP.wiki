@@ -149,11 +149,51 @@ cd ufs.s2s.c384_t025.bench.2012040100
 ./case.submit
 ```
 
-### How do I change the initial condition of CICE ice component?
+### How do I change the initial condition?
 
-To change the initial condition, user need to modify **user_nl_cice** file and add the full path of new initial condition,
+The directories for input files of the modeling system is basically stored using a special XML file called as **/path/to/UFSCOMP/cime/config/cesm/machines/config_machines.xml**.
 
-For example, C384 initial condition for 2012010100 can be provided as follows,
+The machine dependent three entiries of the XML file mainly points the required directories for new initial conditions and fixed input files:
+
+* **UGCSINPUTPATH**: initial conditions
+* **UGCSFIXEDFILEPATH**: fixed files for FV3 such as topograpgy, land-sea mask and land use types for different model resolutions 
+* **UGCSADDONPATH**: fixed files for mediator such as grid spec file for desired FV3 model resolution  
+
+The relevent entiries for each directory can be found under special XML element called as **machine**. For exmaple, **\<machine MACH="cheyenne">** element points machine dependent entries for Cheyenne computing system.
+
+The default directories for Cheyenne, Stampede2 and Theia can be seen as follows:
+
+
+```
+Cheyenne:
+...
+<env name="UGCSINPUTPATH">/glade/work/turuncu/FV3GFS/benchmark-inputs/2012010100/gfs/fcst</env>
+<env name="UGCSFIXEDFILEPATH">/glade/work/turuncu/FV3GFS/fix_am</env>
+<env name="UGCSADDONPATH">/glade/work/turuncu/FV3GFS/addon</env>
+...
+
+
+Stampede2:
+...
+<env name="UGCSINPUTPATH">/work/06242/tg855414/stampede2/FV3GFS/benchmark-inputs/2012010100/gfs/fcst</env>
+<env name="UGCSFIXEDFILEPATH">/work/06242/tg855414/stampede2/FV3GFS/fix_am</env>
+<env name="UGCSADDONPATH">/work/06242/tg855414/stampede2/FV3GFS/addon</env>
+...
+
+Theia:
+...
+<env name="UGCSINPUTPATH">/scratch4/NCEPDEV/nems/noscrub/Rocky.Dunlap/INPUTDATA/benchmark-inputs/2012010100/gfs/fcst</env>
+<env name="UGCSFIXEDFILEPATH">/scratch4/NCEPDEV/nems/noscrub/Rocky.Dunlap/INPUTDATA/fix_am</env>
+<env name="UGCSADDONPATH">/scratch4/NCEPDEV/nems/noscrub/Rocky.Dunlap/INPUTDATA/addon</env>
+...
+```
+
+To change the initial condition of the modeling system to a new date, user need to modify **UGCSINPUTPATH** entry of the XML file and modify the directory for desired initial condition. Currently, four different initial condition for FV3 C384 resolution are available to test the modeling system for different seasons (2012010100, 2012040100, 2012070100 and 2012100100).
+
+
+Besides to the change of the initial condition for the FV3 atmospheric model component, user also need to specify coherent initial condition for the ice component (CICE) of the modeling system. In this case, **user_nl_cice** file can be used to add the full path of new ice initial condition,
+
+For example, initial condition for date 2012010100 can be provided as follows,
 
 ```
 Cheyenne:
