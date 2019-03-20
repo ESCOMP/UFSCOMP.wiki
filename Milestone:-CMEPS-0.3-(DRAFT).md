@@ -188,7 +188,7 @@ Theia:
 ...
 ```
 
-To change the initial condition of the modeling system to a new date, user need to modify **UGCSINPUTPATH** entry of the XML file and modify the directory for desired initial condition. Currently, four different initial condition for FV3 C384 resolution are available to test the modeling system for different seasons (2012010100, 2012040100, 2012070100 and 2012100100).
+To change the initial condition of the modeling system to a new date, user need to modify **UGCSINPUTPATH** entry of the XML file and modify the directory for desired initial condition. Note that the modifications that are done in the XML file will be effective when user will generate a **new** case. Currently, four different initial condition for FV3 C384 resolution are available to test the modeling system for different seasons (2012010100, 2012040100, 2012070100 and 2012100100).
 
 
 Besides to the change of the initial condition for the FV3 atmospheric model component, user also need to specify coherent initial condition for the ice component (CICE) of the modeling system. In this case, **user_nl_cice** file can be used to add the full path of new ice initial condition,
