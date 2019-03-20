@@ -124,6 +124,8 @@ $ ./xmlchange STOP_N=1
 $ ./case.submit
 ```
 
+In this case, the modeling system will use the warm start run sequence which allows concurrency. 
+
 ### How do I restart only mediator component?
 
 To support mediator only restart feature, a new XML configuration option (**MEDIATOR_READ_RESTART**) is implemented. The following example case demonstrates the new feature.
@@ -148,6 +150,8 @@ cd ufs.s2s.c384_t025.bench.2012040100
 ./xmlchange STOP_N=1
 ./case.submit
 ```
+
+Similar to restating all model components as well as mediator using **CONTINUE_RUN** option, the modeling system will also use the warm start run sequence when MEDIATOR_READ_RESTART is set as TRUE.
 
 ### How do I change the initial condition?
 
