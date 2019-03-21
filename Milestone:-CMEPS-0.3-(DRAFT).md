@@ -112,6 +112,18 @@ cd /path/to/UFSCOMP/components/fv3/cime_config/config_pes.xml
 # For example, a%C384.+oi%tx0.25v1 is used to modify default PE layout for c384_t025 case. 
 ```
 
+### How do I adjust the wallclock time for the job submitted to the batch system?
+
+For a new case, pass the --walltime parameter to create_newcase.  For example, to default the job time to 20 minutes, you would use this command:
+```
+./create_newcase --compset UFS_S2S --res C384_t025 --case ufs.s2s.c384_t025.tw --driver nuopc --run-unsupported --walltime=00:20:00
+```
+For an existing case, you can change the job walltime time using xmlchange:
+```
+./xmlchange JOB_WALLCLOCK_TIME=00:20:00
+```
+
+
 ### How do I restart the model?
 
 To restart the model, the user need to re-submit the job by setting **CONTINUE_RUN** XML option as **TRUE**
