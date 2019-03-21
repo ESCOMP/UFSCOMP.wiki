@@ -116,11 +116,11 @@ cd /path/to/UFSCOMP/components/fv3/cime_config/config_pes.xml
 
 For a new case, pass the --walltime parameter to create_newcase.  For example, to default the job time to 20 minutes, you would use this command:
 ```
-./create_newcase --compset UFS_S2S --res C384_t025 --case ufs.s2s.c384_t025.tw --driver nuopc --run-unsupported --walltime=00:20:00
+$ ./create_newcase --compset UFS_S2S --res C384_t025 --case ufs.s2s.c384_t025.tw --driver nuopc --run-unsupported --walltime=00:20:00
 ```
-For an existing case, you can change the job walltime time using xmlchange:
+For an existing case, you can change the job walltime time using xmlchange inside the case directory:
 ```
-./xmlchange JOB_WALLCLOCK_TIME=00:20:00
+$ ./xmlchange JOB_WALLCLOCK_TIME=00:20:00
 ```
 
 
