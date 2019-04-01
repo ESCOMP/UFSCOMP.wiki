@@ -20,8 +20,9 @@ This milestone has been tested on the following platforms:
 
 ## Limitations and Known Bugs
 This milestone release has the following limitations:
-1. The FV3GFS repository is not publicly available so a local git repository is provided on each supported platform.
-2. MOM6 and FV3 must be run on separate sets of processors due to an interaction with FMS when both are called on the same processors. This is the default configuration and is preferable anyway because it allows for concurrency in the system.
+1. The codebases used for the CICE model differs between the NEMS runs and the CMEPS runs. Both systems are using a version of CICE5, but the codebases are not identical. Every effort was made to make the ice namelist parameters as close as possible between the two systems.  A formal analysis of the code differences has not been completed.
+2. The FV3GFS repository is not publicly available so a local git repository is provided on each supported platform.
+3. MOM6 and FV3 must be run on separate sets of processors due to an interaction with FMS when both are called on the same processors. This is the default configuration and is preferable anyway because it allows for concurrency in the system.
 
 ## Download, Build and Run
 
