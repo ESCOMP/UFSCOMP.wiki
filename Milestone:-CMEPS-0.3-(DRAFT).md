@@ -74,20 +74,6 @@ $ cd /scratch4/NCEPDEV/nems/noscrub/<user>/cimecases/ufs.s2s
 
 ## FAQ
 
-### How do I compile/run in debug mode?
-Running in debug mode will enable compiler checks and turn on additional diagnostic output include the ESMF PET logs (one for each MPI task).  Running in debug mode is recommended if you run into an issue or plan to make any code changes.
-
-In your case directory:
-```
-$ ./xmlchange DEBUG=TRUE
-$ ./case.build --clean-all
-$ ./case.build
-```
-
-### Where do I see the timing profile of a run?
-
-After a run completes, the timing information is copied into the `timing` directory under your case root. The timing summary file has the name `cesm_timing.CASE-NAME.XXX.YYY`. Detailed timing of individual parts of the system is available in the `cesm.ESMF_Profile.summary.XXX.YYY` file.
-
 ### How do I change the model resolutions?
 
 The **--res** flag is used to create a case with different horizontal resolution. For example, following commands modify horizontal resolution of the underlying model components for **UFS_S2S** compset:
@@ -182,7 +168,7 @@ cd ufs.s2s.c384_t025.bench.2012040100
 
 Just as with the **CONTINUE_RUN** option, the modeling system will also use the warm start run sequence when MEDIATOR_READ_RESTART is set as TRUE so that the model component will run concurrently.
 
-### How do I change the initial condition?
+### How do I change the initial conditions?
 
 The input file directories are set in the XML file _/path/to/UFSCOMP/cime/config/cesm/machines/config_machines.xml_. Note that this file is divided into sections based on machine.  This file sets the following three environment variables:
 
@@ -240,6 +226,20 @@ Finally, the start date of the simulation needs to be updated to the date of the
 ./xmlchange RUN_REFDATE=2012-01-01
 ./xmlchange RUN_STARTDATE=2012-01-01
 ```
+
+### How do I compile/run in debug mode?
+Running in debug mode will enable compiler checks and turn on additional diagnostic output include the ESMF PET logs (one for each MPI task).  Running in debug mode is recommended if you run into an issue or plan to make any code changes.
+
+In your case directory:
+```
+$ ./xmlchange DEBUG=TRUE
+$ ./case.build --clean-all
+$ ./case.build
+```
+
+### Where do I see the timing profile of a run?
+
+After a run completes, the timing information is copied into the `timing` directory under your case root. The timing summary file has the name `cesm_timing.CASE-NAME.XXX.YYY`. Detailed timing of individual parts of the system is available in the `cesm.ESMF_Profile.summary.XXX.YYY` file.
 
 ## Validation
 
