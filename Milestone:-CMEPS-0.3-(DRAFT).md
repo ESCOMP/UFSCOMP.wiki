@@ -1,9 +1,10 @@
 This milestone is a release of the Community Mediator for Earth Prediction Systems (CMEPS) that supports coupling with NOAA's Finite Volume Cubed - Global Forecast System (FV3GFS) atmosphere model.  The release includes a compset configuration of the Unified Forecast System (UFS) Subseasonal-to-Seasonal coupled application with FV3GFS, Modular Ocean Model (MOM6) and the Los Alamos Sea Ice Model (CICE5). The workflow is provided by the Common Infrastructure for Modeling the Earth (CIME). 
 
 ### Support Compsets
-A _compset_ is a specific configuration of components in a coupled system including a set of grid resolutions for the components.  The following compsets/resolutions are supported in this milestone:
+A _compset_ is a specific configuration of components in a coupled system including a set of grid resolutions.  The following compsets are supported in this milestone. Compsets have an alias (shown) and a long name.
 
-* 
+* UFS_S2S (FVGFS-MOM6-CICE5): Fully active configuration of coupled atmosphere, ocean and ice components. Supported resolutions:
+** C96_t061 (atmosphere C96 cubed sphere, ocean/ice 2/3 degree tripolar)
 
 
 ## Current Limitations and Known Bugs
