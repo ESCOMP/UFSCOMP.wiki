@@ -1,5 +1,3 @@
-(This page is in progress...)
-
 This milestone is a release of the Community Mediator for Earth Prediction Systems (CMEPS) that supports coupling with NOAA's FV3GFS global atmosphere model.  The release includes a compset configuration of the Unified Forecast System (UFS) Subseasonal to Seasonal coupled application with FV3GFS, MOM6 and CICE5. The workflow is provided by the Common Infrastructure for Modeling the Earth (CIME). 
 
 ## Current Limitations and Known Bugs
@@ -222,3 +220,7 @@ ice_ic = "/work/06242/tg855414/stampede2/FV3GFS/benchmark-inputs/2012010100/gfs/
 Theia:
 ice_ic = "/scratch4/NCEPDEV/nems/noscrub/Rocky.Dunlap/INPUTDATA/benchmark-inputs/2012010100/gfs/fcst/cice5_model.res_2012010100.nc"
 ```
+
+## Validation
+
+The purpose of the validation is to show that components used in the UFS Subseasonal-to-Seasonal system (FV3GFS, MOM6, and CICE5) coupled through the CMEPS Mediator shows similar physical results as the three components coupled through the NEMS Mediator. This shows that the CMEPS Mediator is reproducing the same physical coupling, field exchanges, and grid interpolation as the NEMS Mediator. A series of benchmarks were recently run using the UFS Subseasonal-to-Seasonal application over a 7 year period using the NEMS Mediator. These NEMS benchmarks were compared against the operational CFS and showed similar skill to that system. For this validation, the CMEPS-based system was used to perform four 35-day runs from four of the same CFS-based initial conditions as used in the NEMS benchmark, i.e., January, April, July, and October 2012. Sea surface temperature and ice extent were analyzed for the runs.
