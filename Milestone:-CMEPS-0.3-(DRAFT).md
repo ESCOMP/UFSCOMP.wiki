@@ -4,7 +4,9 @@ This milestone is a release of the Community Mediator for Earth Prediction Syste
 A _compset_ is a specific configuration of components in a coupled system including a set of grid resolutions.  The following compsets are supported in this milestone. Compsets have an alias (shown) and a long name.
 
 * UFS_S2S (FVGFS-MOM6-CICE5): Fully active configuration of coupled atmosphere, ocean and ice components. Supported resolutions:
-** C96_t061 (atmosphere C96 cubed sphere, ocean/ice 2/3 degree tripolar)
+    * C96_t061 (atmosphere: C96 cubed sphere, ocean/ice: 2/3 degree tripolar)
+    * C96_t025 (atmosphere: C96 cubed sphere, ocean/ice: 1/4 degree tripolar)
+    * C384_t025 (atmosphere: C384 cubed sphere, ocean/ice: 1/4 degree tripolar)
 
 
 ## Current Limitations and Known Bugs
