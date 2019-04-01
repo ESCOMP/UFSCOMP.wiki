@@ -2,7 +2,7 @@ This milestone is a release of the Community Mediator for Earth Prediction Syste
 
 The purpose of this milestone is to demonstrate that the CMEPS Mediator is capable of reproducing the same behavior as the existing NEMS Mediator and can therefore replace the NEMS Mediator. This milestone is validated by running the same configuration as the UFS Subseasonal-to-Seasonal coupled system but using the CMEPS Mediator in place of the NEMS Mediator. The system is validated by comparing four 35-day CMEPS runs against a set of recent benchmarks conducted with UFS.
 
-CMEPS and CIME were extended to support existing behaviors used in the UFS Subseasonal-to-Seasonal system to reduce any differences between the systems.  UFS uses a special sequential cold start run sequence to generate an initial set of fluxes. The system is then restarted with only the Mediator reading in the initial fluxes and the atmosphere, ocean, and ice components reading in their initial conditions. This behavior is reproduced using CMEPS.  See the FAQ for specific instructions on how to generate an initial set of fluxes and restart only the Mediator.
+CMEPS and CIME were extended to support existing behaviors used in the UFS Subseasonal-to-Seasonal system to reduce any differences between the systems.  UFS uses a special sequential cold start run sequence to generate an initial set of fluxes. The system is then restarted with only the Mediator reading in the initial fluxes and the atmosphere, ocean, and ice components reading in their initial conditions. This behavior is reproduced using CMEPS.  See the FAQ for [specific instructions](#how-do-i-generate-an-initial-set-of-fluxes-for-the-mediator) on how to generate an initial set of fluxes and restart only the Mediator.
 
 ### Supported Compsets
 A _compset_ is a specific configuration of components in a coupled system including a set of grid resolutions.  The following compsets are supported in this milestone. 
@@ -15,8 +15,8 @@ A _compset_ is a specific configuration of components in a coupled system includ
 ### Supported Platforms
 This milestone has been tested on the following platforms:
 * Theia/NOAA
-* Stampede2/Xsede
 * Cheyenne/NCAR
+* Stampede2/XSEDE
 
 ## Limitations and Known Bugs
 This milestone release has the following limitations:
