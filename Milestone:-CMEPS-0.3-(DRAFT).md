@@ -87,17 +87,15 @@ The **--res** flag is used to create a case with different horizontal resolution
 ./create_newcase --compset UFS_S2S --res C384_t025 --case ufs.s2s.c384_t025 --driver nuopc --run-unsupported
 ```
 
-### How do I change the PE layout?
+### How do I change the processor (PE) layout?
 
-Changing default PE layout allows to run modeling system more efficiently and adapt it for different applications such as high-resolution cases.
- 
-The following command shows the default PE layout of the case:
+The PE layout affects the overall performance of the system. The following command shows the default PE layout of the case:
 ```
 cd /path/to/UFSCOMP/cime/script/ufs.s2s.c384_t025
 ./pelayout
 ```
 
-To change the default PE layout **temporarily**, xmlchange command is used. For example, following commands are used to assign custom PE layout for c384_t025 case:
+To change the PE layout **temporarily**, the _xmlchange_ command is used. For example, the following commands are used to assign a custom PE layout for the c384_t025 resolution case:
 ```
 cd /path/to/UFSCOMP/cime/script/ufs.s2s.c384_t025
 ./xmlchange NTASKS_CPL=312
@@ -107,7 +105,7 @@ cd /path/to/UFSCOMP/cime/script/ufs.s2s.c384_t025
 ./xmlchange ROOTPE_OCN=312
 ./xmlchange ROOTPE_ICE=672
 ```
-This will assign 312 cores to ATM and CPL, 360 cores to OCN and 24 cores to ICE components. In this setup, all the model components run concurrently and PEs will be distributed as 0-311 for ATM and CPL, 312-671 for OCN and 672-696 for ICE components.
+This will assign 312 cores to ATM and CPL (Mediator), 360 cores to OCN and 24 cores to ICE components. In this setup, all the model components run concurrently and PEs will be distributed as 0-311 for ATM and CPL, 312-671 for OCN and 672-696 for ICE components.
 
 To change the default PE layout **permanently** for specific case:
 ```
