@@ -1,4 +1,8 @@
-This milestone is a release of the Community Mediator for Earth Prediction Systems (CMEPS) that supports coupling with NOAA's Finite Volume Cubed - Global Forecast System (FV3GFS) atmosphere model.  The release includes a compset configuration of the Unified Forecast System (UFS) Subseasonal-to-Seasonal coupled application with FV3GFS, Modular Ocean Model (MOM6) and the Los Alamos Sea Ice Model (CICE5). The workflow is provided by the Common Infrastructure for Modeling the Earth (CIME). 
+This milestone is a release of the Community Mediator for Earth Prediction Systems (CMEPS) that demonstrates its ability to reproduce the same behavior as the existing Mediator in the NOAA Environment Modeling System (NEMS) used in the Unified Forecast System (UFS).   The release includes a compset configuration of the UFS Subseasonal-to-Seasonal coupled application with the Finite Volume Cubed Sphere - Global Forecast System atmosphere (FV3GFS), the Modular Ocean Model (MOM6) and the Los Alamos Sea Ice Model (CICE5). The workflow is provided by the Common Infrastructure for Modeling the Earth (CIME). 
+
+The purpose of this milestone is to demonstrate that the CMEPS Mediator is capable of reproducing the same behavior as the existing NEMS Mediator and can therefore replace the NEMS Mediator. This milestone is validated by running the same configuration as the UFS Subseasonal-to-Seasonal coupled system but using the CMEPS Mediator in place of the NEMS Mediator. The system is validated by comparing four 35-day CMEPS runs against a set of recent benchmarks conducted with UFS.
+
+CMEPS and CIME were extended to support existing behaviors used in the UFS Subseasonal-to-Seasonal system to reduce any differences between the systems.  UFS uses a special sequential cold start run sequence to generate an initial set of fluxes. The system is then restarted with only the Mediator reading in the initial fluxes and the atmosphere, ocean, and ice components reading in their initial conditions. This behavior is reproduced using CMEPS.  See the FAQ for specific instructions on how to generate an initial set of fluxes and restart only the Mediator.
 
 ### Supported Compsets
 A _compset_ is a specific configuration of components in a coupled system including a set of grid resolutions.  The following compsets are supported in this milestone. 
@@ -136,9 +140,9 @@ $ ./xmlchange JOB_WALLCLOCK_TIME=00:20:00
 ```
 
 
-### How do I restart the model?
+### How do I restart the coupled system?
 
-To restart the model, the user need to re-submit the job by setting **CONTINUE_RUN** XML option as **TRUE**
+To restart the model, re-submit a case after a previous run by setting **CONTINUE_RUN** XML option to **TRUE**
 
 ```
 $ cd /path/to/UFSCOMP/cime/script/ufs.s2s  # back to your case root
@@ -150,11 +154,11 @@ $ ./case.submit
 
 In this case, the modeling system will use the warm start run sequence which allows concurrency. 
 
-### How do I restart only mediator component?
+### How do I generate an initial set of fluxes for the Mediator?
 
-To support mediator only restart feature, a new XML configuration option (**MEDIATOR_READ_RESTART**) is implemented. The following example case demonstrates the new feature.
+To run the system concurrently, an initial set of fluxes must be available to the Mediator. This capability was implemented to match the existing protocol used in the UFS. The basic procedure is to (1) run a cold start run sequence for one hour so the Mediator can write out a restart file, and then (2) run the system again with the Mediator set read this restart file (containing fluxes for the first timestep) while the other components read in their original initial conditions.  The detailed steps are as follows:
 
-**1)** Run the model for 1 hour to produce required restart files.
+1. Run the model for 1 hour to produce a Mediator restart file.
 
 ```
 ./create_newcase --compset UFS_S2S --res C384_t025 --case ufs.s2s.c384_t025.bench.2012040100 --driver nuopc --run-unsupported
@@ -167,7 +171,7 @@ cd ufs.s2s.c384_t025.bench.2012040100
 ./case.submit
 ```
 
-**2)** Restart modeling system by only restarting mediator component.
+2. Restart the coupled system with only the Mediator reading in a restart file.
 ```
 ./xmlchange MEDIATOR_READ_RESTART=TRUE
 ./xmlchange STOP_OPTION=ndays
@@ -175,7 +179,7 @@ cd ufs.s2s.c384_t025.bench.2012040100
 ./case.submit
 ```
 
-Similar to restating all model components as well as mediator using **CONTINUE_RUN** option, the modeling system will also use the warm start run sequence when MEDIATOR_READ_RESTART is set as TRUE.
+Just as with the **CONTINUE_RUN** option, the modeling system will also use the warm start run sequence when MEDIATOR_READ_RESTART is set as TRUE so that the model component will run concurrently.
 
 ### How do I change the initial condition?
 
