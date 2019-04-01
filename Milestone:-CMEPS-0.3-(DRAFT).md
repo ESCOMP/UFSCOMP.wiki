@@ -4,7 +4,9 @@ The purpose of this milestone is to demonstrate that the CMEPS Mediator is capab
 
 CMEPS and CIME were extended to support existing behaviors used in the UFS Subseasonal-to-Seasonal system to reduce any differences between the systems.  UFS uses a special sequential cold start run sequence to generate an initial set of fluxes. The system is then restarted with only the Mediator reading in the initial fluxes and the atmosphere, ocean, and ice components reading in their initial conditions. This behavior is reproduced using CMEPS.  See the FAQ for [specific instructions](#how-do-i-generate-an-initial-set-of-fluxes-for-the-mediator) on how to generate an initial set of fluxes and restart only the Mediator.
 
-### Supported Compsets
+The NEMS Mediator is not currently fully conservative: a special nearest neighbor fill is used along the coastline to ensure physically realistic values are available in cells where masking mismatches would otherwise leave unmapped values.  Although CMEPS has a conservative option and support for fractional surface types, the NEMS nearest neighbor fills were implemented in CMEPS so that the two Mediators would have similar behavior. In a future release, the fully conservative option will be enabled.
+
+## Supported Compsets
 A _compset_ is a specific configuration of components in a coupled system including a set of grid resolutions.  The following compsets are supported in this milestone. 
 
 * UFS_S2S (FVGFS-MOM6-CICE5): Fully active configuration of coupled atmosphere, ocean and ice components. Supported resolutions:
@@ -12,7 +14,7 @@ A _compset_ is a specific configuration of components in a coupled system includ
     * C96_t025 (atmosphere: C96 cubed sphere, ocean/ice: 1/4 degree tripolar)
     * C384_t025 (atmosphere: C384 cubed sphere, ocean/ice: 1/4 degree tripolar)
 
-### Supported Platforms
+## Supported Platforms
 This milestone has been tested on the following platforms:
 * Theia/NOAA
 * Cheyenne/NCAR
