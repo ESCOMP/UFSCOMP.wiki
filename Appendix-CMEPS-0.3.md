@@ -1,6 +1,6 @@
-##Appendix
+## Appendix
 
-###Table of Content
+### Table of Content
 
 - [Map of sub-regions](#map-of-sub-regions)
 - [Time series for short-wave radiation (W/m<sup>2</sup>)](#time-series-for-short-wave-radiation-wm2)
