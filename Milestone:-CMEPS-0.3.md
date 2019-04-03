@@ -10,8 +10,6 @@ The NEMS Mediator is not currently fully conservative: a special nearest neighbo
 A _compset_ is a specific configuration of components in a coupled system including a set of grid resolutions.  The following compsets are supported in this milestone. 
 
 * UFS_S2S (FVGFS-MOM6-CICE5): Fully active configuration of coupled atmosphere, ocean and ice components. Supported resolutions:
-    * C96_t061 (atmosphere: C96 cubed sphere, ocean/ice: 2/3 degree tripolar)
-    * C96_t025 (atmosphere: C96 cubed sphere, ocean/ice: 1/4 degree tripolar)
     * C384_t025 (atmosphere: C384 cubed sphere, ocean/ice: 1/4 degree tripolar)
 
 ## Supported Platforms
@@ -79,6 +77,7 @@ $ cd /scratch4/NCEPDEV/nems/noscrub/<user>/cimecases/ufs.s2s
 ### How do I change the model resolutions?
 
 The **--res** flag is used to create a case with different horizontal resolution. For example, following commands modify horizontal resolution of the underlying model components for **UFS_S2S** compset:
+
 ```
 # FV3 is in C96 (1.0­ degree) and MOM (and CICE) is in 0.25­ degree resolution
 ./create_newcase --compset UFS_S2S --res C96_t025 --case ufs.s2s.c96_t025 --driver nuopc --run-unsupported
@@ -90,12 +89,14 @@ The **--res** flag is used to create a case with different horizontal resolution
 ### How do I change the processor (PE) layout?
 
 The PE layout affects the overall performance of the system. The following command shows the default PE layout of the case:
+
 ```
 cd /path/to/UFSCOMP/cime/script/ufs.s2s.c384_t025
 ./pelayout
 ```
 
 To change the PE layout **temporarily**, the _xmlchange_ command is used. For example, the following commands are used to assign a custom PE layout for the c384_t025 resolution case:
+
 ```
 cd /path/to/UFSCOMP/cime/script/ufs.s2s.c384_t025
 ./xmlchange NTASKS_CPL=312
@@ -105,9 +106,11 @@ cd /path/to/UFSCOMP/cime/script/ufs.s2s.c384_t025
 ./xmlchange ROOTPE_OCN=312
 ./xmlchange ROOTPE_ICE=672
 ```
+
 This will assign 312 cores to ATM and CPL (Mediator), 360 cores to OCN and 24 cores to ICE components. In this setup, all the model components run concurrently and PEs will be distributed as 0-311 for ATM and CPL, 312-671 for OCN and 672-696 for ICE components.
 
 To change the default PE layout **permanently** for specific case:
+
 ```
 # Goto main configuration file used to define PE layout
 cd /path/to/UFSCOMP/components/fv3/cime_config/config_pes.xml
@@ -118,14 +121,16 @@ cd /path/to/UFSCOMP/components/fv3/cime_config/config_pes.xml
 ### How do I adjust the wallclock time for the job submitted to the batch system?
 
 For a new case, pass the --walltime parameter to create_newcase.  For example, to default the job time to 20 minutes, you would use this command:
+
 ```
 $ ./create_newcase --compset UFS_S2S --res C384_t025 --case ufs.s2s.c384_t025.tw --driver nuopc --run-unsupported --walltime=00:20:00
 ```
+
 For an existing case, you can change the job walltime time using xmlchange inside the case directory:
+
 ```
 $ ./xmlchange JOB_WALLCLOCK_TIME=00:20:00
 ```
-
 
 ### How do I restart the coupled system?
 
@@ -159,6 +164,7 @@ cd ufs.s2s.c384_t025.bench.2012040100
 ```
 
 2. Restart the coupled system with only the Mediator reading in a restart file.
+
 ```
 ./xmlchange MEDIATOR_READ_RESTART=TRUE
 ./xmlchange STOP_OPTION=ndays
@@ -222,6 +228,7 @@ ice_ic = "/scratch4/NCEPDEV/nems/noscrub/Rocky.Dunlap/INPUTDATA/benchmark-inputs
 ```
 
 Finally, the start date of the simulation needs to be updated to the date of the new initial condition. This is done using _xmlchange_ in your case root directory. For example:
+
 ```
 ./xmlchange RUN_REFDATE=2012-01-01
 ./xmlchange RUN_STARTDATE=2012-01-01
@@ -231,6 +238,7 @@ Finally, the start date of the simulation needs to be updated to the date of the
 Running in debug mode will enable compiler checks and turn on additional diagnostic output include the ESMF PET logs (one for each MPI task).  Running in debug mode is recommended if you run into an issue or plan to make any code changes.
 
 In your case directory:
+
 ```
 $ ./xmlchange DEBUG=TRUE
 $ ./case.build --clean-all
@@ -243,4 +251,89 @@ After a run completes, the timing information is copied into the `timing` direct
 
 ## Validation
 
-The purpose of the validation is to show that components used in the UFS Subseasonal-to-Seasonal system (FV3GFS, MOM6, and CICE5) coupled through the CMEPS Mediator shows similar physical results as the three components coupled through the NEMS Mediator. This shows that the CMEPS Mediator is reproducing the same physical coupling, field exchanges, and grid interpolation as the NEMS Mediator. A series of benchmarks were recently run using the UFS Subseasonal-to-Seasonal application over a 7 year period using the NEMS Mediator. These NEMS benchmarks were compared against the operational CFS and showed similar skill to that system. For this validation, the CMEPS-based system was used to perform four 35-day runs from four of the same CFS-based initial conditions as used in the NEMS benchmark: January, April, July, and October 2012. Sea surface temperature and ice extent were analyzed for the runs.
+The purpose of the validation is to show that components used in the UFS Subseasonal-to-Seasonal system (FV3GFS, MOM6, and CICE5) coupled through the CMEPS Mediator shows similar physical results as the three components coupled through the NEMS Mediator. This shows that the CMEPS Mediator is reproducing the same physical coupling, field exchanges, and grid interpolation as the NEMS Mediator. A series of benchmarks were recently run using the UFS Subseasonal-to-Seasonal application over a 7 year period using the NEMS Mediator. These NEMS benchmarks were compared against the operational CFS and showed similar skill to that system. For this validation, the CMEPS-based system was used to perform four 35-day runs from four of the same CFS-based initial conditions as used in the NEMS benchmark: January, April, July, and October 2012. Sea surface temperature, surface heat flux components and ice extent were analyzed for the runs. 
+
+In this document, the results of January and Jun 2012 cases will be demostrated for the simplification but the results of the other seasons can be also found in **[here](Appendix-CMEPS-0.3.md)**. 
+
+### Sea Ice
+
+The comparison of the simulated sea ice concentration (Fig. 1a and 1b), thickness (Fig. 1c and 1d) and total ice area (Fig. 1e) for NEMS-BM1 and CMEPS-BM1 simulations indicates that CMEPS-BM1 is able to reproduce the main characteristics and spatial distribution of the ice distribution as well as their evolution in time. The analysis of ice thickness also shows that CMEPS-BM1 slightly underestimates the ice thickness in summer season expecially in the area between 150E and 180E when it is compared with the baseline run (NEMS-BM1).  
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.3/NH.aice.20120101.jpg"> |
+| *Figure 1.a: Comparison of spatial distribution of ice concentation (aice) in Northern Hemisphere on last day of the simulation (2012-02-05) for the run with Jan, 2012 initial conditions.* |
+| <img src="images/cmeps_v0.3/NH.aice.20120701.jpg"> |
+| *Figure 1.b: Comparison of spatial distribution of ice concentation (aice) in Northern Hemisphere on last day of the simulation (2012-08-05) for the run with Jul, 2012 initial conditions.* |
+| <img src="images/cmeps_v0.3/NH.hi.20120101.jpg"> |
+| *Figure 1.c: Comparison of spatial distribution of ice thickness (hi, meter) in Northern Hemisphere on last day of the simulation (2012-02-05) for the run with Jan, 2012 initial conditions.* |
+| <img src="images/cmeps_v0.3/NH.hi.20120701.jpg"> |
+| *Figure 1.d: Comparison of spatial distribution of ice thickness (hi, meter) in Northern Hemisphere on last day of the simulation (2012-08-05) for the run with Jul, 2012 initial conditions.* |
+| <img src="images/cmeps_v0.3/NH.aice.jpg"> |
+| *Figure 1.e: Comparison of total ice area time series in Northern Hemisphere for all seasons.* |
+
+The similar analysis is also done for Southern Hemisphere to reveal the performance of the CMEPS-BM1 simulations in terms of the representation of   sea ice concentration (Fig. 2a and 2b), thickness (Fig. 2c and 2d), total ice area (Fig. 2e) and their spatial distribution. The analysis of ice concentation reveals that CMEPS-BM1 model tend to have poisitive bias in winter season (the run with Jun, 2012 initial condition). Tis is also consistent with the ice area time series (Fig. 2e) and the positive bias between NEMS-BM1 and CMEPS-BM1 start to increase in time and reach up to 0.5x10<sup>12</sup>m<sup>2</sup> in winter and spring seasons.
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.3/SH.aice.20120101.jpg"> |
+| *Figure 2.a: Comparison of spatial distribution of ice concentation (aice) in Southern Hemisphere on last day of the simulation (2012-02-05) for the run with Jan, 2012 initial conditions.* |
+| <img src="images/cmeps_v0.3/SH.aice.20120701.jpg"> |
+| *Figure 2.b: Comparison of spatial distribution of ice concentation (aice) in Southern Hemisphere on last day of the simulation (2012-08-05) for the run with Jul, 2012 initial conditions.* |
+| <img src="images/cmeps_v0.3/SH.hi.20120101.jpg"> |
+| *Figure 2.c: Comparison of spatial distribution of ice thickness (hi, meter) in Southern Hemisphere on last day of the simulation (2012-02-05) for the run with Jan, 2012 initial conditions.* |
+| <img src="images/cmeps_v0.3/SH.hi.20120701.jpg"> |
+| *Figure 2.d: Comparison of spatial distribution of ice thickness (hi, meter) in Southern Hemisphere on last day of the simulation (2012-08-05) for the run with Jul, 2012 initial conditions.* |
+| <img src="images/cmeps_v0.3/SH.aice.jpg"> |
+| *Figure 2.e: Comparison of total ice area time series in Southern Hemisphere for all seasons.* |
+
+### Sea Surface Temperature
+
+As a part of initial validation analyis of CMEPS-BM1 simulations, the spatial distribution of the SST field and its anomaly from NEMS-BM1 simulation is also performed. For better evolution of the SST field, an animation of 6-hourly SST and anomaly maps is created from the results of the simulations for Jan and Jun, 2012 periods (Fig 3a and 3b). As it can be seen from the figures, CMEPS-BM1 simulations are consistent with NEMS-BM1 and there is no spatial systematic bias between the simulations. In general the bias between model simulations are less than 0.5 <sup>o</sup>C but it slightly increases with time and became more evident. 
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.3/plot_2d_sst_20120101.gif"> |
+| *Figure 3a: Animation of SST for Jan, 2012 initial condition.* | 
+| <img src="images/cmeps_v0.3/plot_2d_sst_20120701.gif"> |
+| *Figure 3b: Animation of SST for Jun, 2012 initial condition.* | 
+
+In addition to the spatial analysis of SST field, the time-series for pre-defined regions are also calculated for further analysis of SST  field and its evolution in time. Figure 4 shows the defined sub-regions. 
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.3/regions.png"> |
+| *Figure 4: Defined sub-regions that are used in the time-series analysis.* |
+
+Figure 5a and 5b demostrates the evolution of SST for each defined sub-region (Figure 4). It is clearly seen that the results of CMEPS-BM1 simulations are very consistent with the results of NEMS-B1 simulations along with strong correlation (>0.8) and small RMSE error (0.02-0.59 <sup>o</sup>C) values (see Table 1). Unlike, winter and fall seasons, which CMEPS-BM1 has better agreement with NEMS-B1, the CMEPS-BM1 simulation has positive bias in spring and summer seasons, which is more evident after +15 days of simulation. This might be related with the difference of the surface heat flux components and accumulation of the error over the time, that needs to be investigated further in the future.  
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.3/plot_SST_1d_20120101.png"> |
+| *Figure 5a: SST time-series for Jan, 2012 initial conditions.* |
+| <img src="images/cmeps_v0.3/plot_SST_1d_20120701.png"> |
+| *Figure 5b: SST time-series for Jul, 2012 initial conditions.* |
+
+**Table 1:** The calculated Correlation Coefficents (CC) and Root-Mean-Square-Error (RMES) values for SST between NEMS-BM1 and CMEPS-BM1 simulations.
+
+|          | Jan  |       | Apr  |       | Jul  |       | Oct  |       |
+|----------|------|-------|------|-------|------|-------|------|-------|
+|          |  CC  |  RMSE |  CC  |  RMSE |  CC  |  RMSE |  CC  |  RMSE |
+| NINO 1+2 | 0.96 |  0.17 | 0.99 |  0.16 | 0.58 |  0.29 | 0.97 |  0.11 |
+| NINO 3   | 0.94 |  0.13 | 0.64 |  0.59 | 0.96 |  0.11 | 0.87 |  0.07 |
+| NINO 3.4 | 0.88 |  0.07 | 0.92 |  0.19 | 0.94 |  0.08 | 0.78 |  0.10 |
+| NINO 4   | 0.68 |  0.10 | 0.97 |  0.09 | 0.61 |  0.10 | 0.81 |  0.18 |
+| SATL     | 0.98 |  0.07 | 1.00 |  0.08 | 0.96 |  0.08 | 0.93 |  0.13 |
+| NATL     | 1.00 |  0.02 | 0.92 |  0.15 | 0.99 |  0.08 | 1.00 |  0.06 |
+| INDO     | 0.82 |  0.14 | 0.94 |  0.20 | 0.89 |  0.10 | 0.81 |  0.18 |
+
+### Surface Heat Flux Components
+
+The initial analysis of the surface heat flux components (short-wave and longwave radiation, latent and sensible heat fluxes) can be seen in Figure 6a and 6b. The results indicates large systematic negative bias at the begining of the CMEPS-BM1 simulation (2012-01-01\_06:00:00 or 2012-07-01\_06:00:00). This could be caused by the synchronization issue among the model components in the initialization phase that causes small shift in time and needs to be investigated carrefully by increasing temporal resolution of output at the begining of the simualtion. In addtion to the issue at the begining of the simulation, there is also inconsistencies in simulated net short-wave radiation between NEMS-BM1 and CMEPS-BM1. The err grows in time and start to dominate the solution, which might also lead the differencies in the other flux components. The calculation of the net short-wave radiation by accounting its components (each individual band) in the mediator side is very complex and needs to be revisted to be sure about its correctness. The penetration of the short-wave radation to sea-ice can be also problematic and need to be checked to ensure having right net short-wave radiation representation during sea-ice conditions. 
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.3/plot_2d_flux_20120101.gif"> | 
+| *Figure 6a: Animation of surface flux components for Jan, 2012 initial condition. Only 06h and 18h is used to create animation due to the file size restriction on GitHub.* | 
+| <img src="images/cmeps_v0.3/plot_2d_flux_20120701.gif"> |
+| *Figure 6b: Animation of surface flux components for Jun, 2012 initial condition. Only 06h and 18h is used to create animation due to the file size restriction on GitHub.* | 
