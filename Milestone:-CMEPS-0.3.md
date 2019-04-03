@@ -262,59 +262,59 @@ The comparison of the simulated sea ice concentration (Fig. 1a and 1b), thicknes
 |   |
 |:-:|
 | <img src="images/cmeps_v0.3/NH.aice.20120101.jpg"> |
-| *Figure 1.a: Comparison of spatial distribution of ice concentation (aice) in Northern Hemisphere on last day of the simulation (2012-02-05) for the run with Jan, 2012 initial conditions.* |
+| *Figure 1.a: Comparison of spatial distribution of ice concentation (aice) in Northern Hemisphere on last day of the simulation (2012-02-05) for the run with January 2012 initial conditions.* |
 | <img src="images/cmeps_v0.3/NH.aice.20120701.jpg"> |
-| *Figure 1.b: Comparison of spatial distribution of ice concentation (aice) in Northern Hemisphere on last day of the simulation (2012-08-05) for the run with Jul, 2012 initial conditions.* |
+| *Figure 1.b: Comparison of spatial distribution of ice concentation (aice) in Northern Hemisphere on last day of the simulation (2012-08-05) for the run with Jul 2012 initial conditions.* |
 | <img src="images/cmeps_v0.3/NH.hi.20120101.jpg"> |
-| *Figure 1.c: Comparison of spatial distribution of ice thickness (hi, meter) in Northern Hemisphere on last day of the simulation (2012-02-05) for the run with Jan, 2012 initial conditions.* |
+| *Figure 1.c: Comparison of spatial distribution of ice thickness (hi, meter) in Northern Hemisphere on last day of the simulation (2012-02-05) for the run with January 2012 initial conditions.* |
 | <img src="images/cmeps_v0.3/NH.hi.20120701.jpg"> |
-| *Figure 1.d: Comparison of spatial distribution of ice thickness (hi, meter) in Northern Hemisphere on last day of the simulation (2012-08-05) for the run with Jul, 2012 initial conditions.* |
+| *Figure 1.d: Comparison of spatial distribution of ice thickness (hi, meter) in Northern Hemisphere on last day of the simulation (2012-08-05) for the run with July 2012 initial conditions.* |
 | <img src="images/cmeps_v0.3/NH.aice.jpg"> |
 | *Figure 1.e: Comparison of total ice area time series in Northern Hemisphere for all seasons.* |
 
-The similar analysis is also done for Southern Hemisphere to reveal the performance of the CMEPS-BM1 simulations in terms of the representation of   sea ice concentration (Fig. 2a and 2b), thickness (Fig. 2c and 2d), total ice area (Fig. 2e) and their spatial distribution. The analysis of ice concentation reveals that CMEPS-BM1 model tend to have poisitive bias in winter season (the run with Jun, 2012 initial condition). Tis is also consistent with the ice area time series (Fig. 2e) and the positive bias between NEMS-BM1 and CMEPS-BM1 start to increase in time and reach up to 0.5x10<sup>12</sup>m<sup>2</sup> in winter and spring seasons.
+The similar analysis is also done for Southern Hemisphere to reveal the performance of the CMEPS-BM1 simulations in terms of the representation of   sea ice concentration (Fig. 2a and 2b), thickness (Fig. 2c and 2d), total ice area (Fig. 2e) and their spatial distribution. The analysis of ice concentration reveals that CMEPS-BM1 model tend to have poisitive bias in winter season (the run with July 2012 initial condition). This is also consistent with the ice area time series (Fig. 2e) and the positive bias between NEMS-BM1 and CMEPS-BM1 start to increase in time and reach up to 0.5x10<sup>12</sup>m<sup>2</sup> in winter and spring seasons.
 
 |   |
 |:-:|
 | <img src="images/cmeps_v0.3/SH.aice.20120101.jpg"> |
-| *Figure 2.a: Comparison of spatial distribution of ice concentation (aice) in Southern Hemisphere on last day of the simulation (2012-02-05) for the run with Jan, 2012 initial conditions.* |
+| *Figure 2.a: Comparison of spatial distribution of ice concentation (aice) in Southern Hemisphere on last day of the simulation (2012-02-05) for the run with January 2012 initial conditions.* |
 | <img src="images/cmeps_v0.3/SH.aice.20120701.jpg"> |
-| *Figure 2.b: Comparison of spatial distribution of ice concentation (aice) in Southern Hemisphere on last day of the simulation (2012-08-05) for the run with Jul, 2012 initial conditions.* |
+| *Figure 2.b: Comparison of spatial distribution of ice concentation (aice) in Southern Hemisphere on last day of the simulation (2012-08-05) for the run with July 2012 initial conditions.* |
 | <img src="images/cmeps_v0.3/SH.hi.20120101.jpg"> |
-| *Figure 2.c: Comparison of spatial distribution of ice thickness (hi, meter) in Southern Hemisphere on last day of the simulation (2012-02-05) for the run with Jan, 2012 initial conditions.* |
+| *Figure 2.c: Comparison of spatial distribution of ice thickness (hi, meter) in Southern Hemisphere on last day of the simulation (2012-02-05) for the run with January 2012 initial conditions.* |
 | <img src="images/cmeps_v0.3/SH.hi.20120701.jpg"> |
-| *Figure 2.d: Comparison of spatial distribution of ice thickness (hi, meter) in Southern Hemisphere on last day of the simulation (2012-08-05) for the run with Jul, 2012 initial conditions.* |
+| *Figure 2.d: Comparison of spatial distribution of ice thickness (hi, meter) in Southern Hemisphere on last day of the simulation (2012-08-05) for the run with July 2012 initial conditions.* |
 | <img src="images/cmeps_v0.3/SH.aice.jpg"> |
 | *Figure 2.e: Comparison of total ice area time series in Southern Hemisphere for all seasons.* |
 
 ### Sea Surface Temperature
 
-As a part of initial validation analyis of CMEPS-BM1 simulations, the spatial distribution of the SST field and its anomaly from NEMS-BM1 simulation is also performed. For better evolution of the SST field, an animation of 6-hourly SST and anomaly maps is created from the results of the simulations for Jan and Jun, 2012 periods (Fig 3a and 3b). As it can be seen from the figures, CMEPS-BM1 simulations are consistent with NEMS-BM1 and there is no spatial systematic bias between the simulations. In general the bias between model simulations are less than 0.5 <sup>o</sup>C but it slightly increases with time and became more evident. 
+As a part of initial validation analysis of CMEPS-BM1 simulations, the spatial distribution of the SST field and its anomaly from NEMS-BM1 simulation is also performed. For better evolution of the SST field, an animation of 6-hourly SST and anomaly maps is created from the results of the simulations for January and July 2012 periods (Fig 3a and 3b). As it can be seen from the figures, CMEPS-BM1 simulations are consistent with NEMS-BM1 and there is no spatial systematic bias between the simulations. In general the bias between model simulations are less than 0.5 <sup>o</sup>C but it slightly increases with time and became more evident. 
 
 |   |
 |:-:|
 | <img src="images/cmeps_v0.3/plot_2d_sst_20120101.gif"> |
-| *Figure 3a: Animation of SST for Jan, 2012 initial condition.* | 
+| *Figure 3a: Animation of SST for January 2012 initial condition.* | 
 | <img src="images/cmeps_v0.3/plot_2d_sst_20120701.gif"> |
-| *Figure 3b: Animation of SST for Jun, 2012 initial condition.* | 
+| *Figure 3b: Animation of SST for July 2012 initial condition.* | 
 
-In addition to the spatial analysis of SST field, the time-series for pre-defined regions are also calculated for further analysis of SST  field and its evolution in time. Figure 4 shows the defined sub-regions. 
+In addition to the spatial analysis of SST field, the time-series for predefined regions are also calculated for further analysis of SST  field and its evolution in time. Figure 4 shows the defined sub-regions. 
 
 |   |
 |:-:|
 | <img src="images/cmeps_v0.3/regions.png"> |
 | *Figure 4: Defined sub-regions that are used in the time-series analysis.* |
 
-Figure 5a and 5b demostrates the evolution of SST for each defined sub-region (Figure 4). It is clearly seen that the results of CMEPS-BM1 simulations are very consistent with the results of NEMS-B1 simulations along with strong correlation (>0.8) and small RMSE error (0.02-0.59 <sup>o</sup>C) values (see Table 1). Unlike, winter and fall seasons, which CMEPS-BM1 has better agreement with NEMS-B1, the CMEPS-BM1 simulation has positive bias in spring and summer seasons, which is more evident after +15 days of simulation. This might be related with the difference of the surface heat flux components and accumulation of the error over the time, that needs to be investigated further in the future.  
+Figures 5a and 5b demonstrate the evolution of SST for each defined sub-region (Figure 4). It is clearly seen that the results of CMEPS-BM1 simulations are very consistent with the results of NEMS-B1 simulations along with strong correlation (>0.8) and small RMSE error (0.02-0.59 <sup>o</sup>C) values (see Table 1). Unlike, winter and fall seasons, which CMEPS-BM1 has better agreement with NEMS-B1, the CMEPS-BM1 simulation has positive bias in spring and summer seasons, which is more evident after +15 days of simulation. This might be related with the difference of the surface heat flux components and accumulation of the error over the time, that needs to be investigated further in the future.  
 
 |   |
 |:-:|
 | <img src="images/cmeps_v0.3/plot_SST_1d_20120101.png"> |
-| *Figure 5a: SST time-series for Jan, 2012 initial conditions.* |
+| *Figure 5a: SST time-series for January 2012 initial conditions.* |
 | <img src="images/cmeps_v0.3/plot_SST_1d_20120701.png"> |
-| *Figure 5b: SST time-series for Jul, 2012 initial conditions.* |
+| *Figure 5b: SST time-series for July 2012 initial conditions.* |
 
-**Table 1:** The calculated Correlation Coefficents (CC) and Root-Mean-Square-Error (RMES) values for SST between NEMS-BM1 and CMEPS-BM1 simulations.
+**Table 1:** The calculated Correlation Coefficents (CC) and Root-Mean-Square-Error (RMSE) values for SST between NEMS-BM1 and CMEPS-BM1 simulations.
 
 |          | Jan  |       | Apr  |       | Jul  |       | Oct  |       |
 |----------|------|-------|------|-------|------|-------|------|-------|
@@ -329,11 +329,11 @@ Figure 5a and 5b demostrates the evolution of SST for each defined sub-region (F
 
 ### Surface Heat Flux Components
 
-The initial analysis of the surface heat flux components (short-wave and longwave radiation, latent and sensible heat fluxes) can be seen in Figure 6a and 6b. The results indicates large systematic negative bias at the begining of the CMEPS-BM1 simulation (2012-01-01\_06:00:00 or 2012-07-01\_06:00:00). This could be caused by the synchronization issue among the model components in the initialization phase that causes small shift in time and needs to be investigated carrefully by increasing temporal resolution of output at the begining of the simualtion. In addtion to the issue at the begining of the simulation, there is also inconsistencies in simulated net short-wave radiation between NEMS-BM1 and CMEPS-BM1. The err grows in time and start to dominate the solution, which might also lead the differencies in the other flux components. The calculation of the net short-wave radiation by accounting its components (each individual band) in the mediator side is very complex and needs to be revisted to be sure about its correctness. The penetration of the short-wave radation to sea-ice can be also problematic and need to be checked to ensure having right net short-wave radiation representation during sea-ice conditions. 
+The initial analysis of the surface heat flux components (short-wave and longwave radiation, latent and sensible heat fluxes) can be seen in Figure 6a and 6b. The results indicates large systematic negative bias at the beginning of the CMEPS-BM1 simulation (2012-01-01\_06:00:00 or 2012-07-01\_06:00:00). This could be caused by the synchronization issue among the model components in the initialization phase that causes small shift in time and needs to be investigated carefully by increasing temporal resolution of output at the beginning of the simulation. In addition to the issue at the beginning of the simulation, there is also inconsistencies in simulated net short-wave radiation between NEMS-BM1 and CMEPS-BM1. The err grows in time and start to dominate the solution, which might also lead the differences in the other flux components. The calculation of the net short-wave radiation by accounting its components (each individual band) in the mediator side is very complex and needs to be revisited to be sure about its correctness. The penetration of the short-wave radiation to sea-ice can be also problematic and need to be checked to ensure having right net short-wave radiation representation during sea-ice conditions. 
 
 |   |
 |:-:|
 | <img src="images/cmeps_v0.3/plot_2d_flux_20120101.gif"> | 
-| *Figure 6a: Animation of surface flux components for Jan, 2012 initial condition. Only 06h and 18h is used to create animation due to the file size restriction on GitHub.* | 
+| *Figure 6a: Animation of surface flux components for January 2012 initial condition. Only 06h and 18h is used to create animation due to the file size restriction on GitHub.* | 
 | <img src="images/cmeps_v0.3/plot_2d_flux_20120701.gif"> |
-| *Figure 6b: Animation of surface flux components for Jun, 2012 initial condition. Only 06h and 18h is used to create animation due to the file size restriction on GitHub.* | 
+| *Figure 6b: Animation of surface flux components for July 2012 initial condition. Only 06h and 18h is used to create animation due to the file size restriction on GitHub.* | 
