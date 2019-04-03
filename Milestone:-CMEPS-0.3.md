@@ -7,7 +7,7 @@ CMEPS and CIME were extended to support existing behaviors used in the UFS Subse
 The NEMS Mediator is not currently fully conservative: a special nearest neighbor fill is used along the coastline to ensure physically realistic values are available in cells where masking mismatches would otherwise leave unmapped values.  Although CMEPS has a conservative option and support for fractional surface types, the NEMS nearest neighbor fills were implemented in CMEPS so that the two Mediators would have similar behavior. In a future release, the fully conservative option will be enabled.
 
 ## Supported Compsets
-A _compset_ is a specific configuration of components in a coupled system including a set of grid resolutions.  The following compsets are supported in this milestone. 
+A _compset_ is a specific configuration of components in a coupled system including a set of grid resolutions.  The following compset is supported in this milestone. 
 
 * UFS_S2S (FVGFS-MOM6-CICE5): Fully active configuration of coupled atmosphere, ocean and ice components. Supported resolutions:
     * C384_t025 (atmosphere: C384 cubed sphere, ocean/ice: 1/4 degree tripolar)
