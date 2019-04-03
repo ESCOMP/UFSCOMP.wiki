@@ -253,7 +253,7 @@ After a run completes, the timing information is copied into the `timing` direct
 
 The purpose of the validation is to show that components used in the UFS Subseasonal-to-Seasonal system (FV3GFS, MOM6, and CICE5) coupled through the CMEPS Mediator shows similar physical results as the three components coupled through the NEMS Mediator. This shows that the CMEPS Mediator is reproducing the same physical coupling, field exchanges, and grid interpolation as the NEMS Mediator. A series of benchmarks were recently run using the UFS Subseasonal-to-Seasonal application over a 7 year period using the NEMS Mediator. These NEMS benchmarks were compared against the operational CFS and showed similar skill to that system. For this validation, the CMEPS-based system was used to perform four 35-day runs from four of the same CFS-based initial conditions as used in the NEMS benchmark: January, April, July, and October 2012. Sea surface temperature, surface heat flux components and ice extent were analyzed for the runs. 
 
-In this document, the results of January and Jun 2012 cases will be demostrated for the simplification but the results of the other seasons can be also found in **[here](Appendix-CMEPS-0.3.md)**. 
+In this document, the results of January and Jun 2012 cases will be demostrated for the simplification but the results of the other seasons can be also found in **[here](Milestone:-CMEPS-0.3---Appendix)**. 
 
 ### Sea Ice
 
