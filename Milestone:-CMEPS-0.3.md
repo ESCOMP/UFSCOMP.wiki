@@ -305,7 +305,7 @@ In addition to the spatial analysis of SST field, the time-series for predefined
 | <img src="images/cmeps_v0.3/regions.png"> |
 | *Figure 4: Defined sub-regions that are used in the time-series analysis.* |
 
-Figures 5a and 5b demonstrate the evolution of SST for each defined sub-region (Figure 4). It is clearly seen that the results of CMEPS-BM1 simulations are very consistent with the results of NEMS-B1 simulations along with strong correlation (>0.8) and small RMSE error (0.02-0.59 <sup>o</sup>C) values (see Table 1). Unlike, winter and fall seasons, which CMEPS-BM1 has better agreement with NEMS-B1, the CMEPS-BM1 simulation has positive bias in spring and summer seasons, which is more evident after +15 days of simulation. This might be related with the difference of the surface heat flux components and accumulation of the error over the time, that needs to be investigated further in the future.  
+Figures 5a and 5b show the evolution of SST for each defined sub-region (Figure 4). The results of CMEPS-BM1 simulations are very consistent with the results of NEMS-B1 simulations along with strong correlation (>0.8) and small RMSE error (0.02-0.59 <sup>o</sup>C) values (see Table 1). Unlike the winter and fall seasons, in which CMEPS-BM1 has better agreement with NEMS-B1, the CMEPS-BM1 simulation has positive bias in spring and summer seasons, which is more evident after day 15 of the simulations. This might be related with the difference of the surface heat flux components and accumulation of the error over the time, but further investigation is needed.  
 
 |   |
 |:-:|
