@@ -251,28 +251,28 @@ After a run completes, the timing information is copied into the `timing` direct
 
 ## Validation
 
-The purpose of the validation is to show that components used in the UFS Subseasonal-to-Seasonal system (FV3GFS, MOM6, and CICE5) coupled through the CMEPS Mediator shows similar physical results as the three components coupled through the NEMS Mediator. This shows that the CMEPS Mediator is reproducing the same physical coupling, field exchanges, and grid interpolation as the NEMS Mediator. A series of benchmarks were recently run using the UFS Subseasonal-to-Seasonal application over a 7 year period using the NEMS Mediator. These NEMS benchmarks were compared against the operational CFS and showed similar skill to that system. For this validation, the CMEPS-based system was used to perform four 35-day runs from four of the same CFS-based initial conditions as used in the NEMS benchmark: January, April, July, and October 2012. Sea surface temperature, surface heat flux components and ice extent were analyzed for the runs. 
+The purpose of the validation is to show that components used in the UFS Subseasonal-to-Seasonal system (FV3GFS, MOM6, and CICE5) coupled through the CMEPS Mediator show similar physical results as the three components coupled through the NEMS Mediator. This shows that the CMEPS Mediator is reproducing the same physical coupling, field exchanges, and grid interpolation as the NEMS Mediator. A series of benchmarks were recently run using the UFS Subseasonal-to-Seasonal application over a 7 year period using the NEMS Mediator. These NEMS benchmarks were compared against the operational CFS and showed similar skill to that system. For this validation, the CMEPS-based system was used to perform four 35-day runs from four of the same CFS-based initial conditions as used in the NEMS benchmark: January, April, July, and October 2012. Sea surface temperature, surface heat flux components and ice extent were analyzed for the runs. 
 
 On this page, the results of January and July 2012 cases are shown.  The other seasons can be found in the **[Appendix](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.3---Appendix)**. 
 
 ### Sea Ice
 
-The comparison of the simulated sea ice concentration (Fig. 1a and 1b), thickness (Fig. 1c and 1d) and total ice area (Fig. 1e) for NEMS-BM1 and CMEPS-BM1 simulations indicates that CMEPS-BM1 is able to reproduce the main characteristics and spatial distribution of the ice distribution as well as their evolution in time. The analysis of ice thickness also shows that CMEPS-BM1 slightly underestimates the ice thickness in summer season expecially in the area between 150E and 180E when it is compared with the baseline run (NEMS-BM1).  
+The comparison of the simulated sea ice concentration (Fig. 1a and 1b), thickness (Fig. 1c and 1d) and total ice area (Fig. 1e) for NEMS-BM1 and CMEPS-BM1 simulations indicates that CMEPS-BM1 is able to reproduce the main characteristics and spatial distribution of the ice distribution as well as their evolution in time. The analysis of ice thickness also shows that CMEPS-BM1 slightly underestimates the ice thickness in summer season especially in the area between 150E and 180E when compared to the baseline run (NEMS-BM1).  
 
 |   |
 |:-:|
 | <img src="images/cmeps_v0.3/NH.aice.20120101.jpg"> |
-| *Figure 1.a: Comparison of spatial distribution of ice concentation (aice) in Northern Hemisphere on last day of the simulation (2012-02-05) for the run with January 2012 initial conditions.* |
+| *Figure 1.a: Comparison of spatial distribution of ice concentation (aice) in the Northern Hemisphere on the last day of the simulation (2012-02-05) for the run with January 2012 initial conditions.* |
 | <img src="images/cmeps_v0.3/NH.aice.20120701.jpg"> |
-| *Figure 1.b: Comparison of spatial distribution of ice concentation (aice) in Northern Hemisphere on last day of the simulation (2012-08-05) for the run with Jul 2012 initial conditions.* |
+| *Figure 1.b: Comparison of spatial distribution of ice concentation (aice) in the Northern Hemisphere on the last day of the simulation (2012-08-05) for the run with Jul 2012 initial conditions.* |
 | <img src="images/cmeps_v0.3/NH.hi.20120101.jpg"> |
-| *Figure 1.c: Comparison of spatial distribution of ice thickness (hi, meter) in Northern Hemisphere on last day of the simulation (2012-02-05) for the run with January 2012 initial conditions.* |
+| *Figure 1.c: Comparison of spatial distribution of ice thickness (hi, meter) in the Northern Hemisphere on the last day of the simulation (2012-02-05) for the run with January 2012 initial conditions.* |
 | <img src="images/cmeps_v0.3/NH.hi.20120701.jpg"> |
-| *Figure 1.d: Comparison of spatial distribution of ice thickness (hi, meter) in Northern Hemisphere on last day of the simulation (2012-08-05) for the run with July 2012 initial conditions.* |
+| *Figure 1.d: Comparison of spatial distribution of ice thickness (hi, meter) in the Northern Hemisphere on the last day of the simulation (2012-08-05) for the run with July 2012 initial conditions.* |
 | <img src="images/cmeps_v0.3/NH.aice.jpg"> |
-| *Figure 1.e: Comparison of total ice area time series in Northern Hemisphere for all seasons.* |
+| *Figure 1.e: Comparison of total ice area time series in the Northern Hemisphere for all seasons.* |
 
-The similar analysis is also done for Southern Hemisphere to reveal the performance of the CMEPS-BM1 simulations in terms of the representation of   sea ice concentration (Fig. 2a and 2b), thickness (Fig. 2c and 2d), total ice area (Fig. 2e) and their spatial distribution. The analysis of ice concentration reveals that CMEPS-BM1 model tend to have poisitive bias in winter season (the run with July 2012 initial condition). This is also consistent with the ice area time series (Fig. 2e) and the positive bias between NEMS-BM1 and CMEPS-BM1 start to increase in time and reach up to 0.5x10<sup>12</sup>m<sup>2</sup> in winter and spring seasons.
+A similar analysis is also available for the Southern Hemisphere in terms of the of sea ice concentration (Fig. 2a and 2b), thickness (Fig. 2c and 2d), total ice area (Fig. 2e) and their spatial distribution. The analysis of ice concentration reveals that the CMEPS-BM1 simulation tends to have a positive bias in the winter season. This is also consistent with the ice area time series (Fig. 2e) and the positive bias between NEMS-BM1 and CMEPS-BM1 starts to increase in time and reach up to 0.5x10<sup>12</sup>m<sup>2</sup> in the winter and spring seasons.
 
 |   |
 |:-:|
