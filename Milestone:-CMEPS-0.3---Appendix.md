@@ -206,26 +206,26 @@
 |   |
 |:-:|
 | <img src="images/cmeps_v0.3/NH.aice.20120101.jpg"> |
-| *Figure 9.a: Comparison of spatial distribution of ice concentation (aice) in Northern Hemisphere on last day of the simulation (2012-02-05) for the run with Jan, 2012 initial conditions.* |
+| *Figure 9.a: Comparison of spatial distribution of ice concentration (aice) in Northern Hemisphere on last day of the simulation (2012-02-05) for the run with Jan, 2012 initial conditions.* |
 | <img src="images/cmeps_v0.3/NH.aice.20120401.jpg"> |
-| *Figure 9.b: Comparison of spatial distribution of ice concentation (aice) in Northern Hemisphere on last day of the simulation (2012-05-06) for the run with Apr, 2012 initial conditions.* |
+| *Figure 9.b: Comparison of spatial distribution of ice concentration (aice) in Northern Hemisphere on last day of the simulation (2012-05-06) for the run with Apr, 2012 initial conditions.* |
 | <img src="images/cmeps_v0.3/NH.aice.20120701.jpg"> |
-| *Figure 9.c: Comparison of spatial distribution of ice concentation (aice) in Northern Hemisphere on last day of the simulation (2012-08-05) for the run with Jul, 2012 initial conditions.* |
+| *Figure 9.c: Comparison of spatial distribution of ice concentration (aice) in Northern Hemisphere on last day of the simulation (2012-08-05) for the run with Jul, 2012 initial conditions.* |
 | <img src="images/cmeps_v0.3/NH.aice.20121001.jpg"> |
-| *Figure 9.d: Comparison of spatial distribution of ice concentation (aice) in Northern Hemisphere on last day of the simulation (2012-11-05) for the run with Oct, 2012 initial conditions.* |
+| *Figure 9.d: Comparison of spatial distribution of ice concentration (aice) in Northern Hemisphere on last day of the simulation (2012-11-05) for the run with Oct, 2012 initial conditions.* |
 
 #### Southern Hemisphere (SH)
 
 |   |
 |:-:|
 | <img src="images/cmeps_v0.3/SH.aice.20120101.jpg"> |
-| *Figure 10.a: Comparison of spatial distribution of ice concentation (aice) in Southern Hemisphere on last day of the simulation (2012-02-05) for the run with Jan, 2012 initial conditions.* |
+| *Figure 10.a: Comparison of spatial distribution of ice concentration (aice) in Southern Hemisphere on last day of the simulation (2012-02-05) for the run with Jan, 2012 initial conditions.* |
 | <img src="images/cmeps_v0.3/SH.aice.20120401.jpg"> |
-| *Figure 10.b: Comparison of spatial distribution of ice concentation (aice) in Southern Hemisphere on last day of the simulation (2012-05-06) for the run with Apr, 2012 initial conditions.* |
+| *Figure 10.b: Comparison of spatial distribution of ice concentration (aice) in Southern Hemisphere on last day of the simulation (2012-05-06) for the run with Apr, 2012 initial conditions.* |
 | <img src="images/cmeps_v0.3/SH.aice.20120701.jpg"> |
-| *Figure 10.c: Comparison of spatial distribution of ice concentation (aice) in Southern Hemisphere on last day of the simulation (2012-08-05) for the run with Jul, 2012 initial conditions.* |
+| *Figure 10.c: Comparison of spatial distribution of ice concentration (aice) in Southern Hemisphere on last day of the simulation (2012-08-05) for the run with Jul, 2012 initial conditions.* |
 | <img src="images/cmeps_v0.3/SH.aice.20121001.jpg"> |
-| *Figure 10.d: Comparison of spatial distribution of ice concentation (aice) in Southern Hemisphere on last day of the simulation (2012-11-05) for the run with Oct, 2012 initial conditions.* | 
+| *Figure 10.d: Comparison of spatial distribution of ice concentration (aice) in Southern Hemisphere on last day of the simulation (2012-11-05) for the run with Oct, 2012 initial conditions.* | 
 
 ### Sea-ice thickness (m)
 
