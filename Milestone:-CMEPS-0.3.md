@@ -20,7 +20,11 @@ This milestone has been tested on the following platforms:
 
 ## Limitations and Known Bugs
 This milestone release has the following limitations:
-1. The codebases used for the CICE model differs between the NEMS runs and the CMEPS runs. Both systems are using a version of CICE5, but the codebases are not identical. Every effort was made to make the ice namelist parameters as close as possible between the two systems.  A formal analysis of the code differences has not been completed.
+1. There are several known differences between the NEMS benchmark runs and the CMEPS runs used for the validation:
+    * The codebases used for MOM6 and the MOM6 NUOPC caps differ. There is a unified MOM6 codebase/cap that will be used for future runs.  This unified cap includes bug fixes that change answers.
+    * The codebases used for the CICE model and NUOPC cap differ. Both systems are using a version of CICE5, but the codebases are not identical. Every effort was made to make the ice namelist parameters as close as possible between the two systems.  A formal analysis of the code differences has not been completed.
+    * The NEMS benchmark runs were run with ESMF 8 beta snapshot 1 (8bs1) and the CMEPS runs used ESMF 8 beta snapshot 29 (8bs29). The latter snapshot includes a fix to improve calculation of cell areas over 90 degrees. This changes answers in the regridding of fields between components.
+
 2. The FV3GFS repository is not publicly available so a local git repository is provided on each supported platform.
 3. MOM6 and FV3 must be run on separate sets of processors due to an interaction with FMS when both are called on the same processors. This is the default configuration and is preferable anyway because it allows for concurrency in the system.
 
