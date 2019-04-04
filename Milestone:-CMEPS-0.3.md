@@ -280,9 +280,9 @@ The comparison of the simulated sea ice concentration (Fig. 1a and 1b), thicknes
 |   |
 |:-:|
 | <img src="images/cmeps_v0.3/NH.aice.20120101.jpg"> |
-| *Figure 1.a: Comparison of spatial distribution of ice concentation (aice) in the Northern Hemisphere on the last day of the simulation (2012-02-05) for the run with January 2012 initial conditions.* |
+| *Figure 1.a: Comparison of spatial distribution of ice concentration (aice) in the Northern Hemisphere on the last day of the simulation (2012-02-05) for the run with January 2012 initial conditions.* |
 | <img src="images/cmeps_v0.3/NH.aice.20120701.jpg"> |
-| *Figure 1.b: Comparison of spatial distribution of ice concentation (aice) in the Northern Hemisphere on the last day of the simulation (2012-08-05) for the run with Jul 2012 initial conditions.* |
+| *Figure 1.b: Comparison of spatial distribution of ice concentration (aice) in the Northern Hemisphere on the last day of the simulation (2012-08-05) for the run with Jul 2012 initial conditions.* |
 | <img src="images/cmeps_v0.3/NH.hi.20120101.jpg"> |
 | *Figure 1.c: Comparison of spatial distribution of ice thickness (hi, meter) in the Northern Hemisphere on the last day of the simulation (2012-02-05) for the run with January 2012 initial conditions.* |
 | <img src="images/cmeps_v0.3/NH.hi.20120701.jpg"> |
@@ -290,14 +290,14 @@ The comparison of the simulated sea ice concentration (Fig. 1a and 1b), thicknes
 | <img src="images/cmeps_v0.3/NH.aice.jpg"> |
 | *Figure 1.e: Comparison of total ice area time series in the Northern Hemisphere for all seasons.* |
 
-A similar analysis is also available for the Southern Hemisphere in terms of the of sea ice concentration (Fig. 2a and 2b), thickness (Fig. 2c and 2d), total ice area (Fig. 2e) and their spatial distribution. The analysis of ice concentration reveals that the CMEPS-BM1 simulation tends to have a positive bias in the winter season. This is also consistent with the ice area time series (Fig. 2e) and the positive bias between NEMS-BM1 and CMEPS-BM1 starts to increase in time and reach up to 0.5x10<sup>12</sup>m<sup>2</sup> in the winter and spring seasons.
+A similar analysis is also available for the Southern Hemisphere in terms of the of sea ice concentration (Fig. 2a and 2b), thickness (Fig. 2c and 2d), total ice area (Fig. 2e) and their spatial distribution. The analysis of ice concentration reveals that the CMEPS-BM1 simulation tends to have a positive bias in the winter season. This is also consistent with the ice area time series (Fig. 2e) and the positive bias between NEMS-BM1 and CMEPS-BM1 starts to increase in time and reach up to 1.0x10<sup>12</sup>m<sup>2</sup> in the winter and spring seasons.
 
 |   |
 |:-:|
 | <img src="images/cmeps_v0.3/SH.aice.20120101.jpg"> |
-| *Figure 2.a: Comparison of spatial distribution of ice concentation (aice) in Southern Hemisphere on last day of the simulation (2012-02-05) for the run with January 2012 initial conditions.* |
+| *Figure 2.a: Comparison of spatial distribution of ice concentration (aice) in Southern Hemisphere on last day of the simulation (2012-02-05) for the run with January 2012 initial conditions.* |
 | <img src="images/cmeps_v0.3/SH.aice.20120701.jpg"> |
-| *Figure 2.b: Comparison of spatial distribution of ice concentation (aice) in Southern Hemisphere on last day of the simulation (2012-08-05) for the run with July 2012 initial conditions.* |
+| *Figure 2.b: Comparison of spatial distribution of ice concentration (aice) in Southern Hemisphere on last day of the simulation (2012-08-05) for the run with July 2012 initial conditions.* |
 | <img src="images/cmeps_v0.3/SH.hi.20120101.jpg"> |
 | *Figure 2.c: Comparison of spatial distribution of ice thickness (hi, meter) in Southern Hemisphere on last day of the simulation (2012-02-05) for the run with January 2012 initial conditions.* |
 | <img src="images/cmeps_v0.3/SH.hi.20120701.jpg"> |
