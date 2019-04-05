@@ -245,6 +245,19 @@ Theia:
 ice_ic = "/scratch4/NCEPDEV/nems/noscrub/Rocky.Dunlap/INPUTDATA/benchmark-inputs/2012010100/gfs/fcst/cice5_model.res_2012010100.nc"
 ```
 
+For example, on Stampede2, the user_nl_cice would look like this:
+```
+!----------------------------------------------------------------------------------
+! Users should add all user specific namelist changes below in the form of 
+!   namelist_var = new_namelist_value 
+! Note - that it does not matter what namelist group the namelist_var belongs to
+!----------------------------------------------------------------------------------
+
+ice_ic = "/work/06242/tg855414/stampede2/FV3GFS/benchmark-inputs/2012010100/gfs/fcst/cice5_model.res_2012010100.nc"
+```
+
+
+
 Finally, the start date of the simulation needs to be updated to the date of the new initial condition. This is done using _xmlchange_ in your case root directory. For example:
 
 ```
