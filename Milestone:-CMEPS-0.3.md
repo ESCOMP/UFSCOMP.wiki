@@ -10,15 +10,15 @@
 
 ## Overview
 
-This milestone is a release of the Community Mediator for Earth Prediction Systems (CMEPS) with the ability to reproduce the behavior of the existing Mediator in the NOAA Environmental Modeling System (NEMS) used in the [Unified Forecast System (UFS)](https://www.weather.gov/sti/stimodeling_nggps_implementation).   The release includes a compset configuration of the UFS Subseasonal-to-Seasonal coupled application with the Finite Volume Cubed Sphere - Global Forecast System atmosphere (FV3GFS), the Modular Ocean Model (MOM6) and the Los Alamos Sea Ice Model (CICE5). The workflow is provided by the [Common Infrastructure for Modeling the Earth (CIME)](http://esmci.github.io/cime/). 
+This milestone is a release of the Community Mediator for Earth Prediction Systems (CMEPS) with the ability to reproduce the behavior of the existing Mediator in the NOAA Environmental Modeling System (NEMS) used in the [Unified Forecast System (UFS)](https://www.weather.gov/sti/stimodeling_nggps_implementation).   The release includes a test configuration (_compset_) of the UFS Subseasonal-to-Seasonal coupled application consisting of the Finite Volume Cubed Sphere - Global Forecast System (FV3GFS) atmospheric model, the Modular Ocean Model (MOM6) and the Los Alamos Sea Ice Model (CICE5). The workflow is provided by the [Common Infrastructure for Modeling the Earth (CIME)](http://esmci.github.io/cime/). 
 
-The purpose of this milestone is to demonstrate that the CMEPS Mediator is capable of reproducing the same behavior as the existing NEMS Mediator and is poised to replace the NEMS Mediator. This milestone is validated by running the same configuration as the UFS Subseasonal-to-Seasonal coupled system but using the CMEPS Mediator in place of the NEMS Mediator. 
+The purpose of this milestone is to demonstrate that the CMEPS Mediator is capable of reproducing the same behavior as the existing NEMS Mediator in the context of the UFS Subseasonal-to-Seasonal application and is poised to replace the NEMS Mediator. This milestone is validated by running the same configuration as the UFS Subseasonal-to-Seasonal coupled system but using the CMEPS Mediator in place of the NEMS Mediator. 
 
-CMEPS and CIME were extended to support existing behaviors used in the UFS Subseasonal-to-Seasonal system to reduce any differences between the systems.  UFS uses a special sequential cold start run sequence to generate an initial set of fluxes. The system is then restarted with only the Mediator reading in the initial fluxes and the atmosphere, ocean, and ice components reading in their initial conditions. This behavior is reproduced using CMEPS.  See the FAQ for [specific instructions](#how-do-i-generate-an-initial-set-of-fluxes-for-the-mediator) on how to generate an initial set of fluxes and restart only the Mediator.
+CMEPS and CIME were extended to support existing behaviors used in the UFS Subseasonal-to-Seasonal system to reduce any differences between the systems.  UFS uses a special sequential cold start run sequence to generate an initial set of surface fluxes. The system is then restarted with only the Mediator reading in the initial fluxes and the atmosphere, ocean, and ice components reading in their initial conditions. This behavior is reproduced using CMEPS.  See the FAQ for [specific instructions](#how-do-i-generate-an-initial-set-of-fluxes-for-the-mediator) on how to generate an initial set of surface fluxes and restart only the Mediator.
 
-The NEMS Mediator is not currently fully conservative: a special nearest neighbor fill is used along the coastline to ensure physically realistic values are available in cells where masking mismatches would otherwise leave unmapped values.  Although CMEPS has a conservative option and support for fractional surface types, the NEMS nearest neighbor fills were implemented in CMEPS so that the two Mediators would have similar behavior. In a future release, the fully conservative option will be enabled.
+The NEMS Mediator is not currently fully conservative when remapping surface fluxes between model grids: a special nearest neighbor fill is used along the coastline to ensure physically realistic values are available in cells where masking mismatches would otherwise leave unmapped values.  Although CMEPS has a conservative option and support for fractional surface types, the NEMS nearest neighbor fills were implemented in CMEPS so that the two Mediators would have similar behavior. In a future release, the fully conservative option will be enabled.
 
-Four 35-day CMEPS runs were compared against a set of recent benchmarks conducted with UFS, focusing on ice concentration, thickness, and total area; sea surface temperature; and surface heat flux components. The results indicate that the large scale spatial distribution and time evolution of the ice are generally reproduced, although there are differences in total ice area in the southern hemisphere and some differences in finer spatial distribution along the coastlines. Sea surface temperatures (SSTs) are consistent between the systems and average SST shows strong correlations especially up to day 10 of the simulation for all subregions analyzed. There is no spatial systematic bias indicated in SST. There are inconsistencies in the net shortwave radiation received by MOM6, especially at the first 6 hour output. Errors in shortwave, longwave, latent heat, and sensible heat fluxes grow as the system evolves in time. This requires further investigation.
+Four 35-day CMEPS runs were compared against a set of recent benchmarks conducted with UFS, focusing on ice concentration, thickness, and total area; sea surface temperature; and surface heat flux components. The results indicate that the large scale spatial distribution and time evolution of the ice are generally reproduced, although there are differences in total ice area in the southern hemisphere and some differences in finer spatial distribution along the coastlines. Sea surface temperatures (SSTs) are consistent between the systems and average SST shows strong correlations especially up to day 10 of the simulation for all subregions analyzed. There is no spatial systematic bias indicated in SST. There are inconsistencies in the net shortwave radiation received by MOM6, especially at the first 6 hour output. Differences in shortwave, longwave, latent heat, and sensible heat fluxes grow as the system evolves in time. This requires further investigation.
 
 ## Supported Compsets
 A _compset_ is a specific configuration of components in a coupled system including a set of grid resolutions.  The following compset is supported in this milestone. 
@@ -35,9 +35,9 @@ This milestone has been tested on the following platforms:
 ## Limitations and Known Bugs
 This milestone release has the following limitations:
 1. There are several known differences between the NEMS benchmark runs and the CMEPS runs used for the validation:
-    * The codebases used for MOM6 and the MOM6 NUOPC caps differ. There is a unified MOM6 codebase/cap that will be used for future runs.  This unified cap includes bug fixes that change answers.
+    * The codebases used for MOM6 and the MOM6 NUOPC caps differ. There is a unified MOM6 codebase/cap that will be used for future runs.  This unified cap includes bug fixes that affect model output.
     * The codebases used for the CICE model and NUOPC cap differ. Both systems are using a version of CICE5, but the codebases are not identical. Every effort was made to make the ice namelist parameters as close as possible between the two systems.  A formal analysis of the code differences has not been completed.
-    * The NEMS benchmark runs were run with ESMF 8 beta snapshot 1 (8bs1) and the CMEPS runs used ESMF 8 beta snapshot 29 (8bs29). The latter snapshot includes a fix to improve calculation of cell areas over 90 degrees. This changes answers in the regridding of fields between components.
+    * The NEMS benchmark runs were run with ESMF 8 beta snapshot 1 (8bs1) and the CMEPS runs used ESMF 8 beta snapshot 29 (8bs29). The latter snapshot includes a fix to improve calculation of cell areas over 90 degrees. This affects results in the regridding of fields between components.
 
 2. The FV3GFS repository is not publicly available so a local git repository is provided on each supported platform.
 3. MOM6 and FV3 must be run on separate sets of processors due to an interaction with FMS when both are called on the same processors. This is the default configuration and is preferable anyway because it allows for concurrency in the system.
@@ -94,7 +94,7 @@ $ cd /scratch4/NCEPDEV/nems/noscrub/<user>/cimecases/ufs.s2s.c384_t025
 
 ### How do I change the model resolutions?
 
-The **--res** flag is used to create a case with different horizontal resolution. For example, following commands modify horizontal resolution of the underlying model components for **UFS_S2S** compset:
+The **--res** flag is used to create a case with different horizontal resolution. For example, the following commands modify the horizontal resolution for each model components in the **UFS_S2S** compset:
 
 ```
 # FV3 is in C96 (1.0­ degree) and MOM (and CICE) is in 0.25­ degree resolution
@@ -127,7 +127,7 @@ cd /path/to/UFSCOMP/cime/scripts/ufs.s2s.c384_t025
 
 This will assign 312 cores to ATM and CPL (Mediator), 360 cores to OCN and 24 cores to ICE components. In this setup, all the model components run concurrently and PEs will be distributed as 0-311 for ATM and CPL, 312-671 for OCN and 672-696 for ICE components.
 
-To change the default PE layout **permanently** for specific case:
+To change the default PE layout **permanently** for a specific case:
 
 ```
 # Goto main configuration file used to define PE layout
@@ -136,7 +136,7 @@ cd /path/to/UFSCOMP/components/fv3/cime_config/config_pes.xml
 # For example, a%C384.+oi%tx0.25v1 is used to modify default PE layout for c384_t025 case. 
 ```
 
-### How do I adjust the wallclock time for the job submitted to the batch system?
+### How do I adjust the wallclock time for jobs submitted to the batch system?
 
 For a new case, pass the --walltime parameter to create_newcase.  For example, to default the job time to 20 minutes, you would use this command:
 
@@ -164,9 +164,9 @@ $ ./case.submit
 
 In this case, the modeling system will use the warm start run sequence which allows concurrency. 
 
-### How do I generate an initial set of fluxes for the Mediator?
+### How do I generate an initial set of surface fluxes for the Mediator?
 
-To run the system concurrently, an initial set of fluxes must be available to the Mediator. This capability was implemented to match the existing protocol used in the UFS. The basic procedure is to (1) run a cold start run sequence for one hour so the Mediator can write out a restart file, and then (2) run the system again with the Mediator set read this restart file (containing fluxes for the first timestep) while the other components read in their original initial conditions.  The detailed steps are as follows:
+To run the system concurrently, an initial set of surface fluxes must be available to the Mediator. This capability was implemented to match the existing protocol used in the UFS. The basic procedure is to (1) run a cold start run sequence for one hour so the Mediator can write out a restart file, and then (2) run the system again with the Mediator set to read this restart file (containing surfaces fluxes for the first timestep) while the other components read in their original initial conditions.  The detailed steps are as follows:
 
 1. Run the model for 1 hour to produce a Mediator restart file.
 
@@ -194,13 +194,13 @@ Just as with the **CONTINUE_RUN** option, the modeling system will also use the 
 
 ### How do I change the initial conditions?
 
-The input file directories are set in the XML file _/path/to/UFSCOMP/cime/config/cesm/machines/config_machines.xml_. Note that this file is divided into sections based on machine.  This file sets the following three environment variables:
+The input file directories are set in the XML file _/path/to/UFSCOMP/cime/config/cesm/machines/config_machines.xml_. Note that this file is divided into sections, one for each supported platform (machine).  This file sets the following three environment variables:
 
 * **UGCSINPUTPATH**: directory containing initial conditions
 * **UGCSFIXEDFILEPATH**: fixed files for FV3 such as topography, land-sea mask and land use types for different model resolutions 
 * **UGCSADDONPATH**: fixed files for mediator such as grid spec file for desired FV3 model resolution  
 
-The relevent entiries for each directory can be found under special XML element called as **machine**. For exmaple, **\<machine MACH="cheyenne">** element points to machine dependent entries for Cheyenne.
+The relevant entries for each directory can be found under special XML element called as **machine**. For example, the **\<machine MACH="cheyenne">** element points to machine dependent entries for Cheyenne.
 
 The default directories for Cheyenne, Stampede2 and Theia are as follows:
 
@@ -232,7 +232,7 @@ There are two ways to update the UGCSINPUTPATH variable:
 * Make the change in _/path/to/UFSCOMP/cime/config/cesm/machines/config_machines.xml_.  This will set the default path used for all new cases created *after* the change.
 * In an existing case, make the change in _env_machine_specific.xml_ in the case root directory.  This will only affect this single case.
 
-The ice component needs to be manually updated to point to the correct initial condition file. To update initial conditions for the ice component, modify the _user_nl_cice_ file in the case root and set ice_ic to the full path of the ice initial condition. For example, the initial condition for date 2012010100 should be provided as follows:
+The ice component needs to be manually updated to point to the correct initial conditions file. To update the initial conditions for the ice component, modify the _user_nl_cice_ file in the case root and set ice_ic to the full path of the ice initial conditions file. For example, initial conditions for date 2012010100 should be provided as follows:
 
 ```
 Cheyenne:
@@ -257,8 +257,7 @@ ice_ic = "/work/06242/tg855414/stampede2/FV3GFS/benchmark-inputs/2012010100/gfs/
 ```
 
 
-
-Finally, the start date of the simulation needs to be updated to the date of the new initial condition. This is done using _xmlchange_ in your case root directory. For example:
+Finally, the start date of the simulation needs to be set to the date of the new initial condition. This is done using _xmlchange_ in your case root directory. For example:
 
 ```
 ./xmlchange RUN_REFDATE=2012-01-01
@@ -266,7 +265,7 @@ Finally, the start date of the simulation needs to be updated to the date of the
 ```
 
 ### How do I compile/run in debug mode?
-Running in debug mode will enable compiler checks and turn on additional diagnostic output include the ESMF PET logs (one for each MPI task).  Running in debug mode is recommended if you run into an issue or plan to make any code changes.
+Running in debug mode will enable compiler checks and turn on additional diagnostic output including the ESMF PET logs (one for each MPI task).  Running in debug mode is recommended if you run into an issue or plan to make any code changes.
 
 In your case directory:
 
@@ -282,13 +281,13 @@ After a run completes, the timing information is copied into the `timing` direct
 
 ## Validation
 
-The purpose of the validation is to show that components used in the UFS Subseasonal-to-Seasonal system (FV3GFS, MOM6, and CICE5) coupled through the CMEPS Mediator show similar physical results as the three components coupled through the NEMS Mediator. This shows that the CMEPS Mediator is reproducing the same physical coupling, field exchanges, and grid interpolation as the NEMS Mediator. A series of benchmarks were recently run using the UFS Subseasonal-to-Seasonal application over a 7 year period using the NEMS Mediator (labeled _NEMS-BM1_ in plots below). These NEMS benchmarks were compared against the operational CFS and showed similar skill to that system. For this validation, the CMEPS-based system was used to perform four 35-day runs from four of the same CFS-based initial conditions as used in the NEMS benchmark: January, April, July, and October 2012. The CMEPS runs are labeled _CMEPS-BM1_ in the plots below.  Sea surface temperature, surface heat flux components and ice extent were analyzed for the runs. 
+The purpose of the validation is to show that components used in the UFS Subseasonal-to-Seasonal system (FV3GFS, MOM6, and CICE5) coupled through the CMEPS Mediator show similar physical results as the three components coupled through the NEMS Mediator. This shows that the CMEPS Mediator is reproducing the same physical coupling, field exchanges, and grid interpolation as the NEMS Mediator. A series of benchmarks were run using the UFS Subseasonal-to-Seasonal application over a 7 year period using the NEMS Mediator (labeled _NEMS-BM1_ in plots below). These NEMS benchmarks were compared against the operational CFS and showed similar skill. For this validation, the CMEPS-based system was used to perform four 35-day runs from four of the same CFS-based initial conditions as used in the NEMS benchmark: January, April, July, and October 2012. The CMEPS runs are labeled _CMEPS-BM1_ in the plots below.  Sea surface temperature, surface heat flux components and ice extent were analyzed for the runs. 
 
 On this page, the results of January and July 2012 cases are shown.  The other seasons can be found in the **[Appendix](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.3---Appendix)**. 
 
 ### Sea Ice
 
-The comparison of the simulated sea ice concentration (Fig. 1a and 1b), thickness (Fig. 1c and 1d) and total ice area (Fig. 1e) for NEMS-BM1 and CMEPS-BM1 simulations indicates that CMEPS-BM1 is able to reproduce the main characteristics and spatial distribution of the ice distribution as well as their evolution in time. The analysis of ice thickness also shows that CMEPS-BM1 slightly underestimates the ice thickness in summer season especially in the area between 150E and 180E when compared to the baseline run (NEMS-BM1).  
+The comparison of the simulated sea ice concentration (Fig. 1a and 1b), thickness (Fig. 1c and 1d) and total ice area (Fig. 1e) for the NEMS-BM1 and CMEPS-BM1 simulations indicates that CMEPS-BM1 is able to reproduce the main characteristics and spatial distribution of the sea ice coverage as well as their evolution in time. Ice thickness analysis also shows that CMEPS-BM1 slightly underestimates the sea ice thickness in summer season especially in the area between 150E and 180E when compared to the baseline run (NEMS-BM1).  
 
 |   |
 |:-:|
@@ -303,18 +302,18 @@ The comparison of the simulated sea ice concentration (Fig. 1a and 1b), thicknes
 | <img src="images/cmeps_v0.3/NH.aice.jpg"> |
 | *Figure 1.e: Comparison of total ice area time series in the Northern Hemisphere for all seasons.* |
 
-A similar analysis is also available for the Southern Hemisphere in terms of the of sea ice concentration (Fig. 2a and 2b), thickness (Fig. 2c and 2d), total ice area (Fig. 2e) and their spatial distribution. The analysis of ice concentration reveals that the CMEPS-BM1 simulation tends to have a positive bias in the winter season. This is also consistent with the ice area time series (Fig. 2e) and the positive bias between NEMS-BM1 and CMEPS-BM1 starts to increase in time and reach up to 1.0x10<sup>12</sup>m<sup>2</sup> in the winter and spring seasons.
+A similar analysis is also available for the Southern Hemisphere.  Plots for sea ice concentration (Fig. 2a and 2b), thickness (Fig. 2c and 2d), and total ice area (Fig. 2e) are included below. The analysis of ice concentration reveals that the CMEPS-BM1 simulation tends to have a positive bias in the winter season. This is also consistent with the ice area time series (Fig. 2e) and with the positive bias between NEMS-BM1 and CMEPS-BM1 starting to increase in time and reaching up to 1.0x10<sup>12</sup>m<sup>2</sup> in the winter and spring seasons.
 
 |   |
 |:-:|
 | <img src="images/cmeps_v0.3/SH.aice.20120101.jpg"> |
-| *Figure 2.a: Comparison of spatial distribution of ice concentration (aice) in Southern Hemisphere on last day of the simulation (2012-02-05) for the run with January 2012 initial conditions.* |
+| *Figure 2.a: Comparison of spatial distribution of ice concentration (aice) in the Southern Hemisphere on last day of the simulation (2012-02-05) for the run with January 2012 initial conditions.* |
 | <img src="images/cmeps_v0.3/SH.aice.20120701.jpg"> |
-| *Figure 2.b: Comparison of spatial distribution of ice concentration (aice) in Southern Hemisphere on last day of the simulation (2012-08-05) for the run with July 2012 initial conditions.* |
+| *Figure 2.b: Comparison of spatial distribution of ice concentration (aice) in the Southern Hemisphere on last day of the simulation (2012-08-05) for the run with July 2012 initial conditions.* |
 | <img src="images/cmeps_v0.3/SH.hi.20120101.jpg"> |
-| *Figure 2.c: Comparison of spatial distribution of ice thickness (hi, meter) in Southern Hemisphere on last day of the simulation (2012-02-05) for the run with January 2012 initial conditions.* |
+| *Figure 2.c: Comparison of spatial distribution of ice thickness (hi, meter) in the Southern Hemisphere on last day of the simulation (2012-02-05) for the run with January 2012 initial conditions.* |
 | <img src="images/cmeps_v0.3/SH.hi.20120701.jpg"> |
-| *Figure 2.d: Comparison of spatial distribution of ice thickness (hi, meter) in Southern Hemisphere on last day of the simulation (2012-08-05) for the run with July 2012 initial conditions.* |
+| *Figure 2.d: Comparison of spatial distribution of ice thickness (hi, meter) in the Southern Hemisphere on last day of the simulation (2012-08-05) for the run with July 2012 initial conditions.* |
 | <img src="images/cmeps_v0.3/SH.aice.jpg"> |
 | *Figure 2.e: Comparison of total ice area time series in Southern Hemisphere for all seasons.* |
 
@@ -345,7 +344,7 @@ Figures 5a and 5b show the evolution of SST for each defined sub-region (Figure 
 | <img src="images/cmeps_v0.3/plot_SST_1d_20120701.png"> |
 | *Figure 5b: SST time-series for July 2012 initial conditions.* |
 
-**Table 1:** The calculated Correlation Coefficents (CC) and Root-Mean-Square-Error (RMSE) values for SST between NEMS-BM1 and CMEPS-BM1 simulations.
+**Table 1:** The calculated Correlation Coefficients (CC) and Root-Mean-Square-Error (RMSE) values for SST between NEMS-BM1 and CMEPS-BM1 simulations.
 
 |          | Jan  |       | Apr  |       | Jul  |       | Oct  |       |
 |----------|------|-------|------|-------|------|-------|------|-------|
@@ -360,7 +359,7 @@ Figures 5a and 5b show the evolution of SST for each defined sub-region (Figure 
 
 ### Surface Heat Flux Components
 
-The initial analysis of the surface heat flux components (shortwave and longwave radiation, latent and sensible heat fluxes) can be seen in Figures 6a and 6b. The results indicate a large systematic negative bias at the beginning of the CMEPS-BM1 simulation (2012-01-01\_06:00:00 or 2012-07-01\_06:00:00). This could be caused by a synchronization issue among the model components in the initialization phase, causing a small shift in model time. This needs to be investigated carefully by increasing the temporal resolution of output at the beginning of the simulation. There are also inconsistencies in the simulated net shortwave radiation between NEMS-BM1 and CMEPS-BM1. The error grows in time and starts to dominate the solution, which might also lead the differences in the other flux components. The calculation of the net shortwave radiation by accounting its components (each individual band) in the Mediator should be reviewed to ensure correctness. Penetration of shortwave radiation  under sea ice conditions should also be reviewed.
+The initial analysis of the surface heat flux components (shortwave and longwave radiation, latent and sensible heat fluxes) is summarized in Figures 6a and 6b. The results indicate a large systematic negative bias at the beginning of the CMEPS-BM1 simulation (2012-01-01\_06:00:00 or 2012-07-01\_06:00:00). This could be caused by a synchronization issue among the model components in the initialization phase, causing a small shift in model time. This needs to be investigated carefully by increasing the temporal resolution of output at the beginning of the simulation. There are also inconsistencies in the simulated net shortwave radiation between NEMS-BM1 and CMEPS-BM1. The error grows with time and starts to dominate the solution, which might also lead to differences in other flux components. The calculation of the net shortwave radiation by accounting its components (each individual band) in the Mediator should be reviewed to ensure correctness. Penetration of shortwave radiation  under sea ice conditions should also be reviewed.
 
 |   |
 |:-:|
