@@ -152,7 +152,7 @@ $ ./xmlchange JOB_WALLCLOCK_TIME=00:20:00
 
 ### How do I restart the coupled system?
 
-To restart the model, re-submit a case after a previous run by setting **CONTINUE_RUN** XML option to **TRUE**
+The coupled system should be run for at least 1 day forecast period before restarting.  To restart the model, re-submit a case after the previous run by setting **CONTINUE_RUN** XML option to **TRUE** using xmlchange.
 
 ```
 $ cd /path/to/UFSCOMP/cime/scripts/ufs.s2s.c384_t025  # back to your case root
