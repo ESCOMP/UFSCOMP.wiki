@@ -62,7 +62,7 @@ $ ./manage_externals/checkout_externals -e Externals.Stampede2.cfg
 # Theia:  
 $ ./manage_externals/checkout_externals -e Externals.Theia.cfg
 
-# Create UFS S2S case using the name "ufs.s2s" (the user can choose any name)
+# Create UFS S2S case using the name "ufs.s2s.c384_t025" (the user can choose any name)
 $ cd cime/scripts
 $ ./create_newcase --compset UFS_S2S --res C384_t025 --case ufs.s2s.c384_t025 --driver nuopc --run-unsupported
 
@@ -81,13 +81,13 @@ $ ./case.submit
 
 # Output appears in the case run directory:
 # On Cheyenne:
-$ cd /glade/scratch/<user>/ufs.s2s
+$ cd /glade/scratch/<user>/ufs.s2s.c384_t025
 
 # On Stampede2:
-$ cd $SCRATCH/ufs.s2s
+$ cd $SCRATCH/ufs.s2s.c384_t025
 
 # On Theia:
-$ cd /scratch4/NCEPDEV/nems/noscrub/<user>/cimecases/ufs.s2s
+$ cd /scratch4/NCEPDEV/nems/noscrub/<user>/cimecases/ufs.s2s.c384_t025
 ```
 
 ## FAQ
