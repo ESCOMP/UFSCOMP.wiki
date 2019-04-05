@@ -364,6 +364,6 @@ The initial analysis of the surface heat flux components (shortwave and longwave
 |   |
 |:-:|
 | <img src="images/cmeps_v0.3/plot_2d_flux_20120101.gif"> | 
-| *Figure 6a: Animation of surface flux components for January 2012 initial condition. Only 06h and 18h is used to create animation due to the file size restriction on GitHub.* | 
+| *Figure 6a: Animation of surface heat flux components for January 2012 initial condition. Only 06h and 18h is used to create animation due to the file size restriction on GitHub.* | 
 | <img src="images/cmeps_v0.3/plot_2d_flux_20120701.gif"> |
-| *Figure 6b: Animation of surface flux components for July 2012 initial condition. Only 06h and 18h is used to create animation due to the file size restriction on GitHub.* | 
+| *Figure 6b: Animation of surface heat flux components for July 2012 initial condition. Only 06h and 18h is used to create animation due to the file size restriction on GitHub.* | 
