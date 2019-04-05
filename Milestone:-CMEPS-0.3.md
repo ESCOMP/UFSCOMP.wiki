@@ -67,7 +67,7 @@ $ cd cime/scripts
 $ ./create_newcase --compset UFS_S2S --res C384_t025 --case ufs.s2s.c384_t025 --driver nuopc --run-unsupported
 
 # Setup and Build
-$ cd ufs.s2s  # this is your "case root" directory
+$ cd ufs.s2s.c384_t025  # this is your "case root" directory selected above, and can be whatever name you choose
 $ ./case.setup
 $ ./case.build
 
@@ -109,14 +109,14 @@ The **--res** flag is used to create a case with different horizontal resolution
 The PE layout affects the overall performance of the system. The following command shows the default PE layout of the case:
 
 ```
-cd /path/to/UFSCOMP/cime/script/ufs.s2s.c384_t025
+cd /path/to/UFSCOMP/cime/scripts/ufs.s2s.c384_t025
 ./pelayout
 ```
 
 To change the PE layout **temporarily**, the _xmlchange_ command is used. For example, the following commands are used to assign a custom PE layout for the c384_t025 resolution case:
 
 ```
-cd /path/to/UFSCOMP/cime/script/ufs.s2s.c384_t025
+cd /path/to/UFSCOMP/cime/scripts/ufs.s2s.c384_t025
 ./xmlchange NTASKS_CPL=312
 ./xmlchange NTASKS_ATM=312
 ./xmlchange NTASKS_OCN=360
@@ -155,7 +155,7 @@ $ ./xmlchange JOB_WALLCLOCK_TIME=00:20:00
 To restart the model, re-submit a case after a previous run by setting **CONTINUE_RUN** XML option to **TRUE**
 
 ```
-$ cd /path/to/UFSCOMP/cime/script/ufs.s2s  # back to your case root
+$ cd /path/to/UFSCOMP/cime/scripts/ufs.s2s.c384_t025  # back to your case root
 $ ./xmlchange CONTINUE_RUN=TRUE
 $ ./xmlchange STOP_OPTION=ndays
 $ ./xmlchange STOP_N=1
