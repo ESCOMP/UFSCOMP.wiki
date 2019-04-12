@@ -48,6 +48,9 @@ This milestone release has the following limitations:
 # Clone UFSCOMP umbrella repository
 $ git clone https://github.com/ESCOMP/UFSCOMP.git
 $ cd UFSCOMP
+# To checkout the tag for this milestone:
+$ git checkout cmeps_v0.3
+# To checkout the development branches (with continued commits):
 $ git checkout app_fv3gfs-cmeps
 
 # Check out all model components and CIME
