@@ -2,7 +2,7 @@
 
 This document aims to give brief description about the test procudure of UFSCOMP development.
 
-##Developer Responsiblity
+## Developer Responsiblity
 
 1. Developer changes the code in her/his sandbox
 2. Pushes all changes to the remote repository using seperate branches
@@ -16,7 +16,7 @@ This document aims to give brief description about the test procudure of UFSCOMP
 	* namelist changes (as diff output)
 	* etc.
 
-##Tester Responsiblity
+## Tester Responsiblity
 
 1. Create same working environment with PR 
 	* Clone UFSCOMP
