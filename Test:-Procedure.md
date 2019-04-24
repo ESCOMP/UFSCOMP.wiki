@@ -32,7 +32,7 @@ This document aims to give brief description about the test procudure of UFSCOMP
 	* Only keep last three baseline
 4. If tests fail
 	* comment issue in PR
-	* let developer about the issue
+	* let developer fix the issue
 5. If tests pass
 	* merge PR (currently just for CIME)
 6. Modify External and merge with UFSCOMP app-cesm-cmeps
