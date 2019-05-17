@@ -1,6 +1,6 @@
 # Sample Timings
 
-The timing tables below show processor layouts and sample timings from runs of the coupled FV3GFS-MOM6-CICE5 system.  _Note that the system is **largely unoptimized** and not load balanced, so these numbers are only initial baselines that will be improved during the optimization phase._
+The timing tables below show processor layouts and sample timings from runs of the coupled FV3GFS-MOM6-CICE5 system.  _Note that the system is **largely unoptimized** and is not load balanced and threading has not been enabled, so these numbers are only initial baselines that will be improved during the optimization phase._
 
 In the tables below, _layout_ is the domain decomposition of each tile of the FV3 cubed sphere grid.  For example, a layout of 8,12 means to decompose each of the 6 tiles into 8x12 chunks.  Total FV3 _forecast_ tasks in this case would be 8x12x6=576.  Additional tasks are provided to FV3 for the asynchronous write component and these must be included in the total PEs assigned to the atmosphere.
 
@@ -10,6 +10,7 @@ In the tables below, _layout_ is the domain decomposition of each tile of the FV
 |-------------|---------------------------|----------------------------------------------------------|-------------------------|-------------------------|---------------------------------------------------|--------------------------|
 | **Description**        |                           | **baseline**                              | **50% increase in ATM PET**    | **100% increase in ATM PET**   | **100% increase in ATM PET and 50% increase in OCN PET** | **50% increase in write tasks** |
 | **PE Layout**    | NTASKS in ATM/OCN/ICE order                          | 336 360 360                                  | 480 360 360 | 624 360 360 | 624 540 360  | 648 360 360 |
+| **ROOT PE**    | ROOTPE in ATM/OCN/ICE order                          | 0 336 696                                  | 0 480 840 | 0 624 984 | 0 624 1164 | 0 648 1008 |
 | **# Nodes**      | count                         | 30                                                       | 34                      | 38                      | 43                                                | 38    
 | **Layout**      |                           | 6,8                                                      | 6,12                    | 8,12                    | 8,12                                              | 8,12                     |
 | **Write Tasks** |                           | 48                                                       | 48                      | 48                      | 48                                                | 72                       |
@@ -22,7 +23,7 @@ In the tables below, _layout_ is the domain decomposition of each tile of the FV
 | **ATM**         | s                         | 802.943                                                  | 565.16                  | 466.63                  | 468.548                                           | 463.049                  |
 | **ICE**         | s                         | 92.018                                                   | 103.581                 | 106.74                  | 118.715                                           | 105.496                  |
 | **OCN**         | s                         | 251.659                                                  | 253.444                 | 252.385                 | 216.019                                           | 253.800                  |                   |
-| **Realtive Speed-up against REF**    | (only run phase)               | -                                                        | 0.18                    | 0.26                    | 0.28                                              | 0.27                     |
+| **Relative Speed-up against REF**    | (only run phase)               | -                                                        | 0.18                    | 0.26                    | 0.28                                              | 0.27                     |
 
 Detailed information about the NCAR's Cheyenne supercomputing system can be found in [here](https://www2.cisl.ucar.edu/resources/computational-systems/cheyenne).
 
@@ -30,8 +31,9 @@ Detailed information about the NCAR's Cheyenne supercomputing system can be foun
 
 | ﻿Run ID       |                           | REF                                                      | A50                     | A100                    | A100_O50                                          | A100_WR50                |
 |-------------|---------------------------|----------------------------------------------------------|-------------------------|-------------------------|---------------------------------------------------|--------------------------|
-| **Description**        |                           | **baseline**                              | **%50 increase in ATM PET**    | **%100 increase in ATM PET**   | **%100 increase in ATM PET and %50 increase in OCN PET** | **%50 increase in write tasks** |
-| **PE Layout**    | NTASKS and ROOT_PE in ATM\_OCN\_ICE order                          | 336\_360\_360 and 0\_336\_696                                  | 480\_360\_360 and 0\_480\_840 | 624\_360\_360 and 0\_624\_984 | 624\_540\_360 and 0\_624\_1164                          | 648\_360\_360 and 0\_648\_1008 |
+| **Description**        |                           | **baseline**                              | **50% increase in ATM PET**    | **100% increase in ATM PET**   | **100% increase in ATM PET and 50% increase in OCN PET** | **50% increase in write tasks** |
+| **PE Layout**    | NTASKS in ATM/OCN/ICE order                          | 336 360 360                                  | 480 360 360 | 624 360 360 | 624 540 360  | 648 360 360 |
+| **ROOT PE**    | ROOTPE in ATM/OCN/ICE order                          | 0 336 696                                  | 0 480 840 | 0 624 984 | 0 624 1164 | 0 648 1008 |
 | **# Nodes**      | count                         | 25                                                       |                      |                      |                                                |    
 | **Layout**      |                           | 6,8                                                      | 6,12                    | 8,12                    | 8,12                                              | 8,12                     |
 | **Write Tasks** |                           | 48                                                       | 48                      | 48                      | 48                                                | 72                       |
@@ -44,7 +46,7 @@ Detailed information about the NCAR's Cheyenne supercomputing system can be foun
 | **ATM**         | s                         | 762.619                                                 |                  |                  |                                           |                  |
 | **ICE**         | s                         | 115.115                                                  |                 |                  |                                           |                  |
 | **OCN**         | s                         | 177.781                                                 |                 |                 |                                           |                  |                   |
-| **Realtive Speed-up against REF**    | (only run phase)               | -                                                        |                    |                    |                                              |                     |
+| **Relative Speedup against REF**    | (only run phase)               | -                                                        |                    |                    |                                              |                     |
 
 Detailed information about the TACC's Stampede2 supercomputing system can be found in [here](https://portal.tacc.utexas.edu/user-guides/stampede2).
 
