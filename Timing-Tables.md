@@ -6,6 +6,8 @@ In the tables below, _layout_ is the domain decomposition of each tile of the FV
 
 ## Cheyenne
 
+**Used software environment:** intel/19.0.2, mpt/2.19, netcdf-mpi/4.6.1, pnetcdf/1.11.0, optimized version of ESMF 8.0.0 Beta Snapshot 32 (compiled with intel/19.0.2 and mpt/2.19).
+
 | ﻿Run ID       |                           | REF                                                      | A50                     | A100                    | A100_O50                                          | A100_WR50                |
 |-------------|---------------------------|----------------------------------------------------------|-------------------------|-------------------------|---------------------------------------------------|--------------------------|
 | **Description**        |                           | **baseline**                              | **50% increase in ATM PET**    | **100% increase in ATM PET**   | **100% increase in ATM PET and 50% increase in OCN PET** | **50% increase in write tasks** |
