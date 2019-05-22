@@ -1,9 +1,10 @@
 ## Description
 
-What is new in this milestone?
+This is a release of a the Community Mediator for Earth Prediction Systems (CMEPS) used to couple NOAA's Unified Forecast System (UFS) Subseasonal-to-Seasonal components (FV3GFS, MOM6, CICE) with workflow provided by the Common Infrastructure for Modeling the Earth ([CIME](https://github.com/ESMCI/cmeps-cime)).  This is an incremental release with the following differences compared to [CMEPS 0.3](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.3):
+* The FV3GFS namelist is properly handled by CIME with support for changing PE layouts and write component tasks. Several PE layouts have been verified to run on the supported platforms.
+* An initial performance [timing table](https://github.com/ESCOMP/UFSCOMP/wiki/Timing-Tables) was created including sample timings on NCAR's Cheyenne and TACC's Stampede2 using different PE layouts.
 
-* Now, FV3GFS namelist is properly handeled by [CIME](https://github.com/ESMCI/cmeps-cime) (Common Infrastructure for Modeling the Earth) with support for changing PE layouts and write component tasks and verified that different PE layouts run.
-* The initial version of perfromance timing table is genereted by running model on two different computing environment (NCAR's Cheyenne and TACC's Stampede2) using different PE layouts and write component tasks. The table can be found in [here](https://github.com/ESCOMP/UFSCOMP/wiki/Timing-Tables).
+Validation of the coupled system is unchanged from the CMEPS 0.3 release.  Details can be found on that [release page](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.3).
 
 ## Download, Build and Run
 
