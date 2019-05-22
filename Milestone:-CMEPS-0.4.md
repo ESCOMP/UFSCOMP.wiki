@@ -1,3 +1,10 @@
+## Description
+
+What is new in this milestone?
+
+* Now, FV3GFS namelist is properly handeled by [CIME](https://github.com/ESMCI/cmeps-cime) (Common Infrastructure for Modeling the Earth) with support for changing PE layouts and write component tasks and verified that different PE layouts run.
+* The initial version of perfromance timing table is genereted by running model on two different computing environment (NCAR's Cheyenne and TACC's Stampede2) using different PE layouts and write component tasks. The table can be found in [here](https://github.com/ESCOMP/UFSCOMP/wiki/Timing-Tables).
+
 ## Download, Build and Run
 
 ```
@@ -88,9 +95,27 @@ $ cd /path/to/UFSCOMP/components/fv3/cime_config
 # For example, a%C384.+oi%tx0.25v1 is used to modify default PE layout for c384_t025 case. 
 ```
 
+### How do I change layout namelist option for FV3
+
+The _layout_ namelist option mainly defines the processor layout on each tile and the number of PEs assigned to ATM component must equal _layout(1)\*layout(2)\*ntiles*write\_tasks\_per\_group_. In this case, _layout(1)_ indicates the number of sub-regions in X direction and _layout(2)_ in Y direction to specify two-dimensional decomposition ratios. For the cubed sphere, _ntiles_ should be 6, one tile for each face of the cubed sphere.
+
+To change the default _layout_ option (6x8):
+
+```
+$ cd /path/to/UFSCOMP/cime/scripts/ufs.s2s.c384_t025
+
+# Add following line to user_nl_fv3gfs 
+layout = 6 12
+```
+
+This will set _layout(1)_ to 6 and _layout(2)_ to 12 and the total number of PEs used by the FV3 model will be 6x12*6 = 432 (except PEs used by IO, _write\_tasks\_per\_group_).
+
+Also note that if layout namelist option is not provided by the user using _user\_nl\_fv3gfs_, then CIME case control system will automatically calculate appropriate layout options by considering total number of PEs assgined to ATM component and to the IO tasks (_write\_tasks\_per\_group_). In this case, the CIME case control system will define the layout option to have as much as square type two-dimensional decomposition by ensuring _layout(1)_ is smaller than _layout(2)_ (native Fortran memory layout is column-major order).
+
+
 ### How do I change number of IO tasks for FV3
 
-In the current version of the CMEPS modeling system, FV3GFS namelist options are handled by the [CIME](https://github.com/ESMCI/cmeps-cime) (Common Infrastructure for Modeling the Earth). 
+In the current version of the CMEPS modeling system, FV3GFS namelist options are handled by the CIME. 
 
 To change the default number of IO tasks (_write\_tasks\_per\_group_, 48):
 
