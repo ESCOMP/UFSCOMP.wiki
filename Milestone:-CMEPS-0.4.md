@@ -6,6 +6,10 @@ This is a release of a the Community Mediator for Earth Prediction Systems (CMEP
 
 Validation of the coupled system is unchanged from the CMEPS 0.3 release.  Details can be found on that [release page](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.3).
 
+## Supported Platforms
+* Cheyenne/NCAR
+* Stampede2/XSEDE
+
 ## Download, Build and Run
 
 ```
