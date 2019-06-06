@@ -25,8 +25,16 @@ $ git checkout app_fv3gfs-cmeps
 # Note that there is no need to use seperate Externals.cfg file for Stampede2 and Theia anymore
 $ ./manage_externals/checkout_externals
 
-# Create UFS S2S case using the name "ufs.s2s.c384_t025" (the user can choose any name)
+# Goto CIME scripts directory
 $ cd cime/scripts
+
+# Set PROJECT environment variable. Please, replace PROJECT ID with appropriate project number
+# Bourne shell (sh, ksh, bash, sh)
+$ export PROJECT=[PROJECT ID]
+# C shell (csh, tcsh)
+$ setenv PROJECT [PROJECT ID]
+
+# Create UFS S2S case using the name "ufs.s2s.c384_t025" (the user can choose any name)
 $ ./create_newcase --compset UFS_S2S --res C384_t025 --case ufs.s2s.c384_t025 --driver nuopc --run-unsupported
 
 # Setup and Build
@@ -215,7 +223,7 @@ Cheyenne:
 <env name="UGCSADDONPATH">/glade/work/turuncu/FV3GFS/addon</env>
 
 Stampede2:
-<env name="UGCSINPUTPATH">/work/06242/tg855414/stampede2/FV3GFS/benchmark-inputs/2012040100/gfs/fcst</env>
+<env name="UGCSINPUTPATH">/work/06242/tg855414/stampede2/FV3GFS/benchmark-inputs/2012010100/gfs/fcst</env>
 <env name="UGCSFIXEDFILEPATH">/work/06242/tg855414/stampede2/FV3GFS/fix_am</env>
 <env name="UGCSADDONPATH">/work/06242/tg855414/stampede2/FV3GFS/addon</env>
 
