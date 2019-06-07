@@ -31,24 +31,26 @@ Detailed information about the NCAR's Cheyenne supercomputing system can be foun
 
 ## Stampede2
 
+**Used software environment:** intel/18.0.2, impi/18.0.2, netcdf/4.6.2 optimized version of ESMF 8.0.0 Beta Snapshot 38 (compiled with intel/18.0.2 and impi/18.0.2).
+
 | ﻿Run ID       |                           | REF                                                      | A50                     | A100                    | A100_O50                                          | A100_WR50                |
 |-------------|---------------------------|----------------------------------------------------------|-------------------------|-------------------------|---------------------------------------------------|--------------------------|
 | **Description**        |                           | **baseline**                              | **50% increase in ATM PET**    | **100% increase in ATM PET**   | **100% increase in ATM PET and 50% increase in OCN PET** | **50% increase in write tasks** |
 | **PE Layout**    | NTASKS in ATM/OCN/ICE order                          | 336 360 360                                  | 480 360 360 | 624 360 360 | 624 540 360  | 648 360 360 |
 | **ROOT PE**    | ROOTPE in ATM/OCN/ICE order                          | 0 336 696                                  | 0 480 840 | 0 624 984 | 0 624 1164 | 0 648 1008 |
-| **# Nodes**      | count                         | 25                                                       |                      |                      |                                                |    
+| **# Nodes**      | count                         | 22                                                       | 25                     | 28                     | 32                                               | 29   
 | **Layout**      |                           | 6,8                                                      | 6,12                    | 8,12                    | 8,12                                              | 8,12                     |
 | **Write Tasks** |                           | 48                                                       | 48                      | 48                      | 48                                                | 72                       |
-| **Cost**        | pe-hours/simulated_years | 126351.62                                                |               |               |                                         |                 |
-| **Throughput**  | simulated_years/day       | 0.2                                                     |                    |                    |                                              |                     |
-| **Init**        | s                         | 91.718                                                  |                 |                 |                                            |                  |
-| **Run**         | s                         | 1180.121                                                 |                |                 |                                            |                    |
-| **Finalize**    | s                         | 55.091                                                   |                  |                  |                                             |                   |
-| **CPL**         | s                         | 52.47                                                   |                  |                  |                                            |                    |
-| **ATM**         | s                         | 762.619                                                 |                  |                  |                                           |                  |
-| **ICE**         | s                         | 115.115                                                  |                 |                  |                                           |                  |
-| **OCN**         | s                         | 177.781                                                 |                 |                 |                                           |                  |                   |
-| **Relative Speedup against REF**    | (only run phase)               | -                                                        |                    |                    |                                              |                     |
+| **Cost**        | pe-hours/simulated_years | 123128.03                                                | 112318.32              | 112561.58              | 116570.2                                        | 112596.74                | 
+| **Throughput**  | simulated_years/day       | 0.21                                                     | 0.26                   | 0.29                   | 0.32                                             | 0.30                    |
+| **Init**        | s                         | 102.997                                                  | 102.909                | 99.95                | 104.418                                           | 100.769                 |
+| **Run**         | s                         | 1150.013                                                 | 923.164               | 826.039                | 748.524                                           | 797.804                   |
+| **Finalize**    | s                         | 54.516                                                   | 54.366                 | 53.989                 | 55.755                                            | 54.221                  |
+| **CPL**         | s                         | 104.495                                                   | 20.503                 | 64.245                 | 54.457                                           | 102.791                   |
+| **ATM**         | s                         | 747.12                                                 | 521.465                 | 402.536                 | 403.285                                          | 408.365                 |
+| **ICE**         | s                         | 97.894                                                  | 100.396                | 99.376                 | 83.09                                          | 85.31                 |
+| **OCN**         | s                         | 182.298                                                 | 181.046                | 182.321                | 140.239                                          | 182.432                 |                   |
+| **Relative Speedup against REF**    | (only run phase)               | -                                                        | 0.20                   | 0.28                   | 0.35                                             | 0.31                    |
 
 Detailed information about the TACC's Stampede2 supercomputing system can be found in [here](https://portal.tacc.utexas.edu/user-guides/stampede2).
 
