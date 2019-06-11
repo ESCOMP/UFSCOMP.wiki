@@ -1,10 +1,10 @@
 ## Overview
 
-The Community Mediator for Earth Prediction Systems ([CMEPS](https://github.com/ESCOMP/CMEPS)) modeling system is used to couple NOAA's [Unified Forecast System (UFS)](https://www.weather.gov/sti/stimodeling_nggps_implementation) Subseasonal-to-Seasonal model components (NOAA GFDL's Finite Volume Cubed Sphere (FV3) Global Forecast System (GFS) - [FV3GFS](https://vlab.ncep.noaa.gov/web/fv3gfs),  The Modular Ocean Model - [MOM6](https://www.gfdl.noaa.gov/mom-ocean-model/) and The Los Alamos sea ice model - [CICE](https://buildmedia.readthedocs.org/media/pdf/cice-consortium-cice/latest/cice-consortium-cice.pdf)) with workflow provided by the Common Infrastructure for Modeling the Earth ([CIME](http://esmci.github.io/cime/)).
+The Community Mediator for Earth Prediction Systems ([CMEPS](https://github.com/ESCOMP/CMEPS)) modeling system is used to couple NOAA's [Unified Forecast System (UFS)](https://www.weather.gov/sti/stimodeling_nggps_implementation) Subseasonal-to-Seasonal model components (Global Forecast System (GFS) using NOAA GFDL's Finite Volume Cubed Sphere (FV3) dynamical core - [FV3GFS](https://vlab.ncep.noaa.gov/web/fv3gfs), The Modular Ocean Model - [MOM6](https://www.gfdl.noaa.gov/mom-ocean-model/) and The Los Alamos sea ice model - [CICE](https://buildmedia.readthedocs.org/media/pdf/cice-consortium-cice/latest/cice-consortium-cice.pdf)) with workflow provided by the Common Infrastructure for Modeling the Earth ([CIME](http://esmci.github.io/cime/)).
 
 CMEPS and CIME were extended to support existing behaviors used in the UFS Subseasonal-to-Seasonal system to reduce any differences between the systems. UFS uses a special sequential cold start run sequence to generate an initial set of surface fluxes. The system is then restarted with only the Mediator reading in the initial fluxes and the atmosphere, ocean, and ice components reading in their initial conditions. This behavior is reproduced using CMEPS. See the FAQ for [specific instructions](#how-do-i-generate-an-initial-set-of-fluxes-for-the-mediator) on how to generate an initial set of surface fluxes and restart only the Mediator.
 
-The NEMS Mediator is not currently fully conservative when remapping surface fluxes between model grids: a special nearest neighbor fill is used along the coastline to ensure physically realistic values are available in cells where masking mismatches would otherwise leave unmapped values.  Although CMEPS has a conservative option and support for fractional surface types, the NEMS nearest neighbor fills were implemented in CMEPS so that the two Mediators would have similar behavior. In a future release, the fully conservative option will be enabled.
+The NEMS (NOAA Environmental Modeling System) Mediator is not currently fully conservative when remapping surface fluxes between model grids: a special nearest neighbor fill is used along the coastline to ensure physically realistic values are available in cells where masking mismatches would otherwise leave unmapped values.  Although CMEPS has a conservative option and support for fractional surface types, the NEMS nearest neighbor fills were implemented in CMEPS so that the two Mediators would have similar behavior. In a future release, the fully conservative option will be enabled.
 
 This is an incremental release (CMEPS 0.4) of the CMEPS with the following differences compared to [CMEPS 0.3](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.3):
 
@@ -18,6 +18,10 @@ Validation of the coupled system is unchanged from the CMEPS 0.3 release. Detail
 * Stampede2/XSEDE
 
 ## Download, Build and Run
+
+Currently, the UFSCOMP, [CMEPS](https://github.com/ESCOMP/CMEPS.git), [CIME](https://github.com/ESMCI/cime.git) and model components [MOM6](https://github.com/NCAR/MOM6.git) and [CICE](https://github.com/mvertens/CESM_CICE5.git) are distributed using public repositories but [FV3GFS](https://github.com/uturuncoglu/FV3) is a private repository on GitHub and requires additional step to add user as a collaborator. Please send a mail to [here](mailto:turuncu@ucar.edu) to get access for private FV3GFS repository.
+
+**To download, run and build:**
 
 ```
 # Clone UFSCOMP umbrella repository
@@ -44,10 +48,14 @@ $ setenv PROJECT [PROJECT ID]
 # Create UFS S2S case using the name "ufs.s2s.c384_t025" (the user can choose any name)
 $ ./create_newcase --compset UFS_S2S --res C384_t025 --case ufs.s2s.c384_t025 --driver nuopc --run-unsupported
 
-# Setup and Build
+# Setup
 $ cd ufs.s2s.c384_t025  # this is your "case root" directory selected above, and can be whatever name you choose
 $ ./case.setup
-$ ./case.build # on Cheyenne $ qcmd -- ./case.build
+
+# Set start time
+$ ./xmlchange RUN_REFDATE=2012-01-01
+$ ./xmlchange RUN_STARTDATE=2012-01-01
+$ ./xmlchange JOB_WALLCLOCK_TIME=00:30:00 # wall-clock time limit for job scheduler (optional)
 
 # Turn off short term archiving
 $ ./xmlchange DOUT_S=FALSE
@@ -55,6 +63,12 @@ $ ./xmlchange DOUT_S=FALSE
 # Submit a 1-hour cold start run to generate mediator restart
 $ ./xmlchange STOP_OPTION=nhours
 $ ./xmlchange STOP_N=1
+
+# To use correct initial condition for CICE, edit user_nl_cice and add following line
+# ice_ic = "$ENV{UGCSINPUTPATH}/cice5_model.res_2012010100.nc"
+
+# Build and Submit case
+$ ./case.build # on Cheyenne $ qcmd -- ./case.build
 $ ./case.submit
 
 # Output appears in the case run directory:
@@ -73,6 +87,65 @@ $ ./xmlchange STOP_OPTION=ndays
 $ ./xmlchange STOP_N=1
 $ ./case.submit
 ```
+
+**List of output files after 1-hour cold start run:**
+
+**FV3GFS:**
+
+```
+atmos_4xdaily.tile1.nc # 3d atmspheric variables on pressure levels for tile 1
+atmos_4xdaily.tile2.nc # 3d atmspheric variables on pressure levels for tile 2
+atmos_4xdaily.tile3.nc # 3d atmspheric variables on pressure levels for tile 3
+atmos_4xdaily.tile4.nc # 3d atmspheric variables on pressure levels for tile 4
+atmos_4xdaily.tile5.nc # 3d atmspheric variables on pressure levels for tile 5
+atmos_4xdaily.tile6.nc # 3d atmspheric variables on pressure levels for tile 6
+atmos_static.tile1.nc # static data related with vertical levels for tile 1
+atmos_static.tile2.nc # static data related with vertical levels for tile 2
+atmos_static.tile3.nc # static data related with vertical levels for tile 3
+atmos_static.tile4.nc # static data related with vertical levels for tile 4
+atmos_static.tile5.nc # static data related with vertical levels for tile 5
+atmos_static.tile6.nc # static data related with vertical levels for tile 6
+dynf000.nc # 3d regridded output (one file for each hour for first day) - inital time
+dynf001.nc # 3d regridded output (one file for each hour for first day) - 1st hour
+sfcf000.nc # 2d regridded output (one file for each hour for first day) - inital time
+sfcf001.nc # 2d regridded output (one file for each hour for first day) - 1st hour
+```
+
+**CICE:**
+
+After 1-hour could run, there won't be CICE output because CICE uses 6-hours interval to write output by default. Following list of files are given as an example after having warm restart and 1 day simulation (one history file for each interval).
+
+```
+ufs.s2s.c384_t025.jan.jun10.cice.h2_06h.2012-01-01-21600.nc
+ufs.s2s.c384_t025.jan.jun10.cice.h2_06h.2012-01-01-43200.nc
+ufs.s2s.c384_t025.jan.jun10.cice.h2_06h.2012-01-01-64800.nc
+ufs.s2s.c384_t025.jan.jun10.cice.h2_06h.2012-01-02-00000.nc
+
+```
+
+**MOM6:**
+
+```
+ufs.s2s.c384_t025.jan.one.hour.mom6.frc._2012_01_01_03600.nc # MOM6 forcing output
+ufs.s2s.c384_t025.jan.one.hour.mom6.hmz._2012_01_01_03600.nc # MOM6 forcing output
+ufs.s2s.c384_t025.jan.one.hour.mom6.prog._2012_01_01_03600.nc # MOM6 prognostic output
+ufs.s2s.c384_t025.jan.one.hour.mom6.r.2012-01-01-03600.nc # MOM6 restart file (part 1) 
+ufs.s2s.c384_t025.jan.one.hour.mom6.r.2012-01-01-03600_1.nc # MOM6 restart file (part 2)
+ufs.s2s.c384_t025.jan.one.hour.mom6.r.2012-01-01-03600_2.nc # MOM6 restart file (part 3)
+ufs.s2s.c384_t025.jan.one.hour.mom6.r.2012-01-01-03600_3.nc # MOM6 restart file (part 4)
+ufs.s2s.c384_t025.jan.one.hour.mom6.r.2012-01-01-03600_4.nc # MOM6 restart file (part 5)
+ufs.s2s.c384_t025.jan.one.hour.mom6.sfc._2012_01_01_03600.nc # MOM6 surface (2d) output
+ufs.s2s.c384_t025.jan.one.hour.mom6.sfc.day._2012_01_01_03600.nc # MOM6 surface (2d) output (daily averages)
+ufs.s2s.c384_t025.jan.one.hour.mom6.static.nc # MOM6 static variables such as bathymetry, grid information etc.
+Vertical_coordinate.nc # MOM6 vertical coordinate information
+```
+
+**Mediator:**
+
+```
+ufs.s2s.c384_t025.jan.one.hour.cpl.r.2012-01-01-03600.nc # coupler restart file
+```
+
 Please refer to FAQ section for specific modification in the model configuration.
 
 ## FAQ
@@ -121,7 +194,7 @@ $ cd /path/to/UFSCOMP/components/fv3/cime_config
 
 ### How do I change layout namelist option for FV3
 
-The _layout_ namelist option mainly defines the processor layout on each tile and the number of PETs assigned to ATM component must equal _layout(1)\*layout(2)\*ntiles*write\_tasks\_per\_group_. In this case, _layout(1)_ indicates the number of sub-regions in X direction and _layout(2)_ in Y direction to specify two-dimensional decomposition ratios. For the cubed sphere, _ntiles_ should be 6, one tile for each face of the cubed sphere.
+The _layout_ namelist option mainly defines the processor layout on each tile and the number of PETs assigned to ATM component must equal _layout(1)\*layout(2)\*ntiles*write\_tasks\_per\_group_*_num\_write\_groups_. In this case, _layout(1)_ indicates the number of sub-regions in X direction and _layout(2)_ in Y direction to specify two-dimensional decomposition ratios. For the cubed sphere, _ntiles_ should be 6, one tile for each face of the cubed sphere.
 
 To change the default _layout_ option (6x8):
 
@@ -175,7 +248,7 @@ $ ./xmlchange JOB_QUEUE=premium
 
 ### How do I restart the coupled system?
 
-The coupled system should be run for at least 1 day forecast period before restarting (cold run sequence). To restart the model, re-submit a case after the previous run by setting **CONTINUE_RUN** XML option to **TRUE** using xmlchange.
+The coupled system should be run for at least 1 hour (or more precisely two slow coupling time steps) forecast period before restarting (cold run sequence). To restart the model, re-submit a case after the previous run by setting **CONTINUE_RUN** XML option to **TRUE** using xmlchange.
 
 ```
 $ cd /path/to/UFSCOMP/cime/scripts/ufs.s2s.c384_t025  # back to your case root
