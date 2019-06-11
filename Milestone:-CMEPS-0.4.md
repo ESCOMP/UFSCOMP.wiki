@@ -194,7 +194,7 @@ $ cd /path/to/UFSCOMP/components/fv3/cime_config
 
 ### How do I change layout namelist option for FV3
 
-The _layout_ namelist option mainly defines the processor layout on each tile and the number of PETs assigned to ATM component must equal _layout(1)\*layout(2)\*ntiles*write\_tasks\_per\_group_*_num\_write\_groups_. In this case, _layout(1)_ indicates the number of sub-regions in X direction and _layout(2)_ in Y direction to specify two-dimensional decomposition ratios. For the cubed sphere, _ntiles_ should be 6, one tile for each face of the cubed sphere.
+The _layout_ namelist option mainly defines the processor layout on each tile and the number of PETs assigned to ATM component must equal _layout(1)\*layout(2)\*ntiles+write\_tasks\_per\_group_*_num\_write\_groups_. In this case, _layout(1)_ indicates the number of sub-regions in X direction and _layout(2)_ in Y direction to specify two-dimensional decomposition ratios. For the cubed sphere, _ntiles_ should be 6, one tile for each face of the cubed sphere.
 
 To change the default _layout_ option (6x8):
 
