@@ -203,9 +203,9 @@ $ cd /path/to/UFSCOMP/cime/scripts/ufs.s2s.c384_t025
 layout = 6 12
 ```
 
-+This will set _layout(1)_ to 6 and _layout(2)_ to 12 and the total number of PETs used by the FV3 model will be 6x12*6 = 432 (except PETs used by IO, _write\_tasks\_per\_group_*_write\_groups_).
+This will set _layout(1)_ to 6 and _layout(2)_ to 12 and the total number of PETs used by the FV3 model will be 6x12*6 = 432 (except PETs used by IO).
 
-Also note that if the layout namelist option is not provided by the user using _user\_nl\_fv3gfs_, then the CIME case control system will automatically calculate appropriate layout options by considering the total number of PETs assigned to ATM component and to the IO tasks (_write\_tasks\_per\_group_*write\_groups_). In this case, the CIME case control system will define the layout option to have as close to a square two-dimensional decomposition as possible.
+Also note that if the layout namelist option is not provided by the user using _user\_nl\_fv3gfs_, then the CIME case control system will automatically calculate appropriate layout options by considering the total number of PETs assigned to ATM component and to the IO tasks (_write\_tasks\_per\_group*write\_groups_). In this case, the CIME case control system will define the layout option to have as close to a square two-dimensional decomposition as possible.
 
 
 ### How do I change number of IO tasks for FV3GFS
