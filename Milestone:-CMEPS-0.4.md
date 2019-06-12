@@ -113,14 +113,13 @@ sfcf001.nc # 2d regridded output (one file for each hour for first day) - 1st ho
 
 **CICE:**
 
-After 1-hour could run, there won't be CICE output because CICE uses 6-hours interval to write output by default. Following list of files are given as an example after having warm restart and 1 day simulation (one history file for each interval).
+After 1-hour could run, there won't be CICE output because CICE uses 6-hours interval to write output by default. The following list of files are given as an example after running a warm restart and 1 day simulation (one history file for each interval).
 
 ```
 ufs.s2s.c384_t025.jan.jun10.cice.h2_06h.2012-01-01-21600.nc
 ufs.s2s.c384_t025.jan.jun10.cice.h2_06h.2012-01-01-43200.nc
 ufs.s2s.c384_t025.jan.jun10.cice.h2_06h.2012-01-01-64800.nc
 ufs.s2s.c384_t025.jan.jun10.cice.h2_06h.2012-01-02-00000.nc
-
 ```
 
 **MOM6:**
@@ -146,7 +145,6 @@ Vertical_coordinate.nc # MOM6 vertical coordinate information
 ufs.s2s.c384_t025.jan.one.hour.cpl.r.2012-01-01-03600.nc # coupler restart file
 ```
 
-Please refer to FAQ section for specific modification in the model configuration.
 
 ## FAQ
 
@@ -154,9 +152,9 @@ Please refer to FAQ section for specific modification in the model configuration
 
 The only model resolution that is supported in this milestone is C384_t025 (atmosphere: C384 cubed sphere ~ 25 km, ocean/ice: 1/4 degree tripolar).
 
-The cubed sphere gridding technique is based on a decomposition of the sphere into six identical regions, obtained by projecting the sides of a circumscribed cube onto a spherical surface and it is mainly designed to have a more computationally efficient modeling system. More information about the cubed sphere grid can be found in [here](https://www.gfdl.noaa.gov/fv3/fv3-grids/).
+The _cubed sphere_ grid is based on a decomposition of the sphere into six identical regions, obtained by projecting the sides of a circumscribed cube onto a spherical surface and it is mainly designed to be computationally efficient. More information about the cubed sphere grid can be found in [here](https://www.gfdl.noaa.gov/fv3/fv3-grids/).
 
-The [tripolar grid](http://stream1.cmatc.cn/pub/comet/MarineMeteorologyOceans/ocean_models/comet/oceans/ocean_models/print.htm) is basically used to avoid a singularity at the North Pole when running the model, ocean and sea ice components use a grid that has "poles" located in the land masses of northern Canada and northern Russia, in addition to one at the South Pole. In this case, there is no artificial land mass inserted at the geographic North Pole, which is something that usually is done for numerical reasons if a spherical coordinate grid is used in the Arctic.
+The _tripolar_ grid is used to avoid a singularity at the North Pole (see section 6.2 [here](http://stream1.cmatc.cn/pub/comet/MarineMeteorologyOceans/ocean_models/comet/oceans/ocean_models/print.htm) for a visualization). Ocean and sea ice components use this grid because the poles are located in the land masses of northern Canada and northern Russia, in addition to one at the South Pole. In this case, there is no artificial land mass inserted at the geographic North Pole, which is something that usually is done for numerical reasons if a spherical coordinate grid is used in the Arctic.
 
 ### How do I change the processor (PET) layout?
 
@@ -194,7 +192,7 @@ $ cd /path/to/UFSCOMP/components/fv3/cime_config
 
 ### How do I change layout namelist option for FV3
 
-The _layout_ namelist option mainly defines the processor layout on each tile and the number of PETs assigned to ATM component must equal _layout(1)\*layout(2)\*ntiles+write\_tasks\_per\_group_*_num\_write\_groups_. In this case, _layout(1)_ indicates the number of sub-regions in X direction and _layout(2)_ in Y direction to specify two-dimensional decomposition ratios. For the cubed sphere, _ntiles_ should be 6, one tile for each face of the cubed sphere.
+The _layout_ namelist option mainly defines the processor layout on each tile and the number of PETs assigned to ATM component must equal _layout(1)\*layout(2)\*ntiles+write\_tasks\_per\_group_*_num\_write\_groups_. In this case, _layout(1)_ indicates the number of sub-regions in the X direction and _layout(2)_ in the Y direction to specify two-dimensional decomposition ratios. For the cubed sphere, _ntiles_ should be 6, one tile for each face of the cubed sphere.
 
 To change the default _layout_ option (6x8):
 
@@ -205,10 +203,9 @@ $ cd /path/to/UFSCOMP/cime/scripts/ufs.s2s.c384_t025
 layout = 6 12
 ```
 
-This will set _layout(1)_ to 6 and _layout(2)_ to 12 and the total number of PETs used by the FV3 model will be 6x12*6 = 432 (except PETs used by IO, _write\_tasks\_per\_group_).
+This will set _layout(1)_ to 6 and _layout(2)_ to 12 and the total number of PETs used by the FV3 model will be 6x12x6 = 432 (except PETs used by IO, _write\_tasks\_per\_group_).
 
-Also note that if layout namelist option is not provided by the user using _user\_nl\_fv3gfs_, then CIME case control system will automatically calculate appropriate layout options by considering total number of PETs assigned to ATM component and to the IO tasks (_write\_tasks\_per\_group_). In this case, the CIME case control system will define the layout option to have as much as square type two-dimensional decomposition by ensuring _layout(1)_ is smaller than _layout(2)_ (native Fortran memory layout is column-major order).
-
+Also note that if the layout namelist option is not provided by the user using _user\_nl\_fv3gfs_, then the CIME case control system will automatically calculate appropriate layout options by considering the total number of PETs assigned to ATM component and to the IO tasks (_write\_tasks\_per\_group_). In this case, the CIME case control system will define the layout option to have as close to a square two-dimensional decomposition as possible.
 
 ### How do I change number of IO tasks for FV3
 
@@ -223,9 +220,9 @@ $ cd /path/to/UFSCOMP/cime/scripts/ufs.s2s.c384_t025
 write_tasks_per_group = 72
 ```
 
-This will increase the used default IO tasks %50 (48+24=72).
+This will increase the IO tasks by 50% over the default (48+24=72).
 
-The [CIME](https://github.com/ESMCI/cmeps-cime) (Common Infrastructure for Modeling the Earth) calculates and modifies the FV3GFS **layout** namelist parameter (input.nml) automatically.
+CIME calculates and modifies the FV3GFS **layout** namelist parameter (input.nml) automatically.
 
 
 ### How do I adjust the wallclock time for jobs submitted to the batch system?
@@ -260,7 +257,7 @@ $ ./case.submit
 
 In this case, the modeling system will use the warm start run sequence which allows concurrency.
 
-**Cold run sequence:** The first cold start sequence initializes components using a miinimal set of files. The cold start sequence only needs to run for an hour. However, it is also possible to have longer inital run to restart the model.
+**Cold run sequence:** The first cold start sequence initializes components using a minimal set of files. The cold start sequence only needs to run for an hour. However, it is also possible to have longer initial run to restart the model.
 
 ```
 runSeq::                                
@@ -291,7 +288,7 @@ runSeq::
 ::
 ``` 
 
-**Warm run sequence:** The second run sequence, shown below, is for the time integration loop. It is initialized by restart files generated by the cold start sequence. As in current milestone, there is only one loop for each coupling time step, 30 minutes but it is also possible to create run sequence with fast and a slow loops such as 10 minutes and 30 minutes, respectively.
+**Warm run sequence:** The second run sequence, shown below, is for the time integration loop. It is initialized by restart files generated by the cold start sequence. The inner (fast) and outer (slow) coupling intervals are both set to 1800 seconds.  In general the outer loop coupling interval must be a multiple of the inner loop interval.
 
 ```
 @1800                
