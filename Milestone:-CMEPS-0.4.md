@@ -179,7 +179,7 @@ $ ./xmlchange ROOTPE_OCN=648
 $ ./xmlchange ROOTPE_ICE=1008
 ```
 
-This will double default number of used PETs for the ATM component and assign 648 cores to ATM and CPL (Mediator), 360 cores to OCN and 360 cores to ICE components. In this setup, all the model components run concurrently and PETs will be distributed as 0-647 for ATM and CPL, 648-1007 for OCN and 1008-1367 for ICE components. Note that the PETs that are assigned to ATM component (FV3) also includes the IO tasks (_write\_tasks\_per\_group_), which the default value set as 48. The real number of PETs that is used by the ATM component is 600 (648-48).
+This will double default number of used PETs for the ATM component and assign 648 cores to ATM and CPL (Mediator), 360 cores to OCN and 360 cores to ICE components. In this setup, all the model components run concurrently and PETs will be distributed as 0-647 for ATM and CPL, 648-1007 for OCN and 1008-1367 for ICE components. Note that the PETs that are assigned to ATM component (FV3GFS) also includes the IO tasks (_write\_tasks\_per\_group_), which the default value set as 48. The real number of PETs that is used by the ATM component is 600 (648-48).
 
 To change the default PET layout **permanently** for a specific case:
 
@@ -190,9 +190,9 @@ $ cd /path/to/UFSCOMP/components/fv3/cime_config
 # For example, a%C384.+oi%tx0.25v1 is used to modify default PET layout for c384_t025 case. 
 ```
 
-### How do I change layout namelist option for FV3
+### How do I change layout namelist option for FV3GFS
 
-The _layout_ namelist option mainly defines the processor layout on each tile and the number of PETs assigned to ATM component must equal _layout(1)\*layout(2)\*ntiles+write\_tasks\_per\_group_*_num\_write\_groups_. In this case, _layout(1)_ indicates the number of sub-regions in the X direction and _layout(2)_ in the Y direction to specify two-dimensional decomposition ratios. For the cubed sphere, _ntiles_ should be 6, one tile for each face of the cubed sphere.
+The _layout_ namelist option mainly defines the processor layout on each tile and the number of PETs assigned to ATM component must equal _layout(1)\*layout(2)\*ntiles+write\_tasks\_per\_group*write\_groups_. In this case, _layout(1)_ indicates the number of sub-regions in X direction and _layout(2)_ in Y direction to specify two-dimensional decomposition ratios. For the cubed sphere, _ntiles_ should be 6, one tile for each face of the cubed sphere.
 
 To change the default _layout_ option (6x8):
 
@@ -203,11 +203,12 @@ $ cd /path/to/UFSCOMP/cime/scripts/ufs.s2s.c384_t025
 layout = 6 12
 ```
 
-This will set _layout(1)_ to 6 and _layout(2)_ to 12 and the total number of PETs used by the FV3 model will be 6x12x6 = 432 (except PETs used by IO, _write\_tasks\_per\_group_).
++This will set _layout(1)_ to 6 and _layout(2)_ to 12 and the total number of PETs used by the FV3 model will be 6x12*6 = 432 (except PETs used by IO, _write\_tasks\_per\_group_*_write\_groups_).
 
-Also note that if the layout namelist option is not provided by the user using _user\_nl\_fv3gfs_, then the CIME case control system will automatically calculate appropriate layout options by considering the total number of PETs assigned to ATM component and to the IO tasks (_write\_tasks\_per\_group_). In this case, the CIME case control system will define the layout option to have as close to a square two-dimensional decomposition as possible.
+Also note that if the layout namelist option is not provided by the user using _user\_nl\_fv3gfs_, then the CIME case control system will automatically calculate appropriate layout options by considering the total number of PETs assigned to ATM component and to the IO tasks (_write\_tasks\_per\_group_*write\_groups_). In this case, the CIME case control system will define the layout option to have as close to a square two-dimensional decomposition as possible.
 
-### How do I change number of IO tasks for FV3
+
+### How do I change number of IO tasks for FV3GFS
 
 In the current version of the CMEPS modeling system, FV3GFS namelist options are handled by the CIME. 
 
@@ -351,8 +352,8 @@ Just as with the **CONTINUE_RUN** option, the modeling system will also use the 
 The input file directories are set in the XML file _/path/to/UFSCOMP/cime/config/cesm/machines/config\_machines.xml_. Note that this file is divided into sections, one for each supported platform (machine).  This file sets the following three environment variables:
 
 * **UGCSINPUTPATH**: directory containing initial conditions
-* **UGCSFIXEDFILEPATH**: fixed files for FV3 such as topography, land-sea mask and land use types for different model resolutions 
-* **UGCSADDONPATH**: fixed files for mediator such as grid spec file for desired FV3 model resolution
+* **UGCSFIXEDFILEPATH**: fixed files for FV3GFS such as topography, land-sea mask and land use types for different model resolutions 
+* **UGCSADDONPATH**: fixed files for mediator such as grid spec file for desired FV3GFS model resolution
 
 The relevant entries for each directory can be found under special XML element called as **machine**. For example, the **\<machine MACH="cheyenne">** element points to machine dependent entries for Cheyenne.
 
