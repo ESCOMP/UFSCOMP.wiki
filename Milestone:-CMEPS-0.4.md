@@ -6,12 +6,39 @@ CMEPS and CIME were extended to support existing behaviors used in the UFS Subse
 
 The NEMS (NOAA Environmental Modeling System) Mediator is not currently fully conservative when remapping surface fluxes between model grids: a special nearest neighbor fill is used along the coastline to ensure physically realistic values are available in cells where masking mismatches would otherwise leave unmapped values.  Although CMEPS has a conservative option and support for fractional surface types, the NEMS nearest neighbor fills were implemented in CMEPS so that the two Mediators would have similar behavior. In a future release, the fully conservative option will be enabled.
 
-This is an incremental release (CMEPS 0.4) of the CMEPS with the following differences compared to [CMEPS 0.3](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.3):
 
-* The FV3GFS namelist is properly handled by CIME with support for changing PET layout and write component tasks. Several PET layout configuration have been verified to run on the supported platforms.
-* An initial performance [timing table](https://github.com/ESCOMP/UFSCOMP/wiki/Timing-Tables) was created including sample timings on NCAR's Cheyenne and TACC's Stampede2 using different PET layouts.
 
 Validation of the coupled system is unchanged from the CMEPS 0.3 release. Details can be found on that [release page](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.3).
+
+## Updates 
+
+This is an incremental release (CMEPS 0.4) of the CMEPS with the following differences compared to [CMEPS 0.3](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.3):
+
+**Code Changes:**
+
+* The FV3GFS namelist is properly handled by CIME with support for changing PET layout and write component tasks. Several PET layout configuration have been verified to run on the supported platforms.
+
+**Namelist Changes:**
+
+* **Mediator:**
+
+  * _flux\_convergence\_max\_iteration_ is changed from 2 to 5
+  * _flux\_convergence_ is changed from 0.0 to 0.01
+
+* **CICE:**
+
+  * _tfrz\_option_ namelist option is changed from 'mushy' (the deafult) to 'linear\_salt'
+  * _ustar\_min_ namelist option is changed from 0.005 to 0.0005 to be consistent with NEMS-BM1 runs (see [CMEPS 0.3](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.3) for more information)
+  * _highfreq_ namelist option is changed from .true. to .false.
+  * _fbot\_xfer\_type_ namelist option is set to 'constant' to be consistent with NEMS-BM1 runs
+
+* **FV3GFS:**
+  
+  *  _h2o\_phys_ namelist option is changed from .false. to .true. to be consistent with NEMS-BM1 runs (it requires addtional input file, global_h2oprdlos.f77)
+
+**Others:**
+
+  * An initial performance [timing table](https://github.com/ESCOMP/UFSCOMP/wiki/Timing-Tables) was created including sample timings on NCAR's Cheyenne and TACC's Stampede2 using different PET layouts.
 
 ## Supported Platforms
 * Cheyenne/NCAR
