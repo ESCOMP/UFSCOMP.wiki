@@ -14,7 +14,7 @@ The ocean and sea ice components are discretized on a _tripolar_ grid (see [more
 
 ## Run Sequences
 
-CMEPS and CIME were extended to support existing behaviors of the UFS Subseasonal-to-Seasonal system to reduce any differences between the systems. UFS uses a special sequential cold start run sequence to generate an initial set of surface fluxes. The system is then restarted with only the Mediator reading in the initial fluxes and the atmosphere, ocean, and ice components reading in their initial conditions. This behavior is reproduced using CMEPS. See the FAQ for [specific instructions](#how-do-i-generate-an-initial-set-of-fluxes-for-the-mediator) on how to generate an initial set of surface fluxes and restart only the Mediator.
+The UFS S2S application uses a special sequential cold start run sequence to generate an initial set of surface fluxes. The system is then restarted with only the Mediator reading in the initial fluxes and the atmosphere, ocean, and ice components reading in their initial conditions. This behavior is reproduced using CMEPS. See the FAQ for [specific instructions](#how-do-i-generate-an-initial-set-of-fluxes-for-the-mediator) how to generate an initial set of surface fluxes and restart only the Mediator.
 
 ## Limitations and Known Issues
 
