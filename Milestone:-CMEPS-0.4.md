@@ -2,9 +2,9 @@
 
 In this milestone, the Community Mediator for Earth Prediction Systems ([CMEPS](https://github.com/ESCOMP/CMEPS)) is used to couple the model components in NOAA's [Unified Forecast System (UFS)](https://www.weather.gov/sti/stimodeling_nggps_implementation) Subseasonal-to-Seasonal (S2S) application. The model components included are the Global Forecast System (GFS) atmosphere with the Finite Volume Cubed Sphere (FV3) dynamical core ([FV3GFS](https://vlab.ncep.noaa.gov/web/fv3gfs)), the Modular Ocean Model ([MOM6](https://www.gfdl.noaa.gov/mom-ocean-model/)) and the Los Alamos sea ice model ([CICE5](https://buildmedia.readthedocs.org/media/pdf/cesmcice/latest/cesmcice.pdf)). 
 
-CMEPS leverages the Earth System Modeling Framework ([ESMF](https://www.earthsystemcog.org/projects/esmf/)), which consists of tools for building and coupling component models, along with the National Unified Operational Capability [(NUOPC) Layer](https://www.earthsystemcog.org/projects/nuopc/), a set of templates and conventions that increases interoperability in ESMF-based systems. The workflow used in this milestone is the Common Infrastructure for Modeling the Earth ([CIME](http://esmci.github.io/cime/)) community workflow software. 
+CMEPS leverages the Earth System Modeling Framework ([ESMF](https://www.earthsystemcog.org/projects/esmf/)), which consists of tools for building and coupling component models, along with the National Unified Operational Capability [(NUOPC) Layer](https://www.earthsystemcog.org/projects/nuopc/), a set of templates and conventions that increases interoperability in ESMF-based systems. The workflow used is the Common Infrastructure for Modeling the Earth ([CIME](http://esmci.github.io/cime/)) community workflow software. 
 
-This is not an official release of the UFS code.
+This is not an official release of the UFS S2S application, but a prototype system being used to evaluate specific aspects of CMEPS and the CIME workflow.
 
 Changes relative to CMEPS 0.3 [are described here](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.4-Appendix---Changes-Relative-to-CMEPS-0.3).
 
@@ -16,9 +16,9 @@ The MOM6 ocean and CICE5 sea ice components are discretized on a _tripolar_ grid
 
 ## Run Sequences
 
-Component models are split into initialize, run, and finalize methods, and each method can have multiple phases. The run sequence specifies the order in which model component phases are called by a model driver.  
+Component models are split into initialize, run, and finalize methods, and each method can have multiple phases. The run sequence specifies the order in which model component phases are called by a driver.  
 
-UFS S2S application uses a special sequential cold start run sequence to generate an initial set of surface fluxes. The system is then restarted with only the Mediator reading in the initial fluxes and the atmosphere, ocean, and ice components reading in their initial conditions. This behavior is reproduced using CMEPS. See the FAQ for [specific instructions](#how-do-i-generate-an-initial-set-of-fluxes-for-the-mediator) how to generate an initial set of surface fluxes and restart only the Mediator.
+UFS S2S application uses a special sequential cold start run sequence to generate an initial set of surface fluxes. The system is then restarted with the coupler (Mediator) reading in the initial fluxes and the atmosphere, ocean, and ice components reading in their initial conditions. This behavior is reproduced using CMEPS. See the FAQ for [specific instructions](#how-do-i-generate-an-initial-set-of-fluxes-for-the-mediator) how to generate an initial set of surface fluxes and restart only the Mediator.
 
 ## Limitations and Known Bugs
 
