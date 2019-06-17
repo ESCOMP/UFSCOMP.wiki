@@ -10,9 +10,9 @@ Changes relative to CMEPS 0.3 [are described here](https://github.com/ESCOMP/UFS
 
 ## Grids
 
-The FV3GFS atmosphere is discretized on a _cubed sphere_ grid. This grid is based on a decomposition of the sphere into six identical regions, obtained by projecting the sides of a circumscribed cube onto a spherical surface. More information about the cubed sphere grid can be found [here](https://www.gfdl.noaa.gov/fv3/fv3-grids/).
+The FV3GFS atmosphere is discretized on a _cubed sphere_ grid. This grid is based on a decomposition of the sphere into six identical regions, obtained by projecting the sides of a circumscribed cube onto a spherical surface. More information about the cubed sphere grid can be found [here](https://www.gfdl.noaa.gov/fv3/fv3-grids/). The cubed sphere grid resolution for this milestone is C384.
 
-The MOM6 ocean and CICE5 sea ice components are discretized on a _tripolar_ grid (see [more information about tripolar grids here](https://data1.gfdl.noaa.gov/CM2.X/oceangrid.html)). This type of grid avoids a singularity at the North Pole by relocating poles to the land masses of northern Canada and northern Russia, in addition to one at the South Pole. 
+The MOM6 ocean and CICE5 sea ice components are discretized on a _tripolar_ grid (see [more information about tripolar grids here](https://data1.gfdl.noaa.gov/CM2.X/oceangrid.html)). This type of grid avoids a singularity at the North Pole by relocating poles to the land masses of northern Canada and northern Russia, in addition to one at the South Pole. The tripolar grid resolution for this milestone is 1/4 degree.
 
 ## Run Sequences
 
