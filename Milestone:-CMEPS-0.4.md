@@ -2,43 +2,21 @@
 
 In this milestone, the Community Mediator for Earth Prediction Systems ([CMEPS](https://github.com/ESCOMP/CMEPS)) is used to couple NOAA's [Unified Forecast System (UFS)](https://www.weather.gov/sti/stimodeling_nggps_implementation) Subseasonal-to-Seasonal model components: the Global Forecast System (GFS) using NOAA GFDL's Finite Volume Cubed Sphere (FV3) dynamical core ([FV3GFS](https://vlab.ncep.noaa.gov/web/fv3gfs)), the Modular Ocean Model ([MOM6](https://www.gfdl.noaa.gov/mom-ocean-model/)) and the Los Alamos sea ice model ([CICE](https://buildmedia.readthedocs.org/media/pdf/cice-consortium-cice/latest/cice-consortium-cice.pdf)). The Common Infrastructure for Modeling the Earth ([CIME](http://esmci.github.io/cime/)) community workflow software is used. This is not an official release of the UFS code.
 
+Changes relative to CMEPS 0.3 [are described here](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.4-Appendix---Changes-Relative-to-CMEPS-0.3).
+
 CMEPS and CIME were extended to support existing behaviors of the UFS Subseasonal-to-Seasonal system to reduce any differences between the systems. UFS uses a special sequential cold start run sequence to generate an initial set of surface fluxes. The system is then restarted with only the Mediator reading in the initial fluxes and the atmosphere, ocean, and ice components reading in their initial conditions. This behavior is reproduced using CMEPS. See the FAQ for [specific instructions](#how-do-i-generate-an-initial-set-of-fluxes-for-the-mediator) on how to generate an initial set of surface fluxes and restart only the Mediator.
 
+## Limitations
+
 The NEMS (NOAA Environmental Modeling System) Mediator is not currently fully conservative when remapping surface fluxes between model grids: a special nearest neighbor fill is used along the coastline to ensure physically realistic values are available in cells where masking mismatches would otherwise leave unmapped values.  Although CMEPS has a conservative option and support for fractional surface types, the NEMS nearest neighbor fills were implemented in CMEPS so that the two Mediators would have similar behavior. In a future release, the fully conservative option will be enabled.
-
-## Changes relative to CMEPS 0.3 
-
-This is an incremental release (CMEPS 0.4) of the CMEPS with the following differences compared to [CMEPS 0.3](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.3):
-
-**Code Changes:**
-
-* The FV3GFS namelist is properly handled by CIME with support for changing PET layout and write component tasks. Several PET layout configuration have been verified to run on the supported platforms.
-
-**Namelist Changes:**
-
-* **Mediator:**
-
-  * _flux\_convergence\_max\_iteration_ is changed from 2 to 5
-  * _flux\_convergence_ is changed from 0.0 to 0.01
-
-* **CICE:**
-
-  * _tfrz\_option_ namelist option is changed from 'mushy' (the deafult) to 'linear\_salt'
-  * _ustar\_min_ namelist option is changed from 0.005 to 0.0005 to be consistent with NEMS-BM1 runs (see [CMEPS 0.3](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.3) for more information)
-  * _highfreq_ namelist option is changed from .true. to .false.
-  * _fbot\_xfer\_type_ namelist option is set to 'constant' to be consistent with NEMS-BM1 runs
-
-* **FV3GFS:**
-  
-  *  _h2o\_phys_ namelist option is changed from .false. to .true. to be consistent with NEMS-BM1 runs (it requires addtional input file, global_h2oprdlos.f77)
-
-**Others:**
-
-  * An initial performance [timing table](https://github.com/ESCOMP/UFSCOMP/wiki/Timing-Tables) was created including sample timings on NCAR's Cheyenne and TACC's Stampede2 using different PET layouts.
 
 ## Supported Platforms
 * Cheyenne/NCAR
 * Stampede2/XSEDE
+
+## Validation
+
+**Need to fill in here**
 
 ## Download, Build and Run
 
