@@ -1,6 +1,6 @@
 ## Overview
 
-In this milestone, the Community Mediator for Earth Prediction Systems ([CMEPS](https://github.com/ESCOMP/CMEPS)) is used to couple the model components in NOAA's [Unified Forecast System (UFS)](https://www.weather.gov/sti/stimodeling_nggps_implementation) Subseasonal-to-Seasonal (S2S) application. The model components included are the Global Forecast System (GFS) atmosphere with the Finite Volume Cubed Sphere (FV3) dynamical core ([FV3GFS](https://vlab.ncep.noaa.gov/web/fv3gfs)), the Modular Ocean Model ([MOM6](https://www.gfdl.noaa.gov/mom-ocean-model/)) and the Los Alamos sea ice model ([CICE](https://buildmedia.readthedocs.org/media/pdf/cice-consortium-cice/latest/cice-consortium-cice.pdf)). The Common Infrastructure for Modeling the Earth ([CIME](http://esmci.github.io/cime/)) community workflow software is used. 
+In this milestone, the Community Mediator for Earth Prediction Systems ([CMEPS](https://github.com/ESCOMP/CMEPS)) is used to couple the model components in NOAA's [Unified Forecast System (UFS)](https://www.weather.gov/sti/stimodeling_nggps_implementation) Subseasonal-to-Seasonal (S2S) application. The model components included are the Global Forecast System (GFS) atmosphere with the Finite Volume Cubed Sphere (FV3) dynamical core ([FV3GFS](https://vlab.ncep.noaa.gov/web/fv3gfs)), the Modular Ocean Model ([MOM6](https://www.gfdl.noaa.gov/mom-ocean-model/)) and the Los Alamos sea ice model ([CICE5](https://buildmedia.readthedocs.org/media/pdf/cice-consortium-cice/latest/cice-consortium-cice.pdf)). The Common Infrastructure for Modeling the Earth ([CIME](http://esmci.github.io/cime/)) community workflow software is used. 
 
 This is not an official release of the UFS code.
 
@@ -8,9 +8,9 @@ Changes relative to CMEPS 0.3 [are described here](https://github.com/ESCOMP/UFS
 
 ## Grids
 
-The atmospheric model is discretized on a _cubed sphere_ grid. This is based on a decomposition of the sphere into six identical regions, obtained by projecting the sides of a circumscribed cube onto a spherical surface. More information about the cubed sphere grid can be found [here](https://www.gfdl.noaa.gov/fv3/fv3-grids/).
+The FV3GFS atmosphere is discretized on a _cubed sphere_ grid. This grid is based on a decomposition of the sphere into six identical regions, obtained by projecting the sides of a circumscribed cube onto a spherical surface. More information about the cubed sphere grid can be found [here](https://www.gfdl.noaa.gov/fv3/fv3-grids/).
 
-The ocean and sea ice components are discretized on a _tripolar_ grid (see [more information about tripolar grids here](https://data1.gfdl.noaa.gov/CM2.X/oceangrid.html)). This type of grid avoids a singularity at the North Pole by relocating poles to the land masses of northern Canada and northern Russia, in addition to one at the South Pole. 
+The MOM6 ocean and CICE5 sea ice components are discretized on a _tripolar_ grid (see [more information about tripolar grids here](https://data1.gfdl.noaa.gov/CM2.X/oceangrid.html)). This type of grid avoids a singularity at the North Pole by relocating poles to the land masses of northern Canada and northern Russia, in addition to one at the South Pole. 
 
 ## Run Sequences
 
