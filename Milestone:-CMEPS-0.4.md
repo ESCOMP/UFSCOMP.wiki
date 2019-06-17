@@ -18,7 +18,7 @@ The MOM6 ocean and CICE5 sea ice components are discretized on a _tripolar_ grid
 
 In ESMF, component model execution is split into initialize, run, and finalize methods, and each method can have multiple phases. The run sequence specifies the order in which model component phases are called by a driver.  
 
-To do a run for this milestone, a sequential _cold start_ run sequence generates an initial set of surface fluxes using a minimum set of files. The system is then restarted using a _warm start_ run sequence, with CMEPS reading in the initial fluxes and the atmosphere, ocean, and ice components reading in their initial conditions. 
+To complete a run, a sequential _cold start_ run sequence generates an initial set of surface fluxes using a minimum set of files. The system is then restarted using a _warm start_ run sequence, with CMEPS reading in the initial fluxes and the atmosphere, ocean, and ice components reading in their initial conditions. 
 
 ### Cold Start Sequence
 
