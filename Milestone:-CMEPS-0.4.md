@@ -16,9 +16,11 @@ The MOM6 ocean and CICE5 sea ice components are discretized on a _tripolar_ grid
 
 ## Run Sequences
 
-Component models are split into initialize, run, and finalize methods, and each method can have multiple phases. The run sequence specifies the order in which model component phases are called by a driver.  
+In ESMF, component model execution is split into initialize, run, and finalize methods, and each method can have multiple phases. The run sequence specifies the order in which model component phases are called by a driver.  
 
-UFS S2S application uses a special sequential cold start run sequence to generate an initial set of surface fluxes. The system is then restarted with the coupler (Mediator) reading in the initial fluxes and the atmosphere, ocean, and ice components reading in their initial conditions. This behavior is reproduced using CMEPS. See the FAQ for [specific instructions](#how-do-i-generate-an-initial-set-of-fluxes-for-the-mediator) how to generate an initial set of surface fluxes and restart only the Mediator.
+To do a run for this milestone, a sequential _cold start_ run sequence generates an initial set of surface fluxes. The system is then restarted in a _warm start_ run, with CMEPS reading in the initial fluxes and the atmosphere, ocean, and ice components reading in their initial conditions. 
+
+See the FAQ for [specific instructions](#how-do-i-generate-an-initial-set-of-fluxes-for-the-mediator) how to generate an initial set of surface fluxes and restart only the Mediator.
 
 ## Limitations and Known Bugs
 
