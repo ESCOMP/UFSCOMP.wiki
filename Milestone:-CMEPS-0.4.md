@@ -8,9 +8,9 @@ Changes relative to CMEPS 0.3 [are described here](https://github.com/ESCOMP/UFS
 
 ## Grids
 
-The atmospheric model is discretized on a _cubed sphere_ grid. This is based on a decomposition of the sphere into six identical regions, obtained by projecting the sides of a circumscribed cube onto a spherical surface. More information about the cubed sphere grid can be found in [here](https://www.gfdl.noaa.gov/fv3/fv3-grids/).
+The atmospheric model is discretized on a _cubed sphere_ grid. This is based on a decomposition of the sphere into six identical regions, obtained by projecting the sides of a circumscribed cube onto a spherical surface. More information about the cubed sphere grid can be found [here](https://www.gfdl.noaa.gov/fv3/fv3-grids/).
 
-The ocean and sea ice components are discretized on a _tripolar_ grid (see section 6.2 [more information about tripolar grids here](https://data1.gfdl.noaa.gov/CM2.X/oceangrid.html)). This grid avoids a singularity at the North Pole by relocating poles to the land masses of northern Canada and northern Russia, in addition to one at the South Pole. 
+The ocean and sea ice components are discretized on a _tripolar_ grid (see [more information about tripolar grids here](https://data1.gfdl.noaa.gov/CM2.X/oceangrid.html)). This type of grid avoids a singularity at the North Pole by relocating poles to the land masses of northern Canada and northern Russia, in addition to one at the South Pole. 
 
 ## Run Sequences
 
