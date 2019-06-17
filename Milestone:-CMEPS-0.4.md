@@ -6,7 +6,7 @@ Changes relative to CMEPS 0.3 [are described here](https://github.com/ESCOMP/UFS
 
 CMEPS and CIME were extended to support existing behaviors of the UFS Subseasonal-to-Seasonal system to reduce any differences between the systems. UFS uses a special sequential cold start run sequence to generate an initial set of surface fluxes. The system is then restarted with only the Mediator reading in the initial fluxes and the atmosphere, ocean, and ice components reading in their initial conditions. This behavior is reproduced using CMEPS. See the FAQ for [specific instructions](#how-do-i-generate-an-initial-set-of-fluxes-for-the-mediator) on how to generate an initial set of surface fluxes and restart only the Mediator.
 
-## Limitations
+## Limitations and Known Issues
 
 The NEMS (NOAA Environmental Modeling System) Mediator is not currently fully conservative when remapping surface fluxes between model grids: a special nearest neighbor fill is used along the coastline to ensure physically realistic values are available in cells where masking mismatches would otherwise leave unmapped values.  Although CMEPS has a conservative option and support for fractional surface types, the NEMS nearest neighbor fills were implemented in CMEPS so that the two Mediators would have similar behavior. In a future release, the fully conservative option will be enabled.
 
