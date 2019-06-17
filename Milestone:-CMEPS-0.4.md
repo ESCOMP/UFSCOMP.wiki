@@ -6,9 +6,7 @@ CMEPS and CIME were extended to support existing behaviors of the UFS Subseasona
 
 The NEMS (NOAA Environmental Modeling System) Mediator is not currently fully conservative when remapping surface fluxes between model grids: a special nearest neighbor fill is used along the coastline to ensure physically realistic values are available in cells where masking mismatches would otherwise leave unmapped values.  Although CMEPS has a conservative option and support for fractional surface types, the NEMS nearest neighbor fills were implemented in CMEPS so that the two Mediators would have similar behavior. In a future release, the fully conservative option will be enabled.
 
-Validation of the coupled system is unchanged from the CMEPS 0.3 release. Details can be found on that [release page](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.3).
-
-## Updates 
+## Changes relative to CMEPS 0.3 
 
 This is an incremental release (CMEPS 0.4) of the CMEPS with the following differences compared to [CMEPS 0.3](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.3):
 
