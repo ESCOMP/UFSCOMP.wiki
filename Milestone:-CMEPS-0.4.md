@@ -47,10 +47,10 @@ $ git checkout app_fv3gfs-cmeps
 # Note that there is no need to use separate Externals.cfg file for Stampede2 and Theia anymore
 $ ./manage_externals/checkout_externals
 
-# Goto CIME scripts directory
+# Go to CIME scripts directory
 $ cd cime/scripts
 
-# Set PROJECT environment variable. Please, replace PROJECT ID with appropriate project number
+# Set the PROJECT environment variable and replace PROJECT ID with an appropriate project number
 # Bourne shell (sh, ksh, bash, sh)
 $ export PROJECT=[PROJECT ID]
 # C shell (csh, tcsh)
@@ -101,13 +101,13 @@ $ ./case.submit
 
 ## FAQ
 
-### How do I change the model resolution?
+### Can I change the model resolution?
 
-The only model resolution that is supported in this milestone is C384_t025 (atmosphere: C384 cubed sphere ~ 25 km, ocean/ice: 1/4 degree tripolar).
+Not for this milestone. The only model resolution that is supported in this milestone is C384_t025 (atmosphere: C384 cubed sphere ~ 25 km, ocean/ice: 1/4 degree tripolar).
 
-### How do I change the processor (PET) layout?
+### How do I change the processor layout?
 
-The Persistent Execution Threads (PET) layout affects the overall performance of the system. The following command shows the default PE layout of the case:
+The Persistent Execution Threads (PET) layout affects the overall performance of the system. The following command shows the default PET layout of the case:
 
 ```
 $ cd /path/to/UFSCOMP/cime/scripts/ufs.s2s.c384_t025
@@ -128,7 +128,7 @@ $ ./xmlchange ROOTPE_OCN=648
 $ ./xmlchange ROOTPE_ICE=1008
 ```
 
-This will double default number of used PETs for the ATM component and assign 648 cores to ATM and CPL (Mediator), 360 cores to OCN and 360 cores to ICE components. In this setup, all the model components run concurrently and PETs will be distributed as 0-647 for ATM and CPL, 648-1007 for OCN and 1008-1367 for ICE components. Note that the PETs that are assigned to ATM component (FV3GFS) also includes the IO tasks (_write\_tasks\_per\_group_), which the default value set as 48. The real number of PETs that is used by the ATM component is 600 (648-48).
+This will double the default number of PETs used for the ATM component and will assign 648 cores to ATM and CPL (Mediator), 360 cores to OCN and 360 cores to ICE components. In this setup, all the model components run concurrently and PETs will be distributed as 0-647 for ATM and CPL, 648-1007 for OCN and 1008-1367 for ICE components. Note that the PETs that are assigned to ATM component (FV3GFS) also includes the IO tasks (_write\_tasks\_per\_group_), which the default value set as 48. The real number of PETs that is used by the ATM component is 600 (648-48).
 
 To change the default PET layout **permanently** for a specific case:
 
