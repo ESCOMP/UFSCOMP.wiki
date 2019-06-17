@@ -1,8 +1,16 @@
 ## Overview
 
-In this milestone, the Community Mediator for Earth Prediction Systems ([CMEPS](https://github.com/ESCOMP/CMEPS)) is used to couple NOAA's [Unified Forecast System (UFS)](https://www.weather.gov/sti/stimodeling_nggps_implementation) Subseasonal-to-Seasonal model components: the Global Forecast System (GFS) using NOAA GFDL's Finite Volume Cubed Sphere (FV3) dynamical core ([FV3GFS](https://vlab.ncep.noaa.gov/web/fv3gfs)), the Modular Ocean Model ([MOM6](https://www.gfdl.noaa.gov/mom-ocean-model/)) and the Los Alamos sea ice model ([CICE](https://buildmedia.readthedocs.org/media/pdf/cice-consortium-cice/latest/cice-consortium-cice.pdf)). The Common Infrastructure for Modeling the Earth ([CIME](http://esmci.github.io/cime/)) community workflow software is used. This is not an official release of the UFS code.
+In this milestone, the Community Mediator for Earth Prediction Systems ([CMEPS](https://github.com/ESCOMP/CMEPS)) is used to couple the model components in NOAA's [Unified Forecast System (UFS)](https://www.weather.gov/sti/stimodeling_nggps_implementation) Subseasonal-to-Seasonal (S2S) application. The components included are the Global Forecast System (GFS) atmosphere, which includes NOAA GFDL's Finite Volume Cubed Sphere (FV3) dynamical core ([FV3GFS](https://vlab.ncep.noaa.gov/web/fv3gfs)), the Modular Ocean Model ([MOM6](https://www.gfdl.noaa.gov/mom-ocean-model/)) and the Los Alamos sea ice model ([CICE](https://buildmedia.readthedocs.org/media/pdf/cice-consortium-cice/latest/cice-consortium-cice.pdf)). The Common Infrastructure for Modeling the Earth ([CIME](http://esmci.github.io/cime/)) community workflow software is used. 
+
+This is not an official release of the UFS code.
 
 Changes relative to CMEPS 0.3 [are described here](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.4-Appendix---Changes-Relative-to-CMEPS-0.3).
+
+## Grids
+
+The atmospheric model is discretized on a _cubed sphere_ grid. This is based on a decomposition of the sphere into six identical regions, obtained by projecting the sides of a circumscribed cube onto a spherical surface. More information about the cubed sphere grid can be found in [here](https://www.gfdl.noaa.gov/fv3/fv3-grids/).
+
+The ocean and sea ice components are discretized on a _tripolar_ grid, which is curved to avoid a singularity at the North Pole (see section 6.2 [here](http://stream1.cmatc.cn/pub/comet/MarineMeteorologyOceans/ocean_models/comet/oceans/ocean_models/print.htm) for a visualization). Ocean and sea ice components use this grid because the poles are located in the land masses of northern Canada and northern Russia, in addition to one at the South Pole. In this case, there is no artificial land mass inserted at the geographic North Pole, which is something that usually is done for numerical reasons if a spherical coordinate grid is used in the Arctic.
 
 CMEPS and CIME were extended to support existing behaviors of the UFS Subseasonal-to-Seasonal system to reduce any differences between the systems. UFS uses a special sequential cold start run sequence to generate an initial set of surface fluxes. The system is then restarted with only the Mediator reading in the initial fluxes and the atmosphere, ocean, and ice components reading in their initial conditions. This behavior is reproduced using CMEPS. See the FAQ for [specific instructions](#how-do-i-generate-an-initial-set-of-fluxes-for-the-mediator) on how to generate an initial set of surface fluxes and restart only the Mediator.
 
@@ -91,13 +99,9 @@ $ ./case.submit
 
 ## FAQ
 
-### How do I change the model resolutions?
+### How do I change the model resolution?
 
 The only model resolution that is supported in this milestone is C384_t025 (atmosphere: C384 cubed sphere ~ 25 km, ocean/ice: 1/4 degree tripolar).
-
-The _cubed sphere_ grid is based on a decomposition of the sphere into six identical regions, obtained by projecting the sides of a circumscribed cube onto a spherical surface and it is mainly designed to be computationally efficient. More information about the cubed sphere grid can be found in [here](https://www.gfdl.noaa.gov/fv3/fv3-grids/).
-
-The _tripolar_ grid is used to avoid a singularity at the North Pole (see section 6.2 [here](http://stream1.cmatc.cn/pub/comet/MarineMeteorologyOceans/ocean_models/comet/oceans/ocean_models/print.htm) for a visualization). Ocean and sea ice components use this grid because the poles are located in the land masses of northern Canada and northern Russia, in addition to one at the South Pole. In this case, there is no artificial land mass inserted at the geographic North Pole, which is something that usually is done for numerical reasons if a spherical coordinate grid is used in the Arctic.
 
 ### How do I change the processor (PET) layout?
 
