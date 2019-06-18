@@ -26,7 +26,7 @@ The cold start sequence initializes all model components using only a few files.
 
 The cold start run sequence below shows an outer (slow) loop and an inner (fast) loop each associated with a coupling interval. Normally the inner loop is faster, but for this milestone both loops were set to the same coupling interval, 1800 seconds. In general, the outer loop coupling interval must be a multiple of the inner loop interval.
 
-An arrow ( ->) indicates that data is being transferred from one model component to another during that step. CMEPS is shown as MED, FV3GFS as ATM, CICE5 as ICE, and MOM6 as OCN. Where a component name (e.g. ATM) or a component name and specific phase appears in the run sequence (e.g. MED med_phases_prep_atm), that is where in the sequence the component method or phase is run.
+An arrow ( ->) indicates that data is being transferred from one component to another during that step. CMEPS is shown as MED, FV3GFS as ATM, CICE5 as ICE, and MOM6 as OCN. Where a component name (e.g. ATM) or a component name and specific phase appears in the run sequence (e.g. MED med_phases_prep_atm), that is where in the sequence the component method or phase is run.
 
 ```
 runSeq::                                
