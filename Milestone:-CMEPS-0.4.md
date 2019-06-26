@@ -171,6 +171,26 @@ $ ./xmlchange STOP_N=1
 $ ./case.submit
 ```
 
+## Limitations and Known Bugs
+
+The current limitations and known bugs are listed as follows,
+
+* The current version of CIME does not support _JULIAN_ calendar type and the default calendar is set to _NOLEAP_ by mediator. In addtion, there are inconcistencies among the model components and mediator in terms of calendar definitions and this might by observed by checking [NetCDF](https://www.unidata.ucar.edu/software/netcdf/) time attibutes of the model outputs. In the future release of CMEPS modeling system, _JULIAN_ calendar will be set as default by ensuring the consistency of calendar type among the model components and mediator.
+
+* The namelist options of ESMF config file with uppercase characters are not handled properly by CIME system and _xmlchange_ can not change the value of those prticular options. This will be fixed in future relase of the CMESP modeling system.
+
+* The modeling system uses same versions of model components from CMEPS 0.3. The specified tag with the explaination can be seen as follows,
+
+  * **FV3GFS interface**: cmeps\_v0.4.1 tag (namelist parameters ENS_SPS and etc.)
+fv3gfs / cmeps_v0.4
+mom interface / cmeps_v0.4
+mom / cmeps_v0.3
+cice / cmeps_v0.3.1 - includes mods to work with mediator 0.4 (Mariana's shared code mods)
+cmeps / cmeps_v0.4.1 - back to flux_convergence=0 and flux_max_iteration=2
+
+
+
+
 ## FAQ
 
 ### Can I change the model resolution?
