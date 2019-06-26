@@ -103,7 +103,6 @@ Add following line to _user\_nl\_cice_
 ice_ic = "$ENV{UGCSINPUTPATH}/cice5_model.res_2012010100.nc"
 ```
 
-
 **6.** Build and run model for 1-hour
 
 ```
@@ -117,7 +116,7 @@ $ ./case.submit
 |:-:|
 | <img src="images/cmeps_v0.4/screen_shot_case_I_a.png"> |
 
-**7.** Then, the 5-days warm start run can be submitted with following command.
+**8.** Then, the 5-days warm start run can be submitted with following command.
 
 ```
 $ ./xmlchange MEDIATOR_READ_RESTART=TRUE
@@ -130,76 +129,32 @@ $ ./case.submit
 
 As a part of the use case, the wind stress components (taux and tauy) calculated by FV3GFS atmosphere model is decreased %50 by modifying a specific source file in the atmosphere model "cap". 
 
+###Steps to run the model
 
-
-cp ../../../components/fv3/FV3GFS/atmos_model.F90 SourceMods/src.fv3gfs/.
-
-
+**1.** Create a new case
 
 ```
+$ cd /path/to/UFSCOMP/cime/scripts
+$ ./create_newcase --compset UFS_S2S --res C384_t025 --case ufs.s2s.c384_t025.tau_50 --driver nuopc --run-unsupported
+```
+
+**2.** Goto case directory and copy FV3GFS source file to the SourceMods directory
+
+```
+$ cd ufs.s2s.c384_t025.tau_50
+$ cp ../../../components/fv3/FV3GFS/atmos_model.F90 SourceMods/src.fv3gfs/.
+```
+
+**3.** Edit _atmos\_model.F90_ file under _SourceMods/src.fv3gfs_ directory and modify wind stress components (u and v) as it shown below (**Note:** the line with + shows extra code and ! shows modifications)
+
+   
+**diff command output:**
+
+```diff
 *** ../../../components/fv3/FV3GFS/atmos_model.F90	2019-06-26 10:40:27.000000000 -0500
 --- SourceMods/src.fv3gfs/atmos_model.F90	2019-06-26 16:16:46.000000000 -0500
 ***************
-*** 1148,1154 ****
-  ! </IN>
-  !
-  ! <IN NAME="timestep" TYPE="integer">
-! !   An integer to indicate which timestep this routine is being called for.
-  ! </IN>
-  !
-  subroutine atmos_data_type_chksum(id, timestep, atm)
---- 1148,1154 ----
-  ! </IN>
-  !
-  ! <IN NAME="timestep" TYPE="integer">
-! !  atmos_model.F90 An integer to indicate which timestep this routine is being called for.
-  ! </IN>
-  !
-  subroutine atmos_data_type_chksum(id, timestep, atm)
-***************
-*** 1244,1250 ****
-  ! gfs physics runs with r8
-  !          else
-  !            call ESMF_FieldGet(importFields(n),farrayPtr=datar42d,localDE=0,
-! !            rc=rc)
-  !            datar8=datar42d
-            endif
-          endif
---- 1244,1250 ----
-  ! gfs physics runs with r8
-  !          else
-  !            call ESMF_FieldGet(importFields(n),farrayPtr=datar42d,localDE=0,
-! !            rc=rcatmos_model.F90)
-  !            datar8=datar42d
-            endif
-          endif
-***************
-*** 1502,1508 ****
-      !--- local variables
-      integer            :: j, i, ix, nb, isc, iec, jsc, jec, idx
-      real(IPD_kind_phys)    :: rtime
-! !
-      if (mpp_pe() == mpp_root_pe()) print *,'enter setup_exportdata'
-  
-      isc = IPD_control%isc
---- 1502,1508 ----
-      !--- local variables
-      integer            :: j, i, ix, nb, isc, iec, jsc, jec, idx
-      real(IPD_kind_phys)    :: rtime
-! !atmos_model.F90
-      if (mpp_pe() == mpp_root_pe()) print *,'enter setup_exportdata'
-  
-      isc = IPD_control%isc
-***************
 *** 1527,1533 ****
-          do i=isc,iec
-            nb = Atm_block%blkno(i,j)
-            ix = Atm_block%ixp(i,j)
-!           exportData(i,j,idx) = IPD_Data(nb)%coupling%dusfc_cpl(ix) * rtime
-          enddo
-        enddo
-      endif
---- 1527,1533 ----
           do i=isc,iec
             nb = Atm_block%blkno(i,j)
             ix = Atm_block%ixp(i,j)
@@ -212,15 +167,43 @@ cp ../../../components/fv3/FV3GFS/atmos_model.F90 SourceMods/src.fv3gfs/.
           do i=isc,iec
             nb = Atm_block%blkno(i,j)
             ix = Atm_block%ixp(i,j)
-!           exportData(i,j,idx) = IPD_Data(nb)%coupling%dvsfc_cpl(ix) * rtime
-          enddo
-        enddo
-      endif
---- 1539,1545 ----
-          do i=isc,iec
-            nb = Atm_block%blkno(i,j)
-            ix = Atm_block%ixp(i,j)
 !           exportData(i,j,idx) = IPD_Data(nb)%coupling%dvsfc_cpl(ix) * rtime * 0.5_IPD_kind_phys
           enddo
         enddo
-      endif```
+      endif
+```
+
+**4.** Change model parameters to make 1-hour cold start run
+
+```
+$ ./xmlchange DOUT_S=FALSE
+$ ./xmlchange STOP_N=1
+$ ./xmlchange STOP_OPTION=nhours
+$ ./xmlchange RUN_REFDATE=2012-01-01
+$ ./xmlchange RUN_STARTDATE=2012-01-01
+$ ./xmlchange JOB_WALLCLOCK_TIME=00:30:00
+```
+
+**5.** Change ice model initial condition
+
+Add following line to _user\_nl\_cice_
+
+```
+ice_ic = "$ENV{UGCSINPUTPATH}/cice5_model.res_2012010100.nc"
+```
+
+**6.** Build and run model for 1-hour
+
+```
+$ ./case.build
+$ ./case.submit
+```
+
+**7.** Then, the 5-days warm start run can be submitted with following command.
+
+```
+$ ./xmlchange MEDIATOR_READ_RESTART=TRUE
+$ ./xmlchange STOP_OPTION=ndays
+$ ./xmlchange STOP_N=5
+$ ./case.submit
+```
