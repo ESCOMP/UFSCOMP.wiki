@@ -93,6 +93,7 @@ $ ./xmlchange STOP_OPTION=nhours
 $ ./xmlchange RUN_REFDATE=2012-01-01
 $ ./xmlchange RUN_STARTDATE=2012-01-01
 $ ./xmlchange JOB_WALLCLOCK_TIME=00:30:00
+$ ./xmlchange USER_REQUESTED_WALLTIME=00:30:00
 ```
 
 **5.** Change ice model initial condition
@@ -122,6 +123,8 @@ $ ./case.submit
 $ ./xmlchange MEDIATOR_READ_RESTART=TRUE
 $ ./xmlchange STOP_OPTION=ndays
 $ ./xmlchange STOP_N=5
+$ ./xmlchange JOB_WALLCLOCK_TIME=03:00:00
+$ ./xmlchange USER_REQUESTED_WALLTIME=03:00:00
 $ ./case.submit
 ```
 
@@ -182,6 +185,7 @@ $ ./xmlchange STOP_OPTION=nhours
 $ ./xmlchange RUN_REFDATE=2012-01-01
 $ ./xmlchange RUN_STARTDATE=2012-01-01
 $ ./xmlchange JOB_WALLCLOCK_TIME=00:30:00
+$ ./xmlchange USER_REQUESTED_WALLTIME=00:30:00
 ```
 
 **5.** Change ice model initial condition
@@ -205,5 +209,7 @@ $ ./case.submit
 $ ./xmlchange MEDIATOR_READ_RESTART=TRUE
 $ ./xmlchange STOP_OPTION=ndays
 $ ./xmlchange STOP_N=5
+$ ./xmlchange JOB_WALLCLOCK_TIME=03:00:00
+$ ./xmlchange USER_REQUESTED_WALLTIME=03:00:00
 $ ./case.submit
 ```

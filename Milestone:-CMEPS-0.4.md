@@ -90,15 +90,31 @@ The warm start sequence, shown below, is for the main time integration loop. It 
 
 ## Limitations and Known Bugs
 
-The NEMS (NOAA Environmental Modeling System) Mediator is not currently fully conservative when remapping surface fluxes between model grids: a special nearest neighbor fill is used along the coastline to ensure physically realistic values are available in cells where masking mismatches would otherwise leave unmapped values.  Although CMEPS has a conservative option and support for fractional surface types, the NEMS nearest neighbor fills were implemented in CMEPS so that the two Mediators would have similar behavior. In a future release, the fully conservative option will be enabled.
+* The NEMS (NOAA Environmental Modeling System) Mediator is not currently fully conservative when remapping surface fluxes between model grids: a special nearest neighbor fill is used along the coastline to ensure physically realistic values are available in cells where masking mismatches would otherwise leave unmapped values.  Although CMEPS has a conservative option and support for fractional surface types, the NEMS nearest neighbor fills were implemented in CMEPS so that the two Mediators would have similar behavior. In a future release, the fully conservative option will be enabled.
+
+* The current version of CIME case control system does not support _JULIAN_ calendar type and the default calendar is set to _NOLEAP_ for this milestone. In addtion, there are inconcistencies among the model components and mediator in terms of calendar type and this might by observed by checking [NetCDF](https://www.unidata.ucar.edu/software/netcdf/) time attibutes of the model outputs. In the future release of CMEPS modeling system, _JULIAN_ calendar will be set as default by ensuring the consistency of calendar type among the model components and mediator.
+
+* The namelist options of ESMF config file with uppercase characters are not handled properly by the current version of the CIME case control system and _xmlchange_ can not change the value of those prticular namelist options. This will be fixed in future relase of the CMESP modeling system.
+
+* The modeling system uses same versions of model components from CMEPS 0.3 but updated mediator. The specified tags for the components with the explaination can be seen as follows,
+
+  * **CMEPS**: cmeps\_v0.4.1 (new version of mediator but to create numerically stable modeling system and to be consistent with 0.3 release, _flux\_convergence=0_ and _flux\_max_iteration=2_ are used)
+  * **CIME**: cmeps_v0.4.2 (includes fix for Theia Slurum transition)
+  * **FV3GFS CIME interface**: cmeps\_v0.4.2 tag (FV3GFS namelist options are compared and the differencies are fixed such as ENS_SPS)
+  * **FV3GFS**: cmeps\_v0.3
+  * **MOM CIME interface**: cmeps_v0.4
+  * **MOM**: cmeps\_v0.3
+  * **CICE**: cmeps\_v0.3.1 (just includes modifications to work with newer version of mediator 0.4)
 
 ## Supported Platforms
+
 * Cheyenne/NCAR
 * Stampede2/XSEDE
+* Theia/NOAA
 
 ## Validation
 
-**Need to fill in here**
+**Used software environment**: intel/19.0.2, mpt/2.19, netcdf-mpi/4.6.1, pnetcdf/1.11.0, optimized version of ESMF 8.0.0 Beta Snapshot 38 (compiled with intel/19.0.2 and mpt/2.19).
 
 ## Download, Build and Run
 
@@ -111,12 +127,12 @@ Currently, the UFSCOMP, [CMEPS](https://github.com/ESCOMP/CMEPS.git), [CIME](htt
 $ git clone https://github.com/ESCOMP/UFSCOMP.git
 $ cd UFSCOMP
 # To checkout the tag for this milestone (not yet available):
-$ git checkout cmeps_v0.4
-# To checkout the development branches (with continued commits):
-$ git checkout app_fv3gfs-cmeps
+$ git checkout cmeps_v0.4.1
+
 
 # Check out all model components and CIME
 # Note that there is no need to use separate Externals.cfg file for Stampede2 and Theia anymore
+# The manage externals asks username and password four times just for FV3GFS private repository 
 $ ./manage_externals/checkout_externals
 
 # Go to CIME scripts directory
@@ -139,6 +155,7 @@ $ ./case.setup
 $ ./xmlchange RUN_REFDATE=2012-01-01
 $ ./xmlchange RUN_STARTDATE=2012-01-01
 $ ./xmlchange JOB_WALLCLOCK_TIME=00:30:00 # wall-clock time limit for job scheduler (optional)
+$ ./xmlchange USER_REQUESTED_WALLTIME=00:30:00 # to be consistent with JOB_WALLCLOCK_TIME
 
 # Turn off short term archiving
 $ ./xmlchange DOUT_S=FALSE
@@ -170,26 +187,6 @@ $ ./xmlchange STOP_OPTION=ndays
 $ ./xmlchange STOP_N=1
 $ ./case.submit
 ```
-
-## Limitations and Known Bugs
-
-The current limitations and known bugs are listed as follows,
-
-* The current version of CIME does not support _JULIAN_ calendar type and the default calendar is set to _NOLEAP_ by mediator. In addtion, there are inconcistencies among the model components and mediator in terms of calendar definitions and this might by observed by checking [NetCDF](https://www.unidata.ucar.edu/software/netcdf/) time attibutes of the model outputs. In the future release of CMEPS modeling system, _JULIAN_ calendar will be set as default by ensuring the consistency of calendar type among the model components and mediator.
-
-* The namelist options of ESMF config file with uppercase characters are not handled properly by CIME system and _xmlchange_ can not change the value of those prticular options. This will be fixed in future relase of the CMESP modeling system.
-
-* The modeling system uses same versions of model components from CMEPS 0.3. The specified tag with the explaination can be seen as follows,
-
-  * **FV3GFS interface**: cmeps\_v0.4.1 tag (namelist parameters ENS_SPS and etc.)
-fv3gfs / cmeps_v0.4
-mom interface / cmeps_v0.4
-mom / cmeps_v0.3
-cice / cmeps_v0.3.1 - includes mods to work with mediator 0.4 (Mariana's shared code mods)
-cmeps / cmeps_v0.4.1 - back to flux_convergence=0 and flux_max_iteration=2
-
-
-
 
 ## FAQ
 
@@ -244,7 +241,7 @@ $ cd /path/to/UFSCOMP/cime/scripts/ufs.s2s.c384_t025
 layout = 6 12
 ```
 
-This will set _layout(1)_ to 6 and _layout(2)_ to 12 and the total number of PETs used by the FV3 model will be 6x12*6 = 432 (except PETs used by IO).
+This will set _layout(1)_ to 6 and _layout(2)_ to 12 and the total number of PETs used by the FV3GFS model will be 6x12*6 = 432 (except PETs used by IO).
 
 Also note that if the layout namelist option is not provided by the user using _user\_nl\_fv3gfs_, then the CIME case control system will automatically calculate appropriate layout options by considering the total number of PETs assigned to ATM component and to the IO tasks (_write\_tasks\_per\_group*write\_groups_). In this case, the CIME case control system will define the layout option to have as close to a square two-dimensional decomposition as possible.
 
@@ -280,6 +277,7 @@ Alternatively, the _xmlchange_ command is also used to change wallclock time and
 ```
 # the collowing command sets job time to 20 minutes
 $ ./xmlchange JOB_WALLCLOCK_TIME=00:20:00
+$ ./xmlchange USER_REQUESTED_WALLTIME=00:20:00
 
 # the following command changes the queue from regular to premium on NCAR's Cheyenne system
 $ ./xmlchange JOB_QUEUE=premium
