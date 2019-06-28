@@ -92,11 +92,11 @@ The warm start sequence, shown below, is for the main time integration loop. It 
 
 * The NEMS (NOAA Environmental Modeling System) Mediator is not currently fully conservative when remapping surface fluxes between model grids: a special nearest neighbor fill is used along the coastline to ensure physically realistic values are available in cells where masking mismatches would otherwise leave unmapped values. Although CMEPS has a conservative option and support for fractional surface types, the NEMS nearest neighbor fills were implemented in CMEPS so that the two Mediators would have similar behavior. In a future release, the fully conservative option will be enabled.
 
-* The current version of CIME case control system does not support _JULIAN_ calendar type and the default calendar is set to _NOLEAP_ for this milestone. In addition, there are inconsistencies among the model components and mediator in terms of calendar type and this might by observed by checking [NetCDF](https://www.unidata.ucar.edu/software/netcdf/) time attributes of the model outputs. In the future release of CMEPS modeling system, _JULIAN_ calendar will be set as default by ensuring the consistency of calendar type among the model components and mediator.
+* The current version of CIME case control system does not support the _JULIAN_ calendar type and the default calendar is set to _NOLEAP_ for this milestone. In addition, there are inconsistencies among the model components and mediator in terms of the calendar type and this might by observed by checking the [NetCDF](https://www.unidata.ucar.edu/software/netcdf/) time attributes of the model outputs. In a future release of the CMEPS modeling system, the _JULIAN_ calendar will be set as the default by ensuring the consistency of calendar type among the model components and mediator.
 
-* The namelist options of ESMF config file with uppercase characters are not handled properly by the current version of the CIME case control system and _xmlchange_ can not change the value of those particular namelist options. This will be fixed in future release of the CMESP modeling system.
+* The namelist options in ESMF config files with uppercase characters are not handled properly by the current version of the CIME case control system and _xmlchange_ can not change the value of those particular namelist options. This will be fixed in future release of the CMEPS modeling system.
 
-* The modeling system uses same versions of model components from CMEPS 0.3 but updated mediator. The specified tags for the components with the explanation can be seen as follows, 
+* The modeling system uses the same versions of model components from CMEPS 0.3, but with updated mediator code. The specified tags for the components are as follows: 
 
    * **UFSCOMP**: cmeps\_v0.4.1
    
