@@ -211,3 +211,124 @@ $ ./xmlchange JOB_WALLCLOCK_TIME=03:00:00
 $ ./xmlchange USER_REQUESTED_WALLTIME=03:00:00
 $ ./case.submit
 ```
+
+###Post-processing and Analyzing Results 
+
+This section aims to introduce a set of tools to analize model results and see the difference between reference (REF; without any modification in the code) and modified (TAU_50; wind-stress provided by atmospheric model is reduced %50) simulations. 
+
+As a result of the modified wind-stress and two-way non-linear interaction among the model components, the result of the modeling system changes. The direct effect of the reduced wind-stress can be easily seen in the results of the ocean model component especially for [eastern boundary upwelling](http://www.clivar.org/sites/default/files/EBUS-Prospectus.jpg) regions, that is affected by [boundary currents](https://oceanservice.noaa.gov/education/tutorial_currents/04currents3.html).
+
+**Analysis 1:** 
+
+The first analysis is to check the wind stress sent to the ocean model component to ensure the modification of the source code explained above is working. For this purpose, NCAR Command Language ([NCL](https://www.ncl.ucar.edu)) can be used. The simple NCL scripts that could be used to create spatial difference plots can be downloaded from **[here](files/cmeps_v0.4/plot_2d_ocean.ncl)**. 
+
+
+The script needs to be slightly modified to create spatial distribution of x-component of wind-stress (_taux_). In this case, it is required to edit _parameter_ section of the script (_plot\_2d\_ocean.ncl_) first as following,
+
+```
+...
+  date1 = 2012010500 ; the date to create plot
+  variable = "taux" ; variable that is used to create plot (options: SST, speed, mld, taux, tauy)
+  basedir = "/scratch/01118/tg803972" ; scratch folder that stores the run
+...  
+```
+
+The date indicates the date to create plot. In this example, _2012010500_ (end of the 5-days simulation) is selected for **_date1_** parameter but it could be changed to analyze other dates. _taux_ is selected as a **_variable_** to create plot but it is also possible select _tauy_ as a y-component of the wind-stress. Lastly, **_basedir_** need to be changed to point **_SCRATCH_** directory that stores the simulation results. **This directory will be different and needs to be changed in your case.** Note that NCL script automatically selects the correct file based on the selected option in the _parameter_ section.
+
+Then, case names need to be changed in the _dataset_ section. The default script uses _ufs.s2s.c384_t025.jan.jun26.ref_ as a nem for REF and _ufs.s2s.c384_t025.jan.jun26.tau\_50_ for TAU_50 simulations but these might be changed to case names used in the simulations.   
+
+```
+...
+  dsets = (/ (/ "CMEPS-REF   ", basedir+"/ufs.s2s.c384_t025.jan.jun26.ref/run"   , key /), \
+             (/ "CMEPS-TAU_50", basedir+"/ufs.s2s.c384_t025.jan.jun26.tau_50/run", key /) /)
+...             
+```
+
+After these modifications, the NCL script can be run using following commands,
+
+```
+# Load NCL module 
+# On Cheyenne: 
+???
+# On Stampede2:
+module load ncl_ncarg/6.3.0
+
+# Run the script
+ncl plot_2d_ocean.ncl
+```
+
+and it will produce a pdf file (_plot\_2d\_ocean\_taux.pdf_) with the output as shown in Fig. 2a.
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.4/test_case_2_plot_2d_ocean_taux.png"> |
+| *Figure 2a: Map of x-component of wind-stress (_taux_) and the difference for July 2012 initial condition on 2012-01-05.* |
+
+**Analysis 2:** 
+
+Using same NCL file, it is also possible to compare SST fields from two simulations. To do that, just change variable name from _taux_ to _SST_ in the script and run again. This will create following output (Fig. 2b).
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.4/test_case_2_plot_2d_ocean_sst.png"> |
+| *Figure 2b: Map of sea surface temperature (_SST_) and the difference for July 2012 initial condition on 2012-01-05.* |
+
+As it can be seen from the figure, the SST is increased as a result of decreased wind-stress and reduced heat loss from the ocean surface (especially latent heat or evaporation component). It is also note that, the change on SST field is not uniform in all the region and it is more apparent in the eastern boundary upwelling regions and southern hemisphere. 
+
+**Analysis 3:**
+
+The provided NCL script allows to create plots for different time snapshots and variables (Sea Surface Temperature [_SST_], Speed of Ocean Surface Current [_speed_], Mixed Layer Depth [_mld_] and Wind-Stress components [_taux_, _tauy_]). Please, modify the NCL script to look at different time and variable to see the effect of the reduced wind stress.
+
+A simple alternative way to look at the difference is to use the combination of [netCDF Operators (NCO)](http://nco.sourceforge.net) and [Ncview](http://meteora.ucsd.edu/~pierce/ncview_home_page.html). To use those tools, following modules need to be loaded.
+
+```
+# On Cheyenne: 
+???
+# On Stampede2:
+module load nco/4.6.9
+module load hdf5 udunits ncview/2.1.7
+```
+
+Then, NCO (ncdiff command) can be used to calculate difference between two different NetCDF file.
+
+```
+ncdiff /scratch/01118/tg803972/ufs.s2s.c384_t025.jan.jun26.tau_50/run/ufs.s2s.c384_t025.jan.jun26.tau_50.mom6.sfc._2012_01_04_75600.nc /scratch/01118/tg803972/ufs.s2s.c384_t025.jan.jun26.ref/run/ufs.s2s.c384_t025.jan.jun26.ref.mom6.sfc._2012_01_04_75600.nc diff.nc
+```
+
+and the result file (_diff.nc_) can be visualized by ncview 
+
+```
+# Do not forget to use -X option when you login using ssh to forward X-window
+ncview diff.nc
+```
+
+if you get error like following when you run ncview command just log out and log in again,
+
+```
+Copyright (C) 1993 through 2015, David W. Pierce
+Ncview comes with ABSOLUTELY NO WARRANTY; for details type `ncview -w'.
+This is free software licensed under the Gnu General Public License version 3; type `ncview -c' for redistribution details.
+
+Note: could not open file /home1/01118/tg803972/.ncviewrc for reading
+Error: Can't open display: localhost:58.0
+```
+
+a simple output of ncview command can be seen as following,
+
+| Screenshot of ncview |
+|:-:|
+| <img src="images/cmeps_v0.4/screen_shot_tutorial_2_a.png"> |
+
+
+This alternative method can be applied to other pair of NetCDF files to look at different datasets and variables.
+
+ 
+
+
+
+
+    
+
+
+
+
