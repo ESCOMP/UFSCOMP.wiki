@@ -12,7 +12,7 @@ Changes relative to CMEPS 0.3 [are described here](https://github.com/ESCOMP/UFS
 
 The FV3GFS atmosphere is discretized on a _cubed sphere_ grid. This grid is based on a decomposition of the sphere into six identical regions, obtained by projecting the sides of a circumscribed cube onto a spherical surface. [See more information about the cubed sphere grid here](https://www.gfdl.noaa.gov/fv3/fv3-grids/). The cubed sphere grid resolution for this milestone is C384.
 
-The MOM6 ocean and CICE5 sea ice components are discretized on a _tripolar_ grid. This type of grid avoids a singularity at the North Pole by relocating poles to the land masses of northern Canada and northern Russia, in addition to one at the South Pole. [See more information about tripolar grids here](https://data1.gfdl.noaa.gov/CM2.X/oceangrid.html). The tripolar grid resolution for this milestone is 1/4 degree.
+The MOM6 ocean and CICE5 sea ice components are discretized on a _tripolar_ grid. This type of grid avoids a singularity at the North Pole by relocating poles to the land masses of northern Canada and northern Russia, in addition to one at the South Pole. [See more information about _tripolar_ grids here](https://data1.gfdl.noaa.gov/CM2.X/oceangrid.html). The _tripolar_ grid resolution for this milestone is 1/4 degree.
 
 ## Run Sequences
 
@@ -26,7 +26,7 @@ The cold start sequence initializes all model components using only a few files.
 
 The cold start run sequence below shows an outer (slow) loop and an inner (fast) loop each associated with a coupling interval. Normally the inner loop is faster, but for this milestone both loops were set to the same coupling interval, 1800 seconds. In general, the outer loop coupling interval must be a multiple of the inner loop interval.
 
-An arrow ( ->) indicates that data is being transferred from one component to another during that step. CMEPS is shown as MED, FV3GFS as ATM, CICE5 as ICE, and MOM6 as OCN. Where a component name (e.g. ATM) or a component name and specific phase appears in the run sequence (e.g. MED med_phases_prep_atm), that is where in the sequence the component method or phase is run.
+An arrow ( ->) indicates that data is being transferred from one component to another during that step. CMEPS is shown as MED, FV3GFS as ATM, CICE5 as ICE, and MOM6 as OCN. Where a component name (e.g. ATM) or a component name and specific phase appears in the run sequence (e.g., MED med_phases_prep_atm), that is where in the sequence the component method or phase is run.
 
 ```
 runSeq::                                
@@ -90,21 +90,23 @@ The warm start sequence, shown below, is for the main time integration loop. It 
 
 ## Limitations and Known Bugs
 
-* The NEMS (NOAA Environmental Modeling System) Mediator is not currently fully conservative when remapping surface fluxes between model grids: a special nearest neighbor fill is used along the coastline to ensure physically realistic values are available in cells where masking mismatches would otherwise leave unmapped values.  Although CMEPS has a conservative option and support for fractional surface types, the NEMS nearest neighbor fills were implemented in CMEPS so that the two Mediators would have similar behavior. In a future release, the fully conservative option will be enabled.
+* The NEMS (NOAA Environmental Modeling System) Mediator is not currently fully conservative when remapping surface fluxes between model grids: a special nearest neighbor fill is used along the coastline to ensure physically realistic values are available in cells where masking mismatches would otherwise leave unmapped values. Although CMEPS has a conservative option and support for fractional surface types, the NEMS nearest neighbor fills were implemented in CMEPS so that the two Mediators would have similar behavior. In a future release, the fully conservative option will be enabled.
 
-* The current version of CIME case control system does not support _JULIAN_ calendar type and the default calendar is set to _NOLEAP_ for this milestone. In addtion, there are inconcistencies among the model components and mediator in terms of calendar type and this might by observed by checking [NetCDF](https://www.unidata.ucar.edu/software/netcdf/) time attibutes of the model outputs. In the future release of CMEPS modeling system, _JULIAN_ calendar will be set as default by ensuring the consistency of calendar type among the model components and mediator.
+* The current version of CIME case control system does not support _JULIAN_ calendar type and the default calendar is set to _NOLEAP_ for this milestone. In addition, there are inconsistencies among the model components and mediator in terms of calendar type and this might by observed by checking [NetCDF](https://www.unidata.ucar.edu/software/netcdf/) time attributes of the model outputs. In the future release of CMEPS modeling system, _JULIAN_ calendar will be set as default by ensuring the consistency of calendar type among the model components and mediator.
 
-* The namelist options of ESMF config file with uppercase characters are not handled properly by the current version of the CIME case control system and _xmlchange_ can not change the value of those prticular namelist options. This will be fixed in future relase of the CMESP modeling system.
+* The namelist options of ESMF config file with uppercase characters are not handled properly by the current version of the CIME case control system and _xmlchange_ can not change the value of those particular namelist options. This will be fixed in future release of the CMESP modeling system.
 
-* The modeling system uses same versions of model components from CMEPS 0.3 but updated mediator. The specified tags for the components with the explaination can be seen as follows,
+* The modeling system uses same versions of model components from CMEPS 0.3 but updated mediator. The specified tags for the components with the explanation can be seen as follows, 
 
-  * **CMEPS**: cmeps\_v0.4.1 (new version of mediator but to create numerically stable modeling system and to be consistent with 0.3 release, _flux\_convergence=0_ and _flux\_max_iteration=2_ are used)
-  * **CIME**: cmeps_v0.4.2 (includes fix for Theia Slurum transition)
-  * **FV3GFS CIME interface**: cmeps\_v0.4.2 tag (FV3GFS namelist options are compared and the differencies are fixed such as ENS_SPS)
-  * **FV3GFS**: cmeps\_v0.3
-  * **MOM CIME interface**: cmeps_v0.4
-  * **MOM**: cmeps\_v0.3
-  * **CICE**: cmeps\_v0.3.1 (just includes modifications to work with newer version of mediator 0.4)
+   * **UFSCOMP**: cmeps\_v0.4.1
+   
+     * **CMEPS**: cmeps\_v0.4.1 (new version of mediator but to create numerically stable modeling system and to be consistent with 0.3 release, _flux\_convergence=0_ and _flux\_max\_iteration=2_ are used)
+     * **CIME**: cmeps_v0.4.2 (includes fix for Theia Slurum transition)
+     * **FV3GFS CIME interface**: cmeps\_v0.4.2 tag (FV3GFS namelist options are compared and the differencies are fixed such as ENS_SPS)
+     * **FV3GFS**: cmeps\_v0.3
+     * **MOM CIME interface**: cmeps_v0.4
+     * **MOM**: cmeps\_v0.3
+     * **CICE**: cmeps\_v0.3.1 (just includes modifications to work with newer version of mediator 0.4)
 
 ## Supported Platforms
 
@@ -122,19 +124,27 @@ Currently, the UFSCOMP, [CMEPS](https://github.com/ESCOMP/CMEPS.git), [CIME](htt
 
 **To download, run and build:**
 
+To clone UFSCOMP umbrella repository and checkout its components,
+
 ```
-# Clone UFSCOMP umbrella repository
 $ git clone https://github.com/ESCOMP/UFSCOMP.git
 $ cd UFSCOMP
 # To checkout the tag for this milestone (not yet available):
 $ git checkout cmeps_v0.4.1
 
-
 # Check out all model components and CIME
 # Note that there is no need to use separate Externals.cfg file for Stampede2 and Theia anymore
-# The manage externals asks username and password four times just for FV3GFS private repository 
+# Also, note that the manage externals asks username and password four times just for FV3GFS repository because it queries information from the private repository
 $ ./manage_externals/checkout_externals
+```
 
+| Screenshot for checking out code and the UFSCOMP directory structure |
+|:-:|
+| <img src="images/cmeps_v0.4/screen_shot_download_build_run_a.png"> | 
+
+To create new case,
+
+```
 # Go to CIME scripts directory
 $ cd cime/scripts
 
@@ -146,8 +156,15 @@ $ setenv PROJECT [PROJECT ID]
 
 # Create UFS S2S case using the name "ufs.s2s.c384_t025" (the user can choose any name)
 $ ./create_newcase --compset UFS_S2S --res C384_t025 --case ufs.s2s.c384_t025 --driver nuopc --run-unsupported
+```
 
-# Setup
+| Screenshot for creating new case |
+|:-:|
+| <img src="images/cmeps_v0.4/screen_shot_download_build_run_b.png"> |
+
+To setup case, change its configuration (e.g. start time, wall clock limit for schedular, simulation time) and build,
+
+```
 $ cd ufs.s2s.c384_t025  # this is your "case root" directory selected above, and can be whatever name you choose
 $ ./case.setup
 
@@ -167,8 +184,17 @@ $ ./xmlchange STOP_N=1
 # To use correct initial condition for CICE, edit user_nl_cice and add following line
 # ice_ic = "$ENV{UGCSINPUTPATH}/cice5_model.res_2012010100.nc"
 
-# Build and Submit case
+# Build case
 $ ./case.build # on Cheyenne $ qcmd -- ./case.build
+```
+
+| Screenshot for successful build | 
+|:-:|
+| <img src="images/cmeps_v0.4/screen_shot_download_build_run_c.png"> |
+
+To submit 1-hour cold start run,
+
+```
 $ ./case.submit
 
 # Output appears in the case run directory:
@@ -180,8 +206,16 @@ $ cd $SCRATCH/ufs.s2s.c384_t025
 
 # On Theia:
 $ cd /scratch4/NCEPDEV/nems/noscrub/<user>/cimecases/ufs.s2s.c384_t025
+```
 
-# Then model can be restarted using restart file generated by 1-hour simulation
+| Screenshot for directory structure of after 1-hour successful run | 
+|:-:|
+| <img src="images/cmeps_v0.4/screen_shot_download_build_run_d.png"> |
+
+
+Then, model can be restarted using restart file generated by 1-hour simulation,
+
+```
 $ ./xmlchange MEDIATOR_READ_RESTART=TRUE
 $ ./xmlchange STOP_OPTION=ndays
 $ ./xmlchange STOP_N=1
@@ -192,7 +226,7 @@ $ ./case.submit
 
 ### Can I change the model resolution?
 
-Not for this milestone. The only model resolution that is supported in this milestone is C384_t025 (atmosphere: C384 cubed sphere ~ 25 km, ocean/ice: 1/4 degree tripolar).
+Not for this milestone. The only model resolution that is supported in this milestone is C384_t025 (atmosphere: C384 cubed sphere ~ 25 km, ocean/ice: 1/4 degree _tripolar_).
 
 ### How do I change the processor layout?
 
@@ -275,7 +309,7 @@ $ ./create_newcase --compset UFS_S2S --res C384_t025 --case ufs.s2s.c384_t025.tw
 Alternatively, the _xmlchange_ command is also used to change wallclock time and job submission queue for an existing case:
 
 ```
-# the collowing command sets job time to 20 minutes
+# the following command sets job time to 20 minutes
 $ ./xmlchange JOB_WALLCLOCK_TIME=00:20:00
 $ ./xmlchange USER_REQUESTED_WALLTIME=00:20:00
 
@@ -285,7 +319,14 @@ $ ./xmlchange JOB_QUEUE=premium
 
 ### How do I restart the coupled system?
 
-The coupled system should be run for at least 1 hour (or more precisely two slow coupling time steps) forecast period before restarting (cold run sequence). To restart the model, re-submit a case after the previous run by setting **CONTINUE_RUN** XML option to **TRUE** using xmlchange.
+The current version of the coupled system includes two different restart option to support different variety of applications:
+
+* **Option 1:** Restarting all components including Mediator (_CONTINUE\_RUN_)
+* **Option 2:** Restarting only Mediator component (_MEDIATOR\_READ\_RESTART_)
+
+**Option 1:**
+
+In this case, the coupled system should be run for at least 1 hour (or more precisely two slow coupling time steps) forecast period before restarting (cold run sequence). To restart the model, re-submit a case after the previous run by setting **CONTINUE_RUN** XML option to **TRUE** using xmlchange.
 
 ```
 $ cd /path/to/UFSCOMP/cime/scripts/ufs.s2s.c384_t025  # back to your case root
@@ -297,24 +338,9 @@ $ ./case.submit
 
 In this case, the modeling system will use the warm start run sequence which allows concurrency.
 
-### How do I generate an initial set of surface fluxes for the Mediator?
+**Option 2:**
 
-To run the system concurrently, an initial set of surface fluxes must be available to the Mediator. This capability was implemented to match the existing protocol used in the UFS. The basic procedure is to (1) run a cold start run sequence for one hour so the Mediator can write out a restart file, and then (2) run the system again with the Mediator set to read this restart file (containing surfaces fluxes for the first timestep) while the other components read in their original initial conditions.  The detailed steps are as follows:
-
-**1.** Run the model for 1 hour to produce a Mediator restart file.
-
-```
-$ ./create_newcase --compset UFS_S2S --res C384_t025 --case ufs.s2s.c384_t025.20120101 --driver nuopc --run-unsupported
-$ cd ufs.s2s.c384_t025.20120101
-$ ./case.setup
-$ ./case.build
-$ ./xmlchange DOUT_S=FALSE # no follow-up job submission for archiving
-$ ./xmlchange STOP_N=1
-$ ./xmlchange STOP_OPTION=nhours
-$ ./case.submit
-```
-
-**2.** Restart the coupled system with only the Mediator reading in a restart file.
+To run the system concurrently, an initial set of surface fluxes must be available to the Mediator. This capability was implemented to match the existing protocol used in the UFS. The basic procedure is to **(1)** run a cold start run sequence for one hour so the Mediator can write out a restart file, and then **(2)** run the system again with the Mediator set to read this restart file (containing surfaces fluxes for the first time-step) while the other components read in their original initial conditions. The following commands can be used to restart the coupled system with only the Mediator reading in a restart file.
 
 ```
 $ ./xmlchange MEDIATOR_READ_RESTART=TRUE
@@ -323,7 +349,7 @@ $ ./xmlchange STOP_N=1
 $ ./case.submit
 ```
 
-Just as with the **CONTINUE_RUN** option, the modeling system will also use the warm start run sequence when MEDIATOR_READ_RESTART is set as TRUE so that the model component will run concurrently.
+Just as with the **CONTINUE_RUN** option, the modeling system will also use the warm start run sequence when _MEDIATOR\_READ\_RESTART_ is set as TRUE so that the model component will run concurrently.
 
 ### How do I change the initial conditions?
 
@@ -409,7 +435,7 @@ $ ./case.build
 
 ### How do I dump mediator output?
 
-The mediator fields (or history) can be written to disk to check exchanged fields among model components. Due to the large volume of data that will be written to the disk, it is better to keep the simulation length relatively short (i.e. couple of hours or days).
+The mediator fields (or history) can be written to disk to check exchanged fields among model components. Due to the large volume of data that will be written to the disk, it is better to keep the simulation length relatively short (i.e., couple of hours or days).
 
 
 In your case directory:

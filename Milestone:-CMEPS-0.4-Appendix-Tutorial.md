@@ -111,13 +111,11 @@ $ ./case.build
 $ ./case.submit
 ```
 
-**7.** After successful run, the run directory looks like following
-
-| Directory structure after 1-hour cold start run  |
+| Screenshot for directory structure of after 1-hour successful run | 
 |:-:|
-| <img src="images/cmeps_v0.4/screen_shot_case_I_a.png"> |
+| <img src="images/cmeps_v0.4/screen_shot_download_build_run_d.png"> |
 
-**8.** Then, the 5-days warm start run can be submitted with following command.
+**7.** After successful cold start run, 5-days warm start run can be submitted with following command.
 
 ```
 $ ./xmlchange MEDIATOR_READ_RESTART=TRUE
@@ -203,7 +201,7 @@ $ ./case.build
 $ ./case.submit
 ```
 
-**7.** Then, the 5-days warm start run can be submitted with following command.
+**7.** After successful cold start run, 5-days warm start run can be submitted with following command.
 
 ```
 $ ./xmlchange MEDIATOR_READ_RESTART=TRUE
