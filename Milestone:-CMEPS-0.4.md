@@ -96,6 +96,8 @@ The warm start sequence, shown below, is for the main time integration loop. It 
 
 * The namelist options in ESMF config files with uppercase characters are not handled properly by the current version of the CIME case control system and _xmlchange_ can not change the value of those particular namelist options. This will be fixed in future release of the CMEPS modeling system.
 
+* The results of the current modeling system is only validated with January, 2012 initial conditions on all three supported platform (Cheyenne/NCAR, Stampede2/XSEDE and Theia/NOAA) for this milestone. 
+
 * The modeling system uses the same versions of model components from CMEPS 0.3, but with updated mediator code. The specified tags for the components are as follows: 
 
    * **UFSCOMP**: cmeps\_v0.4.1
@@ -116,7 +118,95 @@ The warm start sequence, shown below, is for the main time integration loop. It 
 
 ## Validation
 
-**Used software environment**: intel/19.0.2, mpt/2.19, netcdf-mpi/4.6.1, pnetcdf/1.11.0, optimized version of ESMF 8.0.0 Beta Snapshot 38 (compiled with intel/19.0.2 and mpt/2.19).
+The purpose of the validation is to show that components used in the UFS Subseasonal-to-Seasonal system (FV3GFS, MOM6, and CICE5) coupled through the CMEPS Mediator (both 0.3 and 0.4 versions) show similar physical results as the three components coupled through the NEMS Mediator. While the aim of this milestone is not validating CMEPS modeling system scientifically against the NEMS Mediator (labeled NEMS-BM1) and available observations, only the results from January initial conditions from are analyzed and presented. The results of Theia/NOAA platform is used in this section to be consistent with the 0.3 milestone. 
+
+**Used software environment**: 
+
+|              | Cheyenne/NCAR      | Stampede2/XSEDE           | Theia/NOAA        |
+|:-------------|:------------------:|:-------------------------:|:-----------------:|
+| **Compiler** | intel/19.0.2       | intel/18.0.2              | intel/15.1.133    |
+| **MPI**      | mpt/2.19           | impi/18.0.2               | impi/5.1.1.109    |
+| **NetCDF**   | netcdf-mpi/4.6.3   | parallel-netcdf/4.3.3.1   | netcdf/4.3.0      |
+| **PNetCDF**  | pnetcdf/1.11.1     | pnetcdf/1.11.0            | pnetcdf           |
+| **ESMF**     | ESMF 8.0.0 bs38    | ESMF 8.0.0 bs38           | ESMF 8.0.0 bs38   |     
+
+
+### Sea Ice
+
+The comparison of the simulated sea ice concentration (Fig. 1a-b), thickness (Fig. 2a-b) and total ice area (Fig. 3a-b) for the NEMS-BM1, CMEPS-BM1 (v0.3) and CMEPS-BM1 (v0.4) simulations are given in this section. In general, CMEPS-BM1 (v0.4) is able to reproduce the main characteristics and spatial distribution of the sea ice and its evolution in time for both Northern and Southern Hemisphere, when it is compared with NEMS-BM1 and CMEPS-BM1 (v0.3). While the only modified component is the mediator for this milestone, the minor difference in the results is explained with the changes and improvements in the mediator component itself.
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.4/NH.aice.20120101.jpg"> |
+| *Figure 1a: Comparison of spatial distribution of ice concentration (aice) in the Northern Hemisphere on the last day of the simulation (2012-01-30) for the run with January 2012 initial conditions.* |
+| <img src="images/cmeps_v0.4/SH.aice.20120101.jpg"> |
+| *Figure 1b: Comparison of spatial distribution of ice concentration (aice) in the Southern Hemisphere on last day of the simulation (2012-01-30) for the run with January 2012 initial conditions.* |
+
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.4/SH.hi.20120101.jpg"> |
+| *Figure 2a: Comparison of spatial distribution of ice thickness (hi) in the Southern Hemisphere on last day of the simulation (2012-01-30) for the run with January 2012 initial conditions.* |
+| <img src="images/cmeps_v0.4/SH.hi.20120101.jpg"> |
+| *Figure 2b: Comparison of spatial distribution of ice thickness (hi) in the Southern Hemisphere on last day of the simulation (2012-01-30) for the run with January 2012 initial conditions.* |
+
+
+The results of total ice area time series indicates that CMEPS-BM1 (v0.4) has similar temporal behavior with NEMS-BM1 and CMEPS-BM1 (v0.3) runs (Fig. 3a-b). It is also seen that CMEPS-BM1 (v0.4) and NEMS-BM1 have better agreement in terms of simulated total ice area in Southern Hemisphere (Fig. 3b). On the other hand, the CMEPS-BM1 (v0.4) results are slightly overestimates total ice area in Northern Hemisphere (Fig. 3a) when it is compared with NEMS-BM1 and CMEPS-BM1 (v0.3).  
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.4/NH.aice.jpg"> |
+| *Figure 3a: Comparison of total ice area time series in the Northern Hemisphere for January 2012 initial conditions.* |
+| <img src="images/cmeps_v0.4/SH.aice.jpg"> |
+| *Figure 3b: Comparison of total ice area time series in the Southern Hemisphere for January 2012 initial conditions.* |
+
+### Sea Surface Temperature
+
+As a part of analysis of CMEPS-BM1 simulations, both spatial and temporal analysis of SST field is performed. Figure 4 and 5 shows the SST anomaly maps, which is derived from the results of the NEMS-BM1 and CMEPS-BM1 (v0.3 and v0.4) simulations for 30 January 2012. As it can be seen from the figures, NEMS-BM1 and CMEPS-BM1 (v0.4) simulations are consistent and there is no spatial systematic bias between the simulations. In general the bias between model simulations are less than 0.5 <sup>o</sup>C. The comparison of CMEPS-BM1 v0.3 and v0.4 simulations are also have similar bias pattern which is slightly stronger than the comparison of NEMS-BM1.
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.4/plot_2d_sst_2012013000_nems.png"> | 
+| *Figure 4: SST map of NEMS-BM1 and CMEPS-BM1 v0.4 for 30 January 2012.* |  
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.4/plot_2d_sst_2012013000.png"> |
+| *Figure 5: SST map of CMEPS-BM1 v0.4 and CMEPS-BM1 v0.3 for 30 January 2012.* |  
+
+Figures 6 show the evolution of SST for each defined sub-region (see Figure 4 on [0.3 milestone page](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.3)). The results of CMEPS-BM1 simulations are very consistent with the results of NEMS-BM1 simulation. In addition, the temporal correlation is slightly increased in almost all sub-regions (except NINO3.4) with CMEPS-BM1 (v0.4) when it is compared with CMEPS-BM1 (v0.3). Along with the improvement in the temporal correlation, the RMSE errors are also reduced in CMEPS-BM1 (v0.4) simulation.
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.4/plot_SST_1d_20120101.png"> |
+| *Figure 6: SST time-series for January 2012 initial conditions.* | 
+
+### Surface Heat Flux Components
+
+The initial analysis of the surface heat flux components (shortwave and long-wave radiation, latent and sensible heat fluxes) is summarized in Figures 7 and 8. The comparison of NEMS-BM1 and CMEPS-BM1 (v0.4) indicates that CMEPS-BM1 (v0.4) is able to reproduce spatial distribution of the surface flux components with a region depended slight negative and positive biases (Fig. 7). The largest difference seen in latent heat flux component over the ocean, which might be caused by the bias seen in SST field. Moreover, the bias seen in shortwave radiation is very minor at the beginning of the simulation (not shown in here) and start to increase with time. This might be caused by the change in the atmospheric clouds but detailed analysis of atmospheric model output is required to reveal the real source of the bias and will be done in the future releases of the CMEPS modeling system. Additionally, the difference between CMEPS-BM1 v0.3 and v0.4 runs also shows very similar spatial and temporal bias pattern (Fig. 8). 
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.4/plot_2d_2012013000_nems.png"> | 
+| *Figure 7: Map of surface heat flux components of NEMS-BM1 and CMEPS-BM1 v0.4 for 30 January 2012.* |  
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.4/plot_2d_2012013000.png"> |
+| *Figure 8: Map of surface heat flux components of CMEPS-BM1 v0.4 and CMEPS-BM1 v0.3 for 30 January 2012.* |  
+
+In addition to the spatial maps and the analysis, Figure 9a-d demonstrates the temporal pattern of individual  surface heat flux components averaged over pre-defined sub-regions (see Figure 4 on [0.3 milestone page](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.3)). The comparison of NEMS-BM1, CMEPS-BM1 (v0.3)  and CMEPS-BM1 (v0.4) indicates the all the simulations are consistent in the first half of the simulation (+15 days) and then the internal variability of the modeling system start to dominate the solution. It is also note that there is no systematic difference between CMEPS-BM1 (v0.3) and CMEPS-BM1 (v0.4) simulations and the calculated biases and RMSE errors are strongly depend on the studied region. 
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.4/plot_SW_1d.png"> |
+| *Figure 9a: Time-series of shortwave radiation for January 2012 initial conditions.* |
+| <img src="images/cmeps_v0.4/plot_LW_1d.png"> |
+| *Figure 9b: Time-series of longwave radiation for January 2012 initial conditions.* | 
+| <img src="images/cmeps_v0.4/plot_latent_1d.png"> |
+| *Figure 9c: Time-series of latent heat for January 2012 initial conditions.* | 
+| <img src="images/cmeps_v0.4/plot_sensible_1d.png"> |
+| *Figure 9d: Time-series of sensible heat for January 2012 initial conditions.* |   
 
 ## Download, Build and Run
 
