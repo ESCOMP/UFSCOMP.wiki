@@ -180,9 +180,11 @@ Then, NCL script can be run with following commands,
 ```
 # Load NCL module 
 # On Cheyenne: 
-???
+module load intel/18.0.5 ncl/6.6.2
 # On Stampede2:
 module load ncl_ncarg/6.3.0
+# On Theia:
+module load ncl
 
 # Run the script
 ncl plot_2d_atmos.ncl
@@ -214,7 +216,7 @@ module load ncview/2.1.7
 # On Stampede2:
 module load nco/4.6.9
 module load hdf5 udunits ncview/2.1.7
-# On Theia
+# On Theia:
 module load intel
 module load nco
 module load ncview
