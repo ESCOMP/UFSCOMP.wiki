@@ -36,7 +36,9 @@ $ cd ufs.s2s.c384_t025.sst_2
 $ cp ../../../components/mom/./MOM6/config_src/nuopc_driver/mom_cap_methods.F90 SourceMods/src.mom/.
 ```
 
-**3.** Next the SST will be modified in the MOM6 cap. *Documentation for the MOM6 cap* shows the complete list of export fields from that component, including SST. Edit _mom\_cap\_methods.F90_ file under _SourceMods/src.mom_ directory and modify SST variable as it shown below (**Note:** the line with + shows extra code and ! shows modifications)
+**3.** Next the SST will be modified in the MOM6 cap. *Documentation for the MOM6 cap* shows the complete list of export fields from that component, including SST. To expedite the modification, the specific changes that need to be made are outlined below.
+ 
+Edit the _mom\_cap\_methods.F90_ file under _SourceMods/src.mom_ directory and modify the SST variable as shown. The lines with + show added code and the lines with ! show modified code.
 
    
 **diff command output:**
