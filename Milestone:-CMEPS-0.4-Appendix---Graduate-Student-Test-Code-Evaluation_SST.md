@@ -98,47 +98,9 @@ Edit the _mom\_cap\_methods.F90_ file under _SourceMods/src.mom_ directory and m
 
 ```   
 
-**4.** Change model parameters to make 1-hour cold start run
+**4.** Change model parameters to make 1-hour cold start run. Don't forget to change the ice initial condition file.
 
-```
-$ ./xmlchange DOUT_S=FALSE
-$ ./xmlchange STOP_N=1
-$ ./xmlchange STOP_OPTION=nhours
-$ ./xmlchange RUN_REFDATE=2012-01-01
-$ ./xmlchange RUN_STARTDATE=2012-01-01
-$ ./xmlchange JOB_WALLCLOCK_TIME=00:30:00
-$ ./xmlchange USER_REQUESTED_WALLTIME=00:30:00
-```
-
-**5.** Change ice model initial condition
-
-Add following line to _user\_nl\_cice_
-
-```
-ice_ic = "$ENV{UGCSINPUTPATH}/cice5_model.res_2012010100.nc"
-```
-
-**6.** Build and run model for 1-hour
-
-```
-$ ./case.build
-$ ./case.submit
-```
-
-| Screenshot for directory structure of after 1-hour successful run | 
-|:-:|
-| <img src="images/cmeps_v0.4/screen_shot_download_build_run_d.png"> |
-
-**7.** After successful cold start run, 5-days warm start run can be submitted with following command.
-
-```
-$ ./xmlchange MEDIATOR_READ_RESTART=TRUE
-$ ./xmlchange STOP_OPTION=ndays
-$ ./xmlchange STOP_N=5
-$ ./xmlchange JOB_WALLCLOCK_TIME=03:00:00
-$ ./xmlchange USER_REQUESTED_WALLTIME=03:00:00
-$ ./case.submit
-```
+**5.** After successful cold start run, run model for 5-days with warm start. Please also note that you need to increase job wall clock time (_JOB\_WALLCLOCK\_TIME_ and _USER\_REQUESTED\_WALLTIME_) for longer run.
 
 ### Looking at Outputs
 
