@@ -2,11 +2,11 @@
 
 This use case aims to demostrate the simple workflow of having commonly used sensitivity simulation to understand interaction among Earth system model components by modifying sea surface temperature (SST), which is provided by ocean model component (MOM). As a part of the use case, SST value calculated by MOM ocean model is increased 2&deg;C by modifying a specific source file in the ocean model "cap". 
 
-The term "cap" is used because it is a small software layer that sits on top of model code, making calls into it and exposing model data structures in a standard way. For more information about creating NUOPC caps in general, please see the [Building a NUOPC Model](http://www.earthsystemmodeling.org/esmf_releases/last_built/NUOPC_howtodoc/) how-to document. 
+The term "cap" is used because it is a small software layer that sits on top of model code, making calls into it and exposing model data structures in a standard way. 
 
 As a result of the increased SST provided by MOM ocean model, the surface heat flux components (expecially latent heat flux, or evaporation from the ocean surface) in the surface boundary will change and impact the model results. The changes in the model result will not be same for all regions due to the local effects (e.g. lattitude, distance to the ocean), two-way feedback mechanism between atmosphere-ocean and ice-ocean components and their non-linear interaction. 
 
-**Note:** Jan initial condition is default and used in the rest of the document. If ther is a plan to run the case for other season such as Apr, Jul or Oct, then _RUN\_REFDATE_ and _RUN\_STARTDATE_, input directory and ice initial condition file need to be changed. Please refer to 0.4 milestone page for more information.
+**Note:** The January 2012 initial condition is the default and is used in the rest of the document. 
 
 ###Steps to run the model
 
