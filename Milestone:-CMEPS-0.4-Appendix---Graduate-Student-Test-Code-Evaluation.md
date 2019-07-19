@@ -1,6 +1,6 @@
-## Use case I: Modifying SST provided by the ocean component
+## Test I: Modifying SST provided by the ocean component
 
-This use case aims to demostrate the simple workflow of having commonly used sensitivity simulation to understand interaction among Earth system model components by modifying sea surface temperature (SST), which is provided by ocean model component (MOM). As a part of the use case, SST value calculated by MOM ocean model is increased 2&deg;C by modifying a specific source file in the ocean model "cap". 
+This test aims to evaluate how easy it is to modify source code to perform a sensitivity test. The sea surface temperature (SST) which is provided by the ocean model component (MOM6) to other system components, will be increased by 2&deg;C by modifying a specific source file in the ocean model "cap". 
 
 The term "cap" is used because it is a small software layer that sits on top of model code, making calls into it and exposing model data structures in a standard way. 
 
