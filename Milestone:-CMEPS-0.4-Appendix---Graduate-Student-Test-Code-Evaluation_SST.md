@@ -50,53 +50,6 @@ Edit the _mom\_cap\_methods.F90_ file under _SourceMods/src.mom_ directory and m
 *** 374,379 ****
 --- 374,380 ----
       real                            :: inv_dt_int  !< The inverse of coupling time interval in s-1.
-A simple alternative way to look at the difference is to use the combination of [netCDF Operators (NCO)](http://nco.sourceforge.net) and [Ncview](http://meteora.ucsd.edu/~pierce/ncview_home_page.html). To use those tools, following modules need to be loaded.
-
-```
-# On Cheyenne: 
-module load nco/4.7.9
-module load ncview/2.1.7
-# On Stampede2:
-module load nco/4.6.9
-module load hdf5 udunits ncview/2.1.7
-# On Theia:
-module load intel
-module load nco
-module load ncview
-```
-
-Then, NCO (ncdiff command) can be used to calculate difference between two different NetCDF file.
-
-```
-ncdiff /scratch/01118/tg803972/ufs.s2s.c384_t025.sst_2/run/ufs.s2s.c384_t025.sst_2.mom6.sfc._2012_01_04_75600.nc /scratch/01118/tg803972/ufs.s2s.c384_t025.jan.ref/run/ufs.s2s.c384_t025.jan.ref.mom6.sfc._2012_01_04_75600.nc diff.nc
-```
-
-and the result file (_diff.nc_) can be visualized by ncview
-
-```
-# Do not forget to use -X option when you login using ssh to forward X-window
-ncview diff.nc
-```
-
-if you get error like following when you run ncview command just log out and log in again,
-
-```
-Copyright (C) 1993 through 2015, David W. Pierce
-Ncview comes with ABSOLUTELY NO WARRANTY; for details type `ncview -w'.
-This is free software licensed under the Gnu General Public License version 3; type `ncview -c' for redistribution details.
-
-Note: could not open file /home1/01118/tg803972/.ncviewrc for reading
-Error: Can't open display: localhost:58.0
-```
-
-a simple output of ncview command can be seen as following,
-
-| Screenshot of ncview |
-|:-:|
-| <img src="images/cmeps_v0.4/screen_shot_tutorial_2_a.png"> |
-
-
-This alternative method can be applied to any other pair of NetCDF files to look at different datasets and variables, which is not supported by given NCL script. It is also possible to modify NCL scripts to do that but it requires experience in programming and NCL scripting.
       type(ESMF_StateItem_Flag)       :: itemFlag
       real(ESMF_KIND_R8), allocatable :: omask(:,:)
 +     real(ESMF_KIND_R8), allocatable :: sst_mod(:,:)
@@ -143,8 +96,8 @@ This alternative method can be applied to any other pair of NetCDF files to look
       ! Sea surface salinity
       ! -------
 
-```
-   
+```   
+
 **4.** Change model parameters to make 1-hour cold start run
 
 ```
