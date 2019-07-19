@@ -18,8 +18,11 @@ To perform this test, you will need:
 * an account on either theia, cheyenne, or Stampede2 computers and an allocation where you can charge the runs.
 * a [GitHub](https://github.com) account and permission to access the FV3GFS repository, as explained in the Download, Build, and Run section.
 
-#### Perform a regular 5-day run.
-**1.** Create a new case.
+#### Perform a 5-day run with the default configuration.
+**1.** Create a new case called "  " and perform a run following the instructions on the Download, Build and Run page.
+
+#### Perform a 5-day run with modified SST.
+
 
 **2.** Goto case directory and copy MOM cap methods file to the SourceMods directory.
 
@@ -28,7 +31,7 @@ $ cd ufs.s2s.c384_t025.sst_2
 $ cp ../../../components/mom/./MOM6/config_src/nuopc_driver/mom_cap_methods.F90 SourceMods/src.mom/.
 ```
 
-#### Perform a 5-day run with modified SST.
+
 
 **3.** Next the SST will be modified. Edit _mom\_cap\_methods.F90_ file under _SourceMods/src.mom_ directory and modify SST variable as it shown below (**Note:** the line with + shows extra code and ! shows modifications)
 
