@@ -317,15 +317,27 @@ $ ./xmlchange USER_REQUESTED_WALLTIME=00:20:00
 # the following command changes the queue from regular to premium on NCAR's Cheyenne system
 $ ./xmlchange JOB_QUEUE=premium
 ```
-
 ### How do I restart the coupled system?
 
 The current version of the coupled system includes two different restart option to support different variety of applications:
 
-* **Option 1:** Restarting all components including Mediator (_CONTINUE\_RUN_)
-* **Option 2:** Restarting only Mediator component (_MEDIATOR\_READ\_RESTART_)
+* **Option 1:** Restarting only Mediator component (_MEDIATOR\_READ\_RESTART_)
+* **Option 2:** Restarting all components including Mediator (_CONTINUE\_RUN_)
 
 **Option 1:**
+
+To run the system concurrently, an initial set of surface fluxes must be available to the Mediator. This capability was implemented to match the existing protocol used in the UFS. The basic procedure is to **(1)** run a cold start run sequence for one hour so the Mediator can write out a restart file, and then **(2)** run the system again with the Mediator set to read this restart file (containing surfaces fluxes for the first time-step) while the other components read in their original initial conditions. The following commands can be used to restart the coupled system with only the Mediator reading in a restart file.
+
+```
+$ ./xmlchange MEDIATOR_READ_RESTART=TRUE
+$ ./xmlchange STOP_OPTION=ndays
+$ ./xmlchange STOP_N=1
+$ ./case.submit
+```
+
+Just as with the **CONTINUE_RUN** option, the modeling system will also use the warm start run sequence when _MEDIATOR\_READ\_RESTART_ is set as TRUE so that the model component will run concurrently.
+
+**Option 2:**
 
 In this case, the coupled system should be run for at least 1 hour (or more precisely two slow coupling time steps) forecast period before restarting (cold run sequence). To restart the model, re-submit a case after the previous run by setting **CONTINUE_RUN** XML option to **TRUE** using xmlchange.
 
@@ -338,19 +350,6 @@ $ ./case.submit
 ```
 
 In this case, the modeling system will use the warm start run sequence which allows concurrency.
-
-**Option 2:**
-
-To run the system concurrently, an initial set of surface fluxes must be available to the Mediator. This capability was implemented to match the existing protocol used in the UFS. The basic procedure is to **(1)** run a cold start run sequence for one hour so the Mediator can write out a restart file, and then **(2)** run the system again with the Mediator set to read this restart file (containing surfaces fluxes for the first time-step) while the other components read in their original initial conditions. The following commands can be used to restart the coupled system with only the Mediator reading in a restart file.
-
-```
-$ ./xmlchange MEDIATOR_READ_RESTART=TRUE
-$ ./xmlchange STOP_OPTION=ndays
-$ ./xmlchange STOP_N=1
-$ ./case.submit
-```
-
-Just as with the **CONTINUE_RUN** option, the modeling system will also use the warm start run sequence when _MEDIATOR\_READ\_RESTART_ is set as TRUE so that the model component will run concurrently.
 
 ### How do I change the initial conditions?
 
