@@ -216,7 +216,7 @@ module load hdf5 udunits ncview/2.1.7
 Then, NCO (ncdiff command) can be used to calculate difference between two different NetCDF file.
 
 ```
-ncdiff /scratch/01118/tg803972/ufs.s2s.c384_t025.jan.jun26.tau_50/run/ufs.s2s.c384_t025.jan.jun26.tau_50.mom6.sfc._2012_01_04_75600.nc /scratch/01118/tg803972/ufs.s2s.c384_t025.jan.jun26.ref/run/ufs.s2s.c384_t025.jan.jun26.ref.mom6.sfc._2012_01_04_75600.nc diff.nc
+ncdiff /scratch/01118/tg803972/ufs.s2s.c384_t025.sst_2/run/ufs.s2s.c384_t025.sst_2.mom6.sfc._2012_01_04_75600.nc /scratch/01118/tg803972/ufs.s2s.c384_t025.jan.ref/run/ufs.s2s.c384_t025.jan.ref.mom6.sfc._2012_01_04_75600.nc diff.nc
 ```
 
 and the result file (_diff.nc_) can be visualized by ncview 
