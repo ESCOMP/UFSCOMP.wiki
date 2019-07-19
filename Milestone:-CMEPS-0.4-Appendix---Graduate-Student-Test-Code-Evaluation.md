@@ -12,7 +12,9 @@ In order to perform the test, the model is run without the modification for 5 da
 
 ### Steps to run the model
 
-**1.** Create a new case (please refer to [CMEPS 0.4 milestone page](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.4))
+Please refer to [Build and Run section](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.4#download-build-and-run) on CMEPS 0.4 milestone page for specific instructions.
+
+**1.** Create a new case
 
 **2.** Goto case directory and copy MOM cap methods file to the SourceMods directory
 
