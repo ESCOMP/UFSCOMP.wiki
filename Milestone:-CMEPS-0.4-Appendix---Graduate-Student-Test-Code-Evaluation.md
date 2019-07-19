@@ -10,7 +10,7 @@ In order to perform the test, the model is run without the modification for 5 da
 
 **Note:** The January 2012 initial condition is the default and is used in the rest of the document. 
 
-###Steps to run the model
+### Steps to run the model
 
 **1.** Create a new case
 
