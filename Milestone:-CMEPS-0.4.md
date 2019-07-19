@@ -212,7 +212,7 @@ In addition to the spatial maps and the analysis, Figure 9a-d demonstrates the t
 
 ## Download, Build and Run
 
-Currently, the UFSCOMP, [CMEPS](https://github.com/ESCOMP/CMEPS.git), [CIME](https://github.com/ESMCI/cime.git) and model components [MOM6](https://github.com/NCAR/MOM6.git) and [CICE](https://github.com/mvertens/CESM_CICE5.git) are distributed using public repositories but [FV3GFS](https://github.com/uturuncoglu/FV3) is a private repository on GitHub and requires additional step to add user as a collaborator. Please send a mail to [here](mailto:turuncu@ucar.edu) to get access for private FV3GFS repository.
+Currently, the UFSCOMP, [CMEPS](https://github.com/ESCOMP/CMEPS.git), [CIME](https://github.com/ESMCI/cime.git) and model components [MOM6](https://github.com/NCAR/MOM6.git) and [CICE](https://github.com/mvertens/CESM_CICE5.git) are distributed using public repositories but [FV3GFS](https://github.com/uturuncoglu/FV3) is a private repository on GitHub that requires additional steps to access. The first step is getting a github account if you do not have one, by going to github.com and clicking Sign Up in the upper right. Once you have a github account, please send a mail [here](mailto:turuncu@ucar.edu) to get permission to access the FV3GFS repository.
 
 **To download, run and build:**
 
