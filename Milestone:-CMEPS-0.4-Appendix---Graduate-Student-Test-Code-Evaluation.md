@@ -12,12 +12,7 @@ In order to perform the test, the model is run without the modification for 5 da
 
 ### Steps to run the model
 
-**1.** Create a new case
-
-```
-$ cd /path/to/UFSCOMP/cime/scripts
-$ ./create_newcase --compset UFS_S2S --res C384_t025 --case ufs.s2s.c384_t025.sst_2 --driver nuopc --run-unsupported
-```
+**1.** Create a new case (please refer to [CMEPS 0.4 milestone page](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.4))
 
 **2.** Goto case directory and copy MOM cap methods file to the SourceMods directory
 
