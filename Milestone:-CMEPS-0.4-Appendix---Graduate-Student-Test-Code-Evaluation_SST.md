@@ -146,8 +146,6 @@ As a result of the modified SST field, the surface flux components over the ocea
 
 As a part of the tutorial, the atmospheric model output will be examined briefly to reveal the effect of the modified SST.
 
-**Analysis 1:** 
-
 In FV3GFS, the surface variables are stored in the files with _sfcf_ prefix and they are written as hourly interval for first 12-hours of simulation and 3-hourly interval in the rest. In addition, each time step is stored in a separate file. This data output behavior is controlled with the FV3GFS namelist file called (_input.nml_ and _diag.table_) and can be modified to get desired output.
 
 
