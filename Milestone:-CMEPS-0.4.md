@@ -8,6 +8,20 @@ This is not an official release of the UFS S2S application, but a prototype syst
 
 Changes relative to CMEPS 0.3 [are described here](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.4-Appendix---Changes-Relative-to-CMEPS-0.3).
 
+## Component Versions
+
+This milestone uses the same versions of model components as CMEPS 0.3, but has an updated mediator code. The specified tags for the components are as follows: 
+
+   * **UFSCOMP**: cmeps\_v0.4.1
+   
+     * **CMEPS**: cmeps\_v0.4.1 (new version of mediator but to create numerically stable modeling system and to be consistent with 0.3 release, _flux\_convergence=0_ and _flux\_max\_iteration=2_ are used)
+     * **CIME**: cmeps_v0.4.2 (includes fix for Theia Slurum transition)
+     * **FV3GFS CIME interface**: cmeps\_v0.4.2 tag (FV3GFS namelist options are compared and the differencies are fixed such as ENS_SPS)
+     * **FV3GFS**: cmeps\_v0.3
+     * **MOM CIME interface**: cmeps_v0.4
+     * **MOM**: cmeps\_v0.3
+     * **CICE**: cmeps\_v0.3.1 (just includes modifications to work with newer version of mediator 0.4)
+
 ## Grids
 
 The FV3GFS atmosphere is discretized on a _cubed sphere_ grid. This grid is based on a decomposition of the sphere into six identical regions, obtained by projecting the sides of a circumscribed cube onto a spherical surface. [See more information about the cubed sphere grid here](https://www.gfdl.noaa.gov/fv3/fv3-grids/). The cubed sphere grid resolution for this milestone is C384.
@@ -96,19 +110,7 @@ The warm start sequence, shown below, is for the main time integration loop. It 
 
 * The namelist options in ESMF config files with uppercase characters are not handled properly by the current version of the CIME case control system and _xmlchange_ can not change the value of those particular namelist options. This will be fixed in future release of the CMEPS modeling system.
 
-* The results of the current modeling system is only validated with January, 2012 initial conditions on all three supported platform (Cheyenne/NCAR, Stampede2/XSEDE and Theia/NOAA) for this milestone. 
-
-* The modeling system uses the same versions of model components from CMEPS 0.3, but with updated mediator code. The specified tags for the components are as follows: 
-
-   * **UFSCOMP**: cmeps\_v0.4.1
-   
-     * **CMEPS**: cmeps\_v0.4.1 (new version of mediator but to create numerically stable modeling system and to be consistent with 0.3 release, _flux\_convergence=0_ and _flux\_max\_iteration=2_ are used)
-     * **CIME**: cmeps_v0.4.2 (includes fix for Theia Slurum transition)
-     * **FV3GFS CIME interface**: cmeps\_v0.4.2 tag (FV3GFS namelist options are compared and the differencies are fixed such as ENS_SPS)
-     * **FV3GFS**: cmeps\_v0.3
-     * **MOM CIME interface**: cmeps_v0.4
-     * **MOM**: cmeps\_v0.3
-     * **CICE**: cmeps\_v0.3.1 (just includes modifications to work with newer version of mediator 0.4)
+* The results of the current modeling system are only validated with January, 2012 initial conditions on all three supported platform (Cheyenne/NCAR, Stampede2/XSEDE and Theia/NOAA) for this milestone. 
 
 ## Supported Platforms
 
