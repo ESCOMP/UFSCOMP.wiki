@@ -21,7 +21,9 @@ To perform this test, you will need:
 * a [GitHub](https://github.com) account and permission to access the FV3GFS repository, as explained in the Download, Build, and Run section.
 
 #### Perform a 5-day run with the default configuration.
-**1.** Create a new case called "REF" and perform a run following the instructions on the Download, Build and Run page. The results of the simulation can be checked quicky with the methods explained in the [Alternative Method to Analyze Data](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.4-Appendix---Graduate-Student-Test-Code-Evaluation_SST#alternative-method-to-analyze-data) section.
+**1.** Create a new case called "REF" and perform a run following the instructions on the Download, Build and Run page. 
+
+**2.** The results of the simulation can be checked quicky with the methods explained in the [Alternative Method to Analyze Data](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.4-Appendix---Graduate-Student-Test-Code-Evaluation_SST#alternative-method-to-analyze-data) section.
 
 #### Perform a 5-day run with modified SST.
 
@@ -34,9 +36,7 @@ $ cd ufs.s2s.c384_t025.sst_2
 $ cp ../../../components/mom/./MOM6/config_src/nuopc_driver/mom_cap_methods.F90 SourceMods/src.mom/.
 ```
 
-
-
-**3.** Next the SST will be modified. Edit _mom\_cap\_methods.F90_ file under _SourceMods/src.mom_ directory and modify SST variable as it shown below (**Note:** the line with + shows extra code and ! shows modifications)
+**3.** Next the SST will be modified in the MOM6 cap. <Documentation for the MOM6 cap> shows the complete list of export fields from that component, including SST. Edit _mom\_cap\_methods.F90_ file under _SourceMods/src.mom_ directory and modify SST variable as it shown below (**Note:** the line with + shows extra code and ! shows modifications)
 
    
 **diff command output:**
