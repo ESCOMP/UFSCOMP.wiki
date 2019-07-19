@@ -16,7 +16,7 @@ Please refer to [Build and Run section](https://github.com/ESCOMP/UFSCOMP/wiki/M
 
 To perform this test, you will need:
 * an account on either theia, cheyenne, or Stampede2 computers and an allocation where you can charge the runs.
-* a github account and permission to access the FV3GFS repository, as explained in the Download, Build, and Run section of the 0.4 documentation.
+* a github account and permission to access the FV3GFS repository, as explained in the Download, Build, and Run section.
 
 **1.** Create a new case
 
