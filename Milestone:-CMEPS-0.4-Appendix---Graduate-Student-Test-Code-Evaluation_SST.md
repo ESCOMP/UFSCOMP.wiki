@@ -207,7 +207,8 @@ A simple alternative way to look at the difference is to use the combination of 
 
 ```
 # On Cheyenne: 
-???
+module load nco/4.7.9
+module load ncview/2.1.7
 # On Stampede2:
 module load nco/4.6.9
 module load hdf5 udunits ncview/2.1.7
