@@ -1,5 +1,7 @@
 ## Test I: Modifying SST provided by the ocean component
 
+### Test Description
+
 This test assesses how easy it is to modify source code to perform a sensitivity test. The sea surface temperature (SST) which is provided by the ocean model component (MOM6) to other system components, will be increased by 2&deg;C by modifying a specific source file in the ocean model "cap". 
 
 The term "cap" is used because it is a small software layer that sits on top of model code, making calls into it and exposing model data structures in a standard way. 
@@ -10,7 +12,7 @@ In order to perform the test, the model is run without the modification for 5 da
 
 **Note:** The January 2012 initial condition is the default and is used in the rest of the document. 
 
-### Steps to run the model
+### Performing the Test
 
 Please refer to [Build and Run section](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.4#download-build-and-run) on CMEPS 0.4 milestone page for specific instructions.
 
@@ -135,7 +137,7 @@ $ ./xmlchange USER_REQUESTED_WALLTIME=03:00:00
 $ ./case.submit
 ```
 
-###Post-processing and Analyzing Results
+### Looking at Outputs
 
 As a result of the modified SST field, the surface flux components over the ocean (especially latent heat flux) is modified and it leads to the change in the planetary boundary layer ([PBL](https://opensky.ucar.edu/islandora/object/technotes%3A537)). The effect of the modified SST growth in time and start to dominate the solution of the modeling system. 
 
