@@ -18,9 +18,9 @@ To perform this test, you will need:
 * an account on either theia, cheyenne, or Stampede2 computers and an allocation where you can charge the runs.
 * a github account and permission to access the FV3GFS repository, as explained in the Download, Build, and Run section.
 
-**1.** Create a new case
+**1.** Create a new case.
 
-**2.** Goto case directory and copy MOM cap methods file to the SourceMods directory
+**2.** Goto case directory and copy MOM cap methods file to the SourceMods directory.
 
 ```
 $ cd ufs.s2s.c384_t025.sst_2
