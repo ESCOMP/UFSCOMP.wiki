@@ -10,6 +10,12 @@ In order to perform the test, the model is run without the modification for 5 da
 
 **Note:** The January 2012 initial condition is the default and is used in the rest of the document. 
 
+### Prerequisites
+
+To perform this test, you will need:
+* an account on either theia, cheyenne, or Stampede2 computers and an allocation where you can charge the runs.
+* a github account and permission to access the FV3GFS repository, as explained in the Download, Build, and Run section of the 0.4 documentation.
+
 ### Steps to run the model
 
 Please refer to [Build and Run section](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.4#download-build-and-run) on CMEPS 0.4 milestone page for specific instructions.
