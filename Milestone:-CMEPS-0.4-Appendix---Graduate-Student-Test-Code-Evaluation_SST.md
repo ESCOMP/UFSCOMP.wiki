@@ -21,11 +21,11 @@ To perform this test, you will need:
 * a [GitHub](https://github.com) account and permission to access the FV3GFS repository, as explained in the Download, Build, and Run section.
 
 #### Perform a 5-day run with the default configuration.
-**1.** Create a new case called "  " and perform a run following the instructions on the Download, Build and Run page.
+**1.** Create a new case called "REF" and perform a run following the instructions on the Download, Build and Run page.
 
 #### Perform a 5-day run with modified SST.
 
-**1.** Create a new case called "  ".
+**1.** Create a new case called "SST\_2".
 
 **2.** Goto case directory and copy MOM cap methods file to the SourceMods directory.
 
