@@ -25,6 +25,7 @@ To perform this test, you will need:
 
 #### Perform a 5-day run with modified SST.
 
+**1.** Create a new case called "  ".
 
 **2.** Goto case directory and copy MOM cap methods file to the SourceMods directory.
 
