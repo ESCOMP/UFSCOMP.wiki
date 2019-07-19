@@ -253,5 +253,3 @@ Just by changing variable name to _tprcp_ and running provided NCL script create
 |:-:|
 | <img src="images/cmeps_v0.4/test_case_1_plot_2d_atmos_tprcp.png"> |
 | *Figure 1b: Map of total precipitation (_tprcp_, mm/day) and the difference for July 2012 initial condition on 2012-01-05.* |
-
-## Alternative Method to Analyze Data
