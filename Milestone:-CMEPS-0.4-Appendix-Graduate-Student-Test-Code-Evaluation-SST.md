@@ -2,7 +2,7 @@
 
 ### Test Description
 
-This test assesses how easy it is to access, run, and modify source code to perform a sensitivity experiment with the coupled FV3GFS-MOM6-CICE5 code. The sea surface temperature (SST) which is provided by the ocean model component (MOM6) to other system components, will be increased by 2&deg;C by modifying a specific source file in the ocean model "cap". 
+This test assesses how easy it is to access, run, and modify source code to perform a sensitivity experiment with the coupled FV3GFS-MOM6-CICE5 code. The sea surface temperature (SST), which is provided by the ocean model component (MOM6) to other system components, will be increased by 2&deg;C by modifying a specific source file in the ocean model "cap". 
 
 The term "cap" is used because it is a small software layer that sits on top of model component code, making calls into it and exposing its data structures in a standard way. 
 
