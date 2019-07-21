@@ -6,9 +6,9 @@ This test assesses how easy it is to modify source code to perform a sensitivity
 
 The term "cap" is used because it is a small software layer that sits on top of model component code, making calls into it and exposing its data structures in a standard way. 
 
-As a result of the increased SST provided by MOM ocean model, the surface heat flux components (expecially latent heat flux, or evaporation from the ocean surface) in the surface boundary will change and impact the model results. The changes in the model result will not be same for all regions due to the local effects (e.g. lattitude, distance to the ocean), two-way feedback mechanism between atmosphere-ocean and ice-ocean components and their non-linear interaction. 
+As a result of the increased SST provided by MOM6 ocean model, the surface heat flux components (especially latent heat flux, or evaporation from the ocean surface) in the surface boundary will change and impact the model results. The changes in the model result will not be same for all regions due to the local effects (e.g. latitude, distance to the ocean), two-way feedback mechanism between atmosphere-ocean and ice-ocean components and their non-linear interaction. 
 
-In order to perform the test, the model is run without the modification for 5 days, and then the output is compared to the output from the same configuration with the increased SST. As described on the CMPES 0.4 milestone page, both runs are performed by running the cold start sequence for one hour first, and then using the mediator restart option (MEDIATOR_READ_RESTART=TRUE) to run the warm start sequence for 5 days.
+In order to perform the test, the model is run without the modification for 5 days, and then the output is compared to the output from the same configuration with the increased SST. As described on the CMEPS 0.4 milestone page, both runs are performed by running the cold start sequence for one hour first, and then using the mediator restart option (MEDIATOR_READ_RESTART=TRUE) to run the warm start sequence for 5 days.
 
 **Note:** The January 2012 initial condition is the default and is used in the rest of the document. 
 
