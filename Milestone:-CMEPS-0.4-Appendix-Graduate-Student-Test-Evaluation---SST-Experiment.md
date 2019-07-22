@@ -104,7 +104,7 @@ Edit the _mom\_cap\_methods.F90_ file under _SourceMods/src.mom_ directory and m
 
 ### Looking at Outputs
 
-As a result of the modified SST field, the surface flux components over the ocean (especially latent heat flux) is modified and it leads to the change in the planetary boundary layer ([PBL](https://opensky.ucar.edu/islandora/object/technotes%3A537)). The effect of the modified SST growth in time and start to dominate the solution of the modeling system. 
+As a result of the modified SST field, the surface flux components over the ocean (especially latent heat flux) are modified and it leads to the change in the planetary boundary layer ([PBL](https://opensky.ucar.edu/islandora/object/technotes%3A537)). The effect of the modified SST growth in time is that it starts to dominate the solution of the modeling system. 
 
 As a part of the tutorial, the atmospheric model output will be examined briefly to reveal the effect of the modified SST.
 
