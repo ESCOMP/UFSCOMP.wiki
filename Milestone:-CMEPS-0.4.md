@@ -111,7 +111,6 @@ The warm start sequence, shown below, is for the main time integration loop. It 
 * The namelist options in ESMF config files with uppercase characters are not handled properly by the current version of the CIME case control system and _xmlchange_ can not change the value of those particular namelist options. This will be fixed in future release of the CMEPS modeling system.
 
 * The results of the current modeling system are only validated with January, 2012 initial conditions on all three supported platform (Cheyenne/NCAR, Stampede2/XSEDE and Theia/NOAA) for this milestone. The full list of tests and their status performed on each supported platform can be seen in the following table.
-                                                        |
 
 |         | **Cheyenne**   | **Theia**    | **Stampede2**                                                     |
 |---------|:--------------:|:------------:|:-----------------------------------------------------------------:|
