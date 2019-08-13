@@ -6,7 +6,8 @@ CMEPS leverages the Earth System Modeling Framework ([ESMF](https://www.earthsys
 
 This is not an official release of the UFS S2S application, but a prototype system being used to evaluate specific aspects of CMEPS and the CIME workflow.
 
-Changes relative to CMEPS 0.3 [are described here](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.4-Appendix---Changes-Relative-to-CMEPS-0.3).
+Changes relative to [CMEPS 0.4](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.4) are:
+* FILL IN HERE
 
 ## Component Versions
 
