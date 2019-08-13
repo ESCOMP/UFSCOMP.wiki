@@ -27,10 +27,9 @@ A _compset_ is a specific configuration of components in a coupled system includ
     * C384_t025 (atmosphere: C384 cubed sphere, ocean/ice: 1/4 degree tripolar)
 
 ## Supported Platforms
-This milestone has been tested on the following platforms:
-* Theia/NOAA
-* Cheyenne/NCAR
-* Stampede2/XSEDE
+* Theia/NOAA - 35 day runs for four initial conditions (January, April, July, October 2012) were performed on this platform.
+* Cheyenne/NCAR - a set of 5 day and shorter runs were performed on this platform.
+* Stampede2/XSEDE - a set of 5 day and shorter runs were performed on this platform.
 
 ## Limitations and Known Bugs
 This milestone release has the following limitations:
