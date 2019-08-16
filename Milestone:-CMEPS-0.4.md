@@ -115,7 +115,7 @@ The warm start sequence, shown below, is for the main time integration loop. It 
 
 * The results of the current modeling system are only validated with January, 2012 initial conditions on all three supported platform (Cheyenne/NCAR, Stampede2/XSEDE and Theia/NOAA) for this milestone. The full list of tests and their status performed on each supported platform can be seen in the following table.
 
-Note that the information in the following table belongs to UFSCOMP cmeps\_v0.4.1 tag and will be updated when simulations with cmeps\_v0.4.3 tag is finished.
+Note that the information in the following table belongs to UFSCOMP cmeps\_v0.4.1 tag and will be updated when simulations with cmeps\_v0.4.3 tag is finished.  _A model instability was discovered and has been traced to specific namelist settings.  These have been corrected and when all tests pass, a new release will be made available._
 
 |         | **Cheyenne**   | **Theia**    | **Stampede2**                                                     |
 |---------|:--------------:|:------------:|:-----------------------------------------------------------------:|
