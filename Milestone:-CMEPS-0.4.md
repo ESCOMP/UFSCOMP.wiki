@@ -9,20 +9,17 @@ This is not an official release of the UFS S2S application, but a prototype syst
 Changes relative to [CMEPS 0.3](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.3) are:
 
 * (Code change) The FV3GFS namelist is now properly handled by CIME, with support for changing PET layout and write component tasks. Several PET layout configurations have been verified to run on the supported platforms.
-* (Namelist change in Mediator) _flux\_convergence\_max\_iteration_ was changed from 2 to 5 to be consistent with NEMS BM-1 runs.
-* (Namelist change in Mediator) _flux\_convergence_ is changed from 0.0 to 0.01 to be consistent with NEMS BM-1 runs.
-* (Namelist change in FV3GFS) _h2o\_phys_ namelist option is changed from .false. to .true. to be consistent with NEMS-BM1 runs (this requires an additional input file, global_h2oprdlos.f77).
 * (Diagnostics added) An initial performance [timing table](https://github.com/ESCOMP/UFSCOMP/wiki/Timing-Tables) was created including sample timings on NCAR's Cheyenne and TACC's Stampede2 using different PET layouts.
 
 ## Component Versions
 
 This milestone uses the same versions of model components as CMEPS 0.3, but has an updated mediator code. The specified tags for the components are as follows: 
 
-   * **UFSCOMP**: cmeps\_v0.4.1
+   * **UFSCOMP**: cmeps\_v0.4.2
    
-     * **CMEPS**: cmeps\_v0.4.1 (new version of mediator but to create numerically stable modeling system and to be consistent with 0.3 release, _flux\_convergence=0_ and _flux\_max\_iteration=2_ are used)
-     * **CIME**: cmeps_v0.4.2 (includes fix for Theia Slurum transition)
-     * **FV3GFS CIME interface**: cmeps\_v0.4.2 tag (FV3GFS namelist options are compared and the differencies are fixed such as ENS_SPS)
+     * **CMEPS**: cmeps\_v0.4.2 (new version of mediator but to create numerically stable modeling system and to be consistent with 0.3 release, _flux\_convergence=0_ and _flux\_max\_iteration=2_ are used)
+     * **CIME**: cmeps_v0.4.3
+     * **FV3GFS CIME interface**: cmeps\_v0.4.3 (h2o_phys is set as .false. to be consistent with 0.3 release)
      * **FV3GFS**: cmeps\_v0.3
      * **MOM CIME interface**: cmeps_v0.4
      * **MOM**: cmeps\_v0.3
@@ -118,6 +115,8 @@ The warm start sequence, shown below, is for the main time integration loop. It 
 
 * The results of the current modeling system are only validated with January, 2012 initial conditions on all three supported platform (Cheyenne/NCAR, Stampede2/XSEDE and Theia/NOAA) for this milestone. The full list of tests and their status performed on each supported platform can be seen in the following table.
 
+Note that the information in the following table belongs to UFSCOMP cmeps\_v0.4.1 tag and will be updated when simulations with cmeps\_v0.4.3 tag is finished.
+
 |         | **Cheyenne**   | **Theia**    | **Stampede2**                                                     |
 |---------|:--------------:|:------------:|:-----------------------------------------------------------------:|
 | **Jan** | OK             | OK           | OK                                                                |
@@ -143,8 +142,8 @@ To clone UFSCOMP umbrella repository and checkout its components,
 ```
 $ git clone https://github.com/ESCOMP/UFSCOMP.git
 $ cd UFSCOMP
-# To checkout the tag for this milestone (not yet available):
-$ git checkout cmeps_v0.4.1
+# To checkout the tag for this milestone:
+$ git checkout cmeps_v0.4.2
 
 # Check out all model components and CIME
 # Note that there is no need to use separate Externals.cfg file for Stampede2 and Theia anymore
@@ -470,15 +469,17 @@ After a run completes, the timing information is copied into the `timing` direct
 
 The purpose of the validation is to show that components used in the UFS Subseasonal-to-Seasonal system (FV3GFS, MOM6, and CICE5) coupled through the CMEPS Mediator (both 0.3 and 0.4 versions) show similar physical results as the three components coupled through the NEMS Mediator. While the aim of this milestone is not validating CMEPS modeling system scientifically against the NEMS Mediator (labeled NEMS-BM1) and available observations, only the results from January initial conditions from are analyzed and presented. The results of Theia/NOAA platform is used in this section to be consistent with the 0.3 milestone. 
 
+**Note that the results provided in the validation section is belong to UFSCOMP cmeps\_v0.4.1 tag that uses flux\_convergence=0.01 and flux\_max\_iteration=5 for CMEPS mediator and h2o_phys is set as _.true._ in FV3GFS namelist file.**
+
 **Used software environment**: 
 
 |              | Cheyenne/NCAR      | Stampede2/XSEDE           | Theia/NOAA        |
 |:-------------|:------------------:|:-------------------------:|:-----------------:|
-| **Compiler** | intel/19.0.2       | intel/18.0.2              | intel/15.1.133    |
+| **Compiler** | intel/19.0.2       | intel/18.0.2              | intel/18.0.1.163  |
 | **MPI**      | mpt/2.19           | impi/18.0.2               | impi/5.1.1.109    |
 | **NetCDF**   | netcdf-mpi/4.6.3   | parallel-netcdf/4.3.3.1   | netcdf/4.3.0      |
 | **PNetCDF**  | pnetcdf/1.11.1     | pnetcdf/1.11.0            | pnetcdf           |
-| **ESMF**     | ESMF 8.0.0 bs38    | ESMF 8.0.0 bs38           | ESMF 8.0.0 bs38   |     
+| **ESMF**     | ESMF 8.0.0 bs38    | ESMF 8.0.0 bs38           | esmf/8.0.0bs38    |     
 
 
 ### Sea Ice
