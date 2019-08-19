@@ -4,7 +4,7 @@ In this milestone, the Community Mediator for Earth Prediction Systems ([CMEPS](
 
 CMEPS leverages the Earth System Modeling Framework ([ESMF](https://www.earthsystemcog.org/projects/esmf/)) infrastructure, which consists of tools for building and coupling component models, along with the National Unified Operational Capability [(NUOPC) Layer](https://www.earthsystemcog.org/projects/nuopc/), a set of templates and conventions that increases interoperability in ESMF-based systems. The workflow used is the Common Infrastructure for Modeling the Earth ([CIME](http://esmci.github.io/cime/)) community workflow software. 
 
-This is not an official release of the UFS S2S application, but a prototype system being used to evaluate specific aspects of CMEPS and the CIME workflow. There were two tags released with this version, 0.4.1 and 0.4.2. Documentation for both is presented below.
+This is not an official release of the UFS S2S application, but a prototype system being used to evaluate specific aspects of CMEPS and the CIME workflow. There were two tags released with this milestone, 0.4.1 and 0.4.2. Documentation for both is presented below.
 
 ### Tag 0.4.2:
 Changes relative to [CMEPS 0.3](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.3) are:
