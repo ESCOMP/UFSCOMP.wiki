@@ -6,13 +6,13 @@ CMEPS leverages the Earth System Modeling Framework ([ESMF](https://www.earthsys
 
 This is not an official release of the UFS S2S application, but a prototype system being used to evaluate specific aspects of CMEPS and the CIME workflow. There were two tags released with this version, 0.4.1 and 0.4.2. Documentation for both is presented below.
 
-### Tag 0.4.2:
+#### Tag 0.4.2:
 Changes relative to [CMEPS 0.3](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.3) are:
 
 * (Code change) The FV3GFS namelist is now properly handled by CIME, with support for changing PET layout and write component tasks. Several PET layout configurations have been verified to run on the supported platforms.
 * (Diagnostics added) An initial performance [timing table](https://github.com/ESCOMP/UFSCOMP/wiki/Timing-Tables) was created including sample timings on NCAR's Cheyenne and TACC's Stampede2 using different PET layouts.
 
-### Tag 0.4.1:
+#### Tag 0.4.1:
 Changes relative to [CMEPS 0.3](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.3) are:
 
 * (Code change) The FV3GFS namelist is now properly handled by CIME, with support for changing PET layout and write component tasks. Several PET layout configurations have been verified to run on the supported platforms.
@@ -25,7 +25,7 @@ Changes relative to [CMEPS 0.3](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone
 
 This milestone uses the same versions of model components as CMEPS 0.3, but has an updated mediator code. The specified tags for the components are as follows: 
 
-### Tag 0.4.2:
+#### Tag 0.4.2:
 
    * **UFSCOMP**: cmeps\_v0.4.2
    
@@ -37,7 +37,7 @@ This milestone uses the same versions of model components as CMEPS 0.3, but has 
      * **MOM**: cmeps\_v0.3
      * **CICE**: cmeps\_v0.3.1 (just includes modifications to work with newer version of mediator 0.4)
 
-### Tag 0.4.1:
+#### Tag 0.4.1:
 
    * **UFSCOMP**: cmeps\_v0.4.1
    
@@ -48,8 +48,6 @@ This milestone uses the same versions of model components as CMEPS 0.3, but has 
      * **MOM CIME interface**: cmeps_v0.4
      * **MOM**: cmeps\_v0.3
      * **CICE**: cmeps\_v0.3.1 (just includes modifications to work with newer version of mediator 0.4)
-
-
 
 ## Grids
 
@@ -139,16 +137,27 @@ The warm start sequence, shown below, is for the main time integration loop. It 
 
 * The namelist options in ESMF config files with uppercase characters are not handled properly by the current version of the CIME case control system and _xmlchange_ can not change the value of those particular namelist options. This will be fixed in future release of the CMEPS modeling system.
 
-* The results of the current modeling system are only validated with January, 2012 initial conditions on all three supported platform (Cheyenne/NCAR, Stampede2/XSEDE and Theia/NOAA) for this milestone. The full list of tests and their status performed on each supported platform can be seen in the following table.
+* The tables below show results for tags 0.4.2 and 0.4.1 on three platforms (Cheyenne/NCAR, Stampede2/XSEDE and Theia/NOAA) for this milestone.
 
-Note that the information in the following table belongs to UFSCOMP cmeps\_v0.4.1 tag.  _A model instability was discovered and has been traced to specific namelist settings.  These have been corrected and when all tests pass, this table will be updated with new results._
+#### Tag 0.4.2:
 
-|         | **Cheyenne**   | **Theia**    | **Stampede2**                                                     |
+| Initial Conditions     | **Cheyenne**   | **Theia**    | **Stampede2**                                                     |
 |---------|:--------------:|:------------:|:-----------------------------------------------------------------:|
-| **Jan** | OK             | OK           | OK                                                                |
-| **Apr** | Not Tested.    | Not Tested   | died after 2 hours with saturation vapor pressure table outflow   |
-| **Jul** | Not Tested     | Not Tested   | died after 23 days with saturation vapor pressure table outflow   |
-| **Oct** | Not Tested     | Not Tested   | OK                                                                |
+| **Jan 2012** | Ran 35 days    | Not Tested   | Ran 35 days                                                       |
+| **Apr 2012** | Ran 35 days    | Not Tested   | Ran 35 days   |
+| **Jul 2012** | Ran 35 days    | Not Tested   | Ran 35 days   |
+| **Oct 2012** | Ran 35 days    | Not Tested   | Ran 35 days                                                       |
+
+#### Tag 0.4.1:
+
+A model instability was discovered in this tag and has been traced to specific namelist settings.
+
+| Initial Conditions        | **Cheyenne**   | **Theia**    | **Stampede2**                                                     |
+|---------|:--------------:|:------------:|:-----------------------------------------------------------------:|
+| **Jan 2012** | OK             | OK           | OK                                                                |
+| **Apr 2012** | Not Tested.    | Not Tested   | died after 2 hours with saturation vapor pressure table outflow   |
+| **Jul 2012** | Not Tested     | Not Tested   | died after 23 days with saturation vapor pressure table outflow   |
+| **Oct 2012** | Not Tested     | Not Tested   | OK                                                                |
 
 ## Supported Platforms
 
