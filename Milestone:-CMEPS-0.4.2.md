@@ -259,12 +259,11 @@ $ ./xmlchange ROOTPE_ICE=1008
 This will double the default number of PETs used for the ATM component and will assign 648 cores to ATM and CPL (Mediator), 360 cores to OCN and 360 cores to ICE components. In this setup, all the model components run concurrently and PETs will be distributed as 0-647 for ATM and CPL, 648-1007 for OCN and 1008-1367 for ICE components. Note that the PETs that are assigned to ATM component (FV3GFS) also includes the IO tasks (_write\_tasks\_per\_group_), which the default value set as 48. The real number of PETs that is used by the ATM component is 600 (648-48).
 
 To change the default PET layout **permanently** for a specific case:
-
 ```
-# Go to main configuration file used to define PET layout
+Go to main configuration file used to define PET layout
 $ cd /path/to/UFSCOMP/components/fv3/cime_config
-# And find specific case in config_PETs.xml file and edit ntasks and rootpe elements in the XML file.
-# For example, a%C384.+oi%tx0.25v1 is used to modify default PET layout for c384_t025 case. 
+And find specific case in config_PETs.xml file and edit ntasks and rootpe elements in the XML file.
+For example, a%C384.+oi%tx0.25v1 is used to modify default PET layout for c384_t025 case. 
 ```
 
 ### How do I change the layout namelist option for FV3GFS?
