@@ -157,7 +157,7 @@ A model instability was discovered in this tag and has been traced to specific n
 | **Jan 2012** | Ran 35 days    | Ran 35 days       | Ran 35 days                                                  |
 | **Apr 2012** | Not Tested     | Not Tested   | Died after 2 hours with saturation vapor pressure table outflow   |
 | **Jul 2012** | Not Tested     | Not Tested   | Died after 23 days with saturation vapor pressure table outflow   |
-| **Oct 2012** | Not Tested     | Not Tested   | OK                                                                |
+| **Oct 2012** | Not Tested     | Not Tested   | Ran 35 days                                                                |
 
 ## Supported Platforms
 
