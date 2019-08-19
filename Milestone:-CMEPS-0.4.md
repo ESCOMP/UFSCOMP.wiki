@@ -6,13 +6,13 @@ CMEPS leverages the Earth System Modeling Framework ([ESMF](https://www.earthsys
 
 This is not an official release of the UFS S2S application, but a prototype system being used to evaluate specific aspects of CMEPS and the CIME workflow. There were two tags released with this version, 0.4.1 and 0.4.2. Documentation for both is presented below.
 
-#### Tag 0.4.2:
+### Tag 0.4.2:
 Changes relative to [CMEPS 0.3](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.3) are:
 
 * (Code change) The FV3GFS namelist is now properly handled by CIME, with support for changing PET layout and write component tasks. Several PET layout configurations have been verified to run on the supported platforms.
 * (Diagnostics added) An initial performance [timing table](https://github.com/ESCOMP/UFSCOMP/wiki/Timing-Tables) was created including sample timings on NCAR's Cheyenne and TACC's Stampede2 using different PET layouts.
 
-#### Tag 0.4.1:
+### Tag 0.4.1:
 Changes relative to [CMEPS 0.3](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.3) are:
 
 * (Code change) The FV3GFS namelist is now properly handled by CIME, with support for changing PET layout and write component tasks. Several PET layout configurations have been verified to run on the supported platforms.
@@ -25,7 +25,7 @@ Changes relative to [CMEPS 0.3](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone
 
 This milestone uses the same versions of model components as CMEPS 0.3, but has an updated mediator code. The specified tags for the components are as follows: 
 
-#### Tag 0.4.2:
+### Tag 0.4.2:
 
    * **UFSCOMP**: cmeps\_v0.4.2
    
@@ -37,7 +37,7 @@ This milestone uses the same versions of model components as CMEPS 0.3, but has 
      * **MOM**: cmeps\_v0.3
      * **CICE**: cmeps\_v0.3.1 (just includes modifications to work with newer version of mediator 0.4)
 
-#### Tag 0.4.1:
+### Tag 0.4.1:
 
    * **UFSCOMP**: cmeps\_v0.4.1
    
@@ -139,7 +139,7 @@ The warm start sequence, shown below, is for the main time integration loop. It 
 
 * The tables below show results for tags 0.4.2 and 0.4.1 on three platforms (Cheyenne/NCAR, Stampede2/XSEDE and Theia/NOAA) for this milestone.
 
-#### Tag 0.4.2:
+### Tag 0.4.2:
 
 | Initial Conditions     | **Cheyenne**   | **Theia**    | **Stampede2**                                                     |
 |---------|:--------------:|:------------:|:-----------------------------------------------------------------:|
@@ -148,15 +148,15 @@ The warm start sequence, shown below, is for the main time integration loop. It 
 | **Jul 2012** | Ran 35 days    | Not Tested   | Ran 35 days   |
 | **Oct 2012** | Ran 35 days    | Not Tested   | Ran 35 days                                                       |
 
-#### Tag 0.4.1:
+### Tag 0.4.1:
 
 A model instability was discovered in this tag and has been traced to specific namelist settings.
 
 | Initial Conditions        | **Cheyenne**   | **Theia**    | **Stampede2**                                                     |
 |---------|:--------------:|:------------:|:-----------------------------------------------------------------:|
-| **Jan 2012** | OK             | OK           | OK                                                                |
-| **Apr 2012** | Not Tested.    | Not Tested   | died after 2 hours with saturation vapor pressure table outflow   |
-| **Jul 2012** | Not Tested     | Not Tested   | died after 23 days with saturation vapor pressure table outflow   |
+| **Jan 2012** | Ran 35 days    | Ran 35 days       | Ran 35 days                                                  |
+| **Apr 2012** | Not Tested     | Not Tested   | Died after 2 hours with saturation vapor pressure table outflow   |
+| **Jul 2012** | Not Tested     | Not Tested   | Died after 23 days with saturation vapor pressure table outflow   |
 | **Oct 2012** | Not Tested     | Not Tested   | OK                                                                |
 
 ## Supported Platforms
@@ -172,7 +172,7 @@ Currently, the UFSCOMP, [CMEPS](https://github.com/ESCOMP/CMEPS.git), [CIME](htt
 
 **To download, run and build:**
 
-To clone UFSCOMP umbrella repository and checkout its components,
+Instructions are shown for the latest 0.4.2 tag. To clone UFSCOMP umbrella repository and checkout its components,
 
 ```
 $ git clone https://github.com/ESCOMP/UFSCOMP.git
@@ -504,7 +504,12 @@ After a run completes, the timing information is copied into the `timing` direct
 
 The purpose of the validation is to show that components used in the UFS Subseasonal-to-Seasonal system (FV3GFS, MOM6, and CICE5) coupled through the CMEPS Mediator (both 0.3 and 0.4 versions) show similar physical results as the three components coupled through the NEMS Mediator. While the aim of this milestone is not validating CMEPS modeling system scientifically against the NEMS Mediator (labeled NEMS-BM1) and available observations, only the results from January initial conditions from are analyzed and presented. The results of Theia/NOAA platform is used in this section to be consistent with the 0.3 milestone. 
 
-**Note that the results provided in the validation section is belong to UFSCOMP cmeps\_v0.4.1 tag that uses flux\_convergence=0.01 and flux\_max\_iteration=5 for CMEPS mediator and h2o_phys is set as _.true._ in FV3GFS namelist file.**
+**Note that the results provided in the validation section are for the UFSCOMP cmeps\_v0.4.1 tag that uses flux\_convergence=0.01 and flux\_max\_iteration=5 for CMEPS mediator and h2o_phys is set as _.true._ in FV3GFS namelist file.**
+
+### Tag 0.4.2
+Validation results are not available. Documentation for these results will likely fall under milestone CMEPS v0.5.
+
+### Tag 0.4.1:
 
 **Used software environment**: 
 
@@ -517,7 +522,7 @@ The purpose of the validation is to show that components used in the UFS Subseas
 | **ESMF**     | ESMF 8.0.0 bs38    | ESMF 8.0.0 bs38           | esmf/8.0.0bs38    |     
 
 
-### Sea Ice
+#### Sea Ice
 
 The comparison of the simulated sea ice concentration (Fig. 1a-b), thickness (Fig. 2a-b) and total ice area (Fig. 3a-b) for the NEMS-BM1, CMEPS-BM1 (v0.3) and CMEPS-BM1 (v0.4) simulations are given in this section. In general, CMEPS-BM1 (v0.4) is able to reproduce the main characteristics and spatial distribution of the sea ice and its evolution in time for both Northern and Southern Hemisphere, when it is compared with NEMS-BM1 and CMEPS-BM1 (v0.3). While the only modified component is the mediator for this milestone, the minor difference in the results is explained with the changes and improvements in the mediator component itself.
 
@@ -546,7 +551,7 @@ The results of total ice area time series indicates that CMEPS-BM1 (v0.4) has si
 | <img src="images/cmeps_v0.4/SH.aice.jpg"> |
 | *Figure 3b: Comparison of total ice area time series in the Southern Hemisphere for January 2012 initial conditions.* |
 
-### Sea Surface Temperature
+#### Sea Surface Temperature
 
 As a part of analysis of CMEPS-BM1 simulations, both spatial and temporal analysis of SST field is performed. Figure 4 and 5 shows the SST anomaly maps, which is derived from the results of the NEMS-BM1 and CMEPS-BM1 (v0.3 and v0.4) simulations for 30 January 2012. As it can be seen from the figures, NEMS-BM1 and CMEPS-BM1 (v0.4) simulations are consistent and there is no spatial systematic bias between the simulations. In general the bias between model simulations are less than 0.5 <sup>o</sup>C. The comparison of CMEPS-BM1 v0.3 and v0.4 simulations are also have similar bias pattern which is slightly stronger than the comparison of NEMS-BM1.
 
@@ -567,7 +572,7 @@ Figures 6 show the evolution of SST for each defined sub-region (see Figure 4 on
 | <img src="images/cmeps_v0.4/plot_SST_1d_20120101.png"> |
 | *Figure 6: SST time-series for January 2012 initial conditions.* | 
 
-### Surface Heat Flux Components
+#### Surface Heat Flux Components
 
 The initial analysis of the surface heat flux components (shortwave and long-wave radiation, latent and sensible heat fluxes) is summarized in Figures 7 and 8. The comparison of NEMS-BM1 and CMEPS-BM1 (v0.4) indicates that CMEPS-BM1 (v0.4) is able to reproduce spatial distribution of the surface flux components with a region depended slight negative and positive biases (Fig. 7). The largest difference seen in latent heat flux component over the ocean, which might be caused by the bias seen in SST field. Moreover, the bias seen in shortwave radiation is very minor at the beginning of the simulation (not shown in here) and start to increase with time. This might be caused by the change in the atmospheric clouds but detailed analysis of atmospheric model output is required to reveal the real source of the bias and will be done in the future releases of the CMEPS modeling system. Additionally, the difference between CMEPS-BM1 v0.3 and v0.4 runs also shows very similar spatial and temporal bias pattern (Fig. 8). 
 
