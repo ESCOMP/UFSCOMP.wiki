@@ -4,16 +4,28 @@ In this milestone, the Community Mediator for Earth Prediction Systems ([CMEPS](
 
 CMEPS leverages the Earth System Modeling Framework ([ESMF](https://www.earthsystemcog.org/projects/esmf/)) infrastructure, which consists of tools for building and coupling component models, along with the National Unified Operational Capability [(NUOPC) Layer](https://www.earthsystemcog.org/projects/nuopc/), a set of templates and conventions that increases interoperability in ESMF-based systems. The workflow used is the Common Infrastructure for Modeling the Earth ([CIME](http://esmci.github.io/cime/)) community workflow software. 
 
-This is not an official release of the UFS S2S application, but a prototype system being used to evaluate specific aspects of CMEPS and the CIME workflow.
+This is not an official release of the UFS S2S application, but a prototype system being used to evaluate specific aspects of CMEPS and the CIME workflow. There were two tags released with this version, 0.4.1 and 0.4.2. Documentation for both is presented below.
 
+### Tag 0.4.2:
 Changes relative to [CMEPS 0.3](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.3) are:
 
 * (Code change) The FV3GFS namelist is now properly handled by CIME, with support for changing PET layout and write component tasks. Several PET layout configurations have been verified to run on the supported platforms.
 * (Diagnostics added) An initial performance [timing table](https://github.com/ESCOMP/UFSCOMP/wiki/Timing-Tables) was created including sample timings on NCAR's Cheyenne and TACC's Stampede2 using different PET layouts.
 
+### Tag 0.4.1:
+Changes relative to [CMEPS 0.3](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.3) are:
+
+* (Code change) The FV3GFS namelist is now properly handled by CIME, with support for changing PET layout and write component tasks. Several PET layout configurations have been verified to run on the supported platforms.
+* (Namelist change in Mediator) flux_convergence_max_iteration was changed from 2 to 5 to be consistent with NEMS BM-1 runs.
+* (Namelist change in Mediator) flux_convergence is changed from 0.0 to 0.01 to be consistent with NEMS BM-1 runs.
+* (Namelist change in FV3GFS) h2o_phys namelist option is changed from .false. to .true. to be consistent with NEMS-BM1 runs (this requires an additional input file, global_h2oprdlos.f77).
+* (Diagnostics added) An initial performance [timing table](https://github.com/ESCOMP/UFSCOMP/wiki/Timing-Tables) was created including sample timings on NCAR's Cheyenne and TACC's Stampede2 using different PET layouts.
+
 ## Component Versions
 
 This milestone uses the same versions of model components as CMEPS 0.3, but has an updated mediator code. The specified tags for the components are as follows: 
+
+### Tag 0.4.2:
 
    * **UFSCOMP**: cmeps\_v0.4.2
    
@@ -24,6 +36,20 @@ This milestone uses the same versions of model components as CMEPS 0.3, but has 
      * **MOM CIME interface**: cmeps_v0.4
      * **MOM**: cmeps\_v0.3
      * **CICE**: cmeps\_v0.3.1 (just includes modifications to work with newer version of mediator 0.4)
+
+### Tag 0.4.1:
+
+   * **UFSCOMP**: cmeps\_v0.4.1
+   
+     * **CMEPS**: cmeps\_v0.4.1 
+     * **CIME**: cmeps_v0.4.2
+     * **FV3GFS CIME interface**: cmeps\_v0.4.2 
+     * **FV3GFS**: cmeps\_v0.3
+     * **MOM CIME interface**: cmeps_v0.4
+     * **MOM**: cmeps\_v0.3
+     * **CICE**: cmeps\_v0.3.1 (just includes modifications to work with newer version of mediator 0.4)
+
+
 
 ## Grids
 
