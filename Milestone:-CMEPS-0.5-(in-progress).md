@@ -15,7 +15,7 @@ Changes relative to [CMEPS 0.3](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone
 
 This milestone uses the same versions of model components as CMEPS 0.3, but has an updated mediator code. The specified tags for the components are as follows: 
 
-   * **UFSCOMP**: cmeps\_v0.4.2
+   * **UFSCOMP**: cmeps\_v0.5
    
      * **CMEPS**: cmeps\_v0.4.2 (new version of mediator but to create numerically stable modeling system and to be consistent with 0.3 release, _flux\_convergence=0_ and _flux\_max\_iteration=2_ are used)
      * **CIME**: cmeps_v0.4.3
@@ -115,12 +115,14 @@ The warm start sequence, shown below, is for the main time integration loop. It 
 
 * The results of the current modeling system on three platforms (Cheyenne/NCAR, Stampede2/XSEDE and Theia/NOAA) are shown in the following table. Information about Theia is included because the milestone is expected to run successfully there, though this has not been done yet.
 
-| Initial conditions   | **Cheyenne**   | **Theia**    | **Stampede2**    |
+| Initial Conditions     | **Cheyenne**   | **Theia**    | **Stampede2**                                                     |
 |---------|:--------------:|:------------:|:-----------------------------------------------------------------:|
-| **Jan 2012** | Ran 35 days    | Not Tested   | Ran 35 days   |
-| **Apr 2012** | Ran 35 days    | Not Tested   | Ran 35 days   |
-| **Jul 2012** | Ran 35 days    | Not Tested   | Ran 35 days   |
-| **Oct 2012** | Ran 35 days    | Not Tested   | Ran 35 days   |                                                           
+| **Jan 2012** | Ran 35 days    | Ran 29 days\*  | Ran 35 days                                                |
+| **Apr 2012** | Ran 35 days    | Ran 29 days\*  | Ran 35 days                                                |
+| **Jul 2012** | Ran 35 days    | Ran 24 days\*  | Ran 35 days                                                |
+| **Oct 2012** | Ran 35 days    | Ran 24 days\*  | Ran 35 days                                                |
+
+**\* timed out at 8 hours due to the job scheduler limit**                                                          
 
 ## Supported Platforms
 
@@ -131,7 +133,7 @@ The warm start sequence, shown below, is for the main time integration loop. It 
 
 ## Download, Build and Run
 
-Currently, the UFSCOMP, [CMEPS](https://github.com/ESCOMP/CMEPS.git), [CIME](https://github.com/ESMCI/cime.git) and model components [MOM6](https://github.com/NCAR/MOM6.git) and [CICE](https://github.com/mvertens/CESM_CICE5.git) are distributed using public repositories but [FV3GFS](https://github.com/uturuncoglu/FV3) is a private repository on GitHub that requires additional steps to access. The first step is getting a github account if you do not have one, by going to github.com and clicking Sign Up in the upper right. Once you have a github account, please send a mail [here](mailto:turuncu@ucar.edu) to get permission to access the FV3GFS repository.
+Currently, the UFSCOMP, [CMEPS](https://github.com/ESCOMP/CMEPS.git), [CIME](https://github.com/ESMCI/cime.git) and model components [MOM6](https://github.com/NCAR/MOM6.git) and [CICE](https://github.com/mvertens/CESM_CICE5.git) are distributed using public repositories but [FV3GFS](https://github.com/uturuncoglu/FV3) is a private repository on GitHub that requires additional steps to access. The first step is getting a GitHub account if you do not have one, by going to github.com and clicking Sign Up in the upper right. Once you have a GitHub account, please send a mail [here](mailto:turuncu@ucar.edu) to get permission to access the FV3GFS repository.
 
 **To download, run and build:**
 
@@ -141,7 +143,7 @@ To clone UFSCOMP umbrella repository and checkout its components,
 $ git clone https://github.com/ESCOMP/UFSCOMP.git
 $ cd UFSCOMP
 # To checkout the tag for this milestone:
-$ git checkout cmeps_v0.4.2
+$ git checkout cmeps_v0.5
 
 # Check out all model components and CIME
 # Note that there is no need to use separate Externals.cfg file for Stampede2 and Theia anymore
