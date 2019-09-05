@@ -143,10 +143,12 @@ The warm start sequence, shown below, is for the main time integration loop. It 
 
 | Initial Conditions     | **Cheyenne**   | **Theia**    | **Stampede2**                                                     |
 |---------|:--------------:|:------------:|:-----------------------------------------------------------------:|
-| **Jan 2012** | Ran 35 days    | Not Tested   | Ran 35 days                                                       |
-| **Apr 2012** | Ran 35 days    | Not Tested   | Ran 35 days   |
-| **Jul 2012** | Ran 35 days    | Not Tested   | Ran 35 days   |
-| **Oct 2012** | Ran 35 days    | Not Tested   | Ran 35 days                                                       |
+| **Jan 2012** | Ran 35 days    | Ran 29 days\*  | Ran 35 days                                                |
+| **Apr 2012** | Ran 35 days    | Ran 29 days\*  | Ran 35 days                                                |
+| **Jul 2012** | Ran 35 days    | Ran 24 days\*  | Ran 35 days                                                |
+| **Oct 2012** | Ran 35 days    | Ran 24 days\*  | Ran 35 days                                                |
+
+**\* timed out at 8 hours due to the job scheduler limit**
 
 ### Tag 0.4.1:
 
