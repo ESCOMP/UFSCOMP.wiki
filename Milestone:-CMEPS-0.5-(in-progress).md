@@ -467,6 +467,170 @@ After a run completes, the timing information is copied into the `timing` direct
 
 ## Validation
 
-The purpose of the validation is to show that components used in the UFS Subseasonal-to-Seasonal system (FV3GFS, MOM6, and CICE5) coupled through the CMEPS Mediator (both 0.3 and 0.4 versions) show similar physical results as the three components coupled through the NEMS Mediator. No validation plots are available yet for this milestone tag.
+The purpose of the validation is to show that components used in the UFS Subseasonal-to-Seasonal system (FV3GFS, MOM6, and CICE5) coupled through the CMEPS Mediator (0.5 version) show similar physical results as the three components coupled through the NEMS Mediator. No validation plots are available yet for this milestone tag. This section includes the result of the simulations that are performed on Theia, NOAA platform.
+
+### Sea Ice
+
+The comparison of the simulated total ice area time-series for the NEMS-BM1, CMEPS-BM1 (v0.5) simulations are given in Fig. 1. It is shown that both NEMS-BM1, CMEPS-BM1 (v0.5) simulations produces very similar temporal behavior in the Northern Hemisphere for all four initial condition but they are differs in the Southern Hemisphere especially for July and October initial conditions.
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.5/NH.aice.jpg"> |
+| *Figure 1a: Comparison of total ice area time series in the Northern Hemisphere for all initial conditions.* |
+| <img src="images/cmeps_v0.5/SH.aice.jpg"> |
+| *Figure 1b: Comparison of total ice area time series in the Southern Hemisphere for all initial conditions.* |
 
 
+In addition to the total ice area time-series, sea ice concentration and thickness are also compared for the NEMS-BM1, CMEPS-BM1 (v0.5) simulations (Fig. 2-9) . In general, CMEPS-BM1 (v0.5) is able to reproduce the main characteristics and spatial distribution of the sea ice for both Northern and Southern Hemisphere, when it is compared with NEMS-BM1 and CMEPS-BM1 (v0.5). The results also reveal that the spatial distribution of ice concentration is overestimated by CMEPS-BM1 (v0.5) in the Southern Hemisphere for April and July cases. While the only modified component is the mediator for this milestone, the minor difference in the results relative to the v0.3 is explained with the changes and improvements in the mediator component itself. 
+
+#### January
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.5/NH.aice.20120101.jpg"> |
+| *Figure 2a: Comparison of spatial distribution of ice concentration (aice) in the Northern Hemisphere on the last day of the simulation (2012-01-23) for the run with January 2012 initial conditions.* |
+| <img src="images/cmeps_v0.5/SH.aice.20120101.jpg"> |
+| *Figure 2b: Comparison of spatial distribution of ice concentration (aice) in the Southern Hemisphere on last day of the simulation (2012-01-23) for the run with January 2012 initial conditions.* |
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.5/SH.hi.20120101.jpg"> |
+| *Figure 3a: Comparison of spatial distribution of ice thickness (hi) in the Southern Hemisphere on last day of the simulation (2012-01-23) for the run with January 2012 initial conditions.* |
+| <img src="images/cmeps_v0.5/SH.hi.20120101.jpg"> |
+| *Figure 3b: Comparison of spatial distribution of ice thickness (hi) in the Southern Hemisphere on last day of the simulation (2012-01-23) for the run with January 2012 initial conditions.* |
+
+#### April
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.5/NH.aice.20120401.jpg"> |
+| *Figure 4a: Comparison of spatial distribution of ice concentration (aice) in the Northern Hemisphere on the last day of the simulation (2012-04-23) for the run with April 2012 initial conditions.* |
+| <img src="images/cmeps_v0.5/SH.aice.20120401.jpg"> |
+| *Figure 4b: Comparison of spatial distribution of ice concentration (aice) in the Southern Hemisphere on last day of the simulation (2012-04-23) for the run with April 2012 initial conditions.* |
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.5/SH.hi.20120401.jpg"> |
+| *Figure 5a: Comparison of spatial distribution of ice thickness (hi) in the Southern Hemisphere on last day of the simulation (2012-04-23) for the run with April 2012 initial conditions.* |
+| <img src="images/cmeps_v0.5/SH.hi.20120401.jpg"> |
+| *Figure 5b: Comparison of spatial distribution of ice thickness (hi) in the Southern Hemisphere on last day of the simulation (2012-04-23) for the run with April 2012 initial conditions.* |
+
+#### July
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.5/NH.aice.20120701.jpg"> |
+| *Figure 6a: Comparison of spatial distribution of ice concentration (aice) in the Northern Hemisphere on the last day of the simulation (2012-07-23) for the run with July 2012 initial conditions.* |
+| <img src="images/cmeps_v0.5/SH.aice.20120701.jpg"> |
+| *Figure 6b: Comparison of spatial distribution of ice concentration (aice) in the Southern Hemisphere on last day of the simulation (2012-07-23) for the run with July 2012 initial conditions.* |
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.5/SH.hi.20120701.jpg"> |
+| *Figure 7a: Comparison of spatial distribution of ice thickness (hi) in the Southern Hemisphere on last day of the simulation (2012-07-23) for the run with July 2012 initial conditions.* |
+| <img src="images/cmeps_v0.5/SH.hi.20120701.jpg"> |
+| *Figure 7b: Comparison of spatial distribution of ice thickness (hi) in the Southern Hemisphere on last day of the simulation (2012-07-23) for the run with July 2012 initial conditions.* |
+
+
+#### October
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.5/NH.aice.20121001.jpg"> |
+| *Figure 8a: Comparison of spatial distribution of ice concentration (aice) in the Northern Hemisphere on the last day of the simulation (2012-10-23) for the run with October 2012 initial conditions.* |
+| <img src="images/cmeps_v0.5/SH.aice.20121001.jpg"> |
+| *Figure 8b: Comparison of spatial distribution of ice concentration (aice) in the Southern Hemisphere on last day of the simulation (2012-10-23) for the run with October 2012 initial conditions.* |
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.5/SH.hi.20121001.jpg"> |
+| *Figure 9a: Comparison of spatial distribution of ice thickness (hi) in the Southern Hemisphere on last day of the simulation (2012-10-23) for the run with October 2012 initial conditions.* |
+| <img src="images/cmeps_v0.5/SH.hi.20121001.jpg"> |
+| *Figure 9b: Comparison of spatial distribution of ice thickness (hi) in the Southern Hemisphere on last day of the simulation (2012-10-23) for the run with October 2012 initial conditions.* |
+
+### Sea Surface Temperature
+
+As a part of analysis of CMEPS-BM1 simulation, both spatial and temporal analysis of SST field is performed. Figure 10a-d shows the SST anomaly maps, which is derived from the results of the NEMS-BM1 and CMEPS-BM1 (v0.5) simulations for January, April, July and October 2012. As it can be seen from spatial plots, CMEPS-BM1 (v0.5) is able to reproduce the main spatial characteristics of NEMS-BM1 simulations along with slight differences but there is no persistent systematic error in the results such as strong negative or positive bias in a particular region.   
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.5/plot_2d_sst_2012012800.png"> | 
+| *Figure 10a: SST map of NEMS-BM1 and CMEPS-BM1 v0.5 for 28 January 2012.* |
+| <img src="images/cmeps_v0.5/plot_2d_sst_2012042800.png"> | 
+| *Figure 10b: SST map of NEMS-BM1 and CMEPS-BM1 v0.5 for 28 April 2012.* | 
+| <img src="images/cmeps_v0.5/plot_2d_sst_2012072300.png"> | 
+| *Figure 10c: SST map of NEMS-BM1 and CMEPS-BM1 v0.5 for 23 July 2012.* | 
+| <img src="images/cmeps_v0.5/plot_2d_sst_2012102300.png"> | 
+| *Figure 10d: SST map of NEMS-BM1 and CMEPS-BM1 v0.5 for 23 October 2012.* |   
+
+
+Figure 11 shows the evolution of SST for each defined sub-region (see Figure 4 on [0.3 milestone page](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.3)). The results of CMEPS-BM1 (v0.5) simulations are consistent with the results of NEMS-BM1 simulation along with slight differences, which might be related to the differences seen in the surface flux component.
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.5/plot_1d_sst_201201.png"> | 
+| *Figure 11a: Time series of NEMS-BM1 and CMEPS-BM1 v0.5 for January 2012 initial condition.* |
+| <img src="images/cmeps_v0.5/plot_1d_sst_201204.png"> | 
+| *Figure 11b: Time series of NEMS-BM1 and CMEPS-BM1 v0.5 for April 2012 initial condition.* | 
+| <img src="images/cmeps_v0.5/plot_1d_sst_201207.png"> | 
+| *Figure 11c: Time series of NEMS-BM1 and CMEPS-BM1 v0.5 for July 2012 initial condition.* | 
+| <img src="images/cmeps_v0.5/plot_1d_sst_201210.png"> | 
+| *Figure 11d: Time series of NEMS-BM1 and CMEPS-BM1 v0.5 for October 2012 initial condition.* | 
+
+### Surface Heat Flux Components
+
+The initial analysis of the surface heat flux components (shortwave and long-wave radiation, latent and sensible heat fluxes) is summarized in following figures for four initial conditions. The comparison of NEMS-BM1 and CMEPS-BM1 (v0.5) indicates that CMEPS-BM1 (v0.5) is able to reproduce main characteristics of the temporal behavior of NEMS-BM1 simulation first two weeks and model results start diverging after that. In this case, the internal variability of the modeling system start to dominate the solution.
+
+#### January
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.5/plot_1d_sw_201201.png"> |
+| *Figure 12a: Time-series of shortwave radiation for January 2012 initial conditions.* |
+| <img src="images/cmeps_v0.5/plot_1d_lw_201201.png"> |
+| *Figure 12b: Time-series of longwave radiation for January 2012 initial conditions.* | 
+| <img src="images/cmeps_v0.5/plot_1d_latent_201201.png"> |
+| *Figure 12c: Time-series of latent heat for January 2012 initial conditions.* | 
+| <img src="images/cmeps_v0.5/plot_1d_sensible_201201.png"> |
+| *Figure 12d: Time-series of sensible heat for January 2012 initial conditions.* |   
+
+
+#### April
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.5/plot_1d_sw_201204.png"> |
+| *Figure 13a: Time-series of shortwave radiation for April 2012 initial conditions.* |
+| <img src="images/cmeps_v0.5/plot_1d_lw_201204.png"> |
+| *Figure 13b: Time-series of longwave radiation for April 2012 initial conditions.* | 
+| <img src="images/cmeps_v0.5/plot_1d_latent_201204.png"> |
+| *Figure 13c: Time-series of latent heat for April 2012 initial conditions.* | 
+| <img src="images/cmeps_v0.5/plot_1d_sensible_201204.png"> |
+| *Figure 13d: Time-series of sensible heat for April 2012 initial conditions.* |   
+
+#### July
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.5/plot_1d_sw_201207.png"> |
+| *Figure 14a: Time-series of shortwave radiation for July 2012 initial conditions.* |
+| <img src="images/cmeps_v0.5/plot_1d_lw_201207.png"> |
+| *Figure 14b: Time-series of longwave radiation for July 2012 initial conditions.* | 
+| <img src="images/cmeps_v0.5/plot_1d_latent_201207.png"> |
+| *Figure 14c: Time-series of latent heat for July 2012 initial conditions.* | 
+| <img src="images/cmeps_v0.5/plot_1d_sensible_201207.png"> |
+| *Figure 14d: Time-series of sensible heat for July 2012 initial conditions.* | 
+
+
+#### October
+
+|   |
+|:-:|
+| <img src="images/cmeps_v0.5/plot_1d_sw_201210.png"> |
+| *Figure 15a: Time-series of shortwave radiation for October 2012 initial conditions.* |
+| <img src="images/cmeps_v0.5/plot_1d_lw_201210.png"> |
+| *Figure 15b: Time-series of longwave radiation for October 2012 initial conditions.* | 
+| <img src="images/cmeps_v0.5/plot_1d_latent_201210.png"> |
+| *Figure 15c: Time-series of latent heat for October 2012 initial conditions.* | 
+| <img src="images/cmeps_v0.5/plot_1d_sensible_201210.png"> |
+| *Figure 15d: Time-series of sensible heat for October 2012 initial conditions.* |
