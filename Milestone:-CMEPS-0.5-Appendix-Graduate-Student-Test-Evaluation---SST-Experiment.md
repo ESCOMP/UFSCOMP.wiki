@@ -16,7 +16,7 @@ In order to perform the test, the model is run without the modification for 5 da
 
 ### Performing the Test
 
-Please refer to [Build and Run section](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.4#download-build-and-run) on CMEPS 0.4 milestone page for specific instructions.
+Please refer to [Build and Run section](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.5#download-build-and-run) on CMEPS 0.5 milestone page for specific instructions.
 
 To perform this test, you will need:
 * an account on either theia, cheyenne, or Stampede2 computers and an allocation where you can charge the runs.
@@ -25,7 +25,7 @@ To perform this test, you will need:
 #### Perform a 5-day run with the default configuration.
 **1.** Create a new case called "REF" and perform a run following the instructions on the Download, Build and Run page. 
 
-**2.** The results of the simulation can be checked quicky with the methods explained in the [Looking at Outputs](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.4-Appendix---Graduate-Student-Test-Code-Evaluation_SST#looking-at-outputs) section. 
+**2.** The results of the simulation can be checked quicky with the methods explained in the [Looking at Outputs](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.5-Appendix---Graduate-Student-Test-Code-Evaluation_SST#looking-at-outputs) section. 
 
 #### Perform a 5-day run with modified SST.
 
