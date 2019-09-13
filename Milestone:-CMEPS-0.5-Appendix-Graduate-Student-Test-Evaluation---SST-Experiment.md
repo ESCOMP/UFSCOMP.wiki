@@ -4,13 +4,13 @@
 
 This test assesses how easy it is to access, run, and modify source code to perform a sensitivity experiment with a coupled atmosphere-ocean-ice model. It is an example of a code evaluation following the "[graduate student test](https://ufscommunity.org/#/science/gst)," which assesses how easy it is for a graduate student to use forecast code in their research. 
 
-[The model code is described here.](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.4) The sea surface temperature (SST), which is provided by the ocean model component (Modular Ocean Model 6 or MOM6) to other system components, will be increased by 2&deg;C by modifying a specific source file in the ocean model "cap". 
+[The model code is described here.](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.5) The sea surface temperature (SST), which is provided by the ocean model component (Modular Ocean Model 6 or MOM6) to other system components, will be increased by 2&deg;C by modifying a specific source file in the ocean model "cap". 
 
 The term "cap" is used because it is a small software layer that sits on top of model component code, making calls into it and exposing its data structures in a standard way. 
 
 As a result of the increased SST provided by the MOM6 ocean model, the surface heat flux components (especially latent heat flux, or evaporation from the ocean surface) in the surface boundary will change and impact the coupled model results. The changes in the model result will not be same for all regions due to the local effects (e.g. latitude, distance to the ocean), and two-way feedback mechanism between atmosphere-ocean and ice-ocean components and their non-linear interaction. 
 
-In order to perform the test, the model is run without the modification for 5 days, and then the output is compared to the output from the same configuration with the increased SST. As described on the CMEPS 0.4 milestone page, both runs are performed by running the cold start sequence for one hour first, and then using the mediator restart option (MEDIATOR_READ_RESTART=TRUE) to run the warm start sequence for 5 days.
+In order to perform the test, the model is run without the modification for 5 days, and then the output is compared to the output from the same configuration with the increased SST. As described on the CMEPS 0.5 milestone page, both runs are performed by running the cold start sequence for one hour first, and then using the mediator restart option (MEDIATOR_READ_RESTART=TRUE) to run the warm start sequence for 5 days.
 
 **Note:** The January 2012 initial condition is the default and is used in the rest of the document. 
 
