@@ -2,9 +2,9 @@
 
 ### Test Description
 
-This test assesses how easy it is to access, run, and modify source code to perform a sensitivity experiment with a coupled FV3GFS-MOM6-CICE5 model. It is an example of a code evaluation following the "[graduate student test](https://ufscommunity.org/#/science/gst)", which assesses how easy it is for a graduate student to use forecast code in their research. 
+This test assesses how easy it is to access, run, and modify source code to perform a sensitivity experiment with a coupled atmosphere-ocean-ice model. It is an example of a code evaluation following the "[graduate student test](https://ufscommunity.org/#/science/gst)", which assesses how easy it is for a graduate student to use forecast code in their research. 
 
-[The FV3-MOM6-CICE5 model code is described here.](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.4) The sea surface temperature (SST), which is provided by the ocean model component (MOM6) to other system components, will be increased by 2&deg;C by modifying a specific source file in the ocean model "cap". 
+[The model code is described here.](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.4) The sea surface temperature (SST), which is provided by the ocean model component (MOM6) to other system components, will be increased by 2&deg;C by modifying a specific source file in the ocean model "cap". 
 
 The term "cap" is used because it is a small software layer that sits on top of model component code, making calls into it and exposing its data structures in a standard way. 
 
