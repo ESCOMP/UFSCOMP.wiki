@@ -469,7 +469,7 @@ After a run completes, the timing information is copied into the `timing` direct
 
 The purpose of the validation is to show that components used in the UFS Subseasonal-to-Seasonal system (FV3GFS, MOM6, and CICE5) coupled through the CMEPS Mediator (0.5 version) show similar physical results as the three components coupled through the NEMS Mediator. This section includes the result of the simulations that were performed on Theia.
 
-This milestone was validated against Benchmark 1 (BM-1), which was organized by the NOAA Environmental Modeling Center. The BM-1 milestone was a preliminary effort to validate the coupled FV3GFS-MOM6-CICE5 system, which uses the NEMS mediator. It showed that the BM-1 code could run a set of CFSR-based initial conditions for January, April, July and October for a seven year period (2011-2017), each run for 35 days. More complete results and initial conclusions from BM-1 are available here. In some plots, this CMEPS 0.5 milestone is referred to as CMEPS-BM1.
+This milestone was validated against Benchmark 1 (BM-1), which was organized by the NOAA Environmental Modeling Center. The BM-1 milestone was a preliminary effort to validate the coupled FV3GFS-MOM6-CICE5 system, which uses the NEMS mediator. It showed that the BM-1 code could run a set of CFSR-based initial conditions for January, April, July and October for a seven year period (2011-2017), each run for 35 days. More complete results and initial conclusions from BM-1 are [available here](https://drive.google.com/drive/folders/1-nvaaJuqbYHvkNrP24KynnGY__WJhqPq?usp=sharing). In some plots, this CMEPS 0.5 milestone is referred to as CMEPS-BM1.
 
 ### Sea Ice
 
