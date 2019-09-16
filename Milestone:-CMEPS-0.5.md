@@ -467,11 +467,13 @@ After a run completes, the timing information is copied into the `timing` direct
 
 ## Validation
 
-The purpose of the validation is to show that components used in the UFS Subseasonal-to-Seasonal system (FV3GFS, MOM6, and CICE5) coupled through the CMEPS Mediator (0.5 version) show similar physical results as the three components coupled through the NEMS Mediator. No validation plots are available yet for this milestone tag. This section includes the result of the simulations that are performed on Theia, NOAA platform.
+The purpose of the validation is to show that components used in the UFS Subseasonal-to-Seasonal system (FV3GFS, MOM6, and CICE5) coupled through the CMEPS Mediator (0.5 version) show similar physical results as the three components coupled through the NEMS Mediator. This section includes the result of the simulations that were performed on Theia.
+
+This milestone was validated against Benchmark 1 (BM-1), which was organized by the NOAA Environmental Modeling Center. The BM-1 milestone was a preliminary effort to validate the coupled FV3GFS-MOM6-CICE5 system, which uses the NEMS mediator. It showed that the BM-1 code could run a set of CFSR-based initial conditions for January, April, July and October for a seven year period (2011-2017), each run for 35 days. More complete results and initial conclusions from BM-1 are available here. In some plots, this CMEPS 0.5 milestone is referred to as CMEPS-BM1.
 
 ### Sea Ice
 
-The comparison of the simulated total ice area time-series for the NEMS-BM1, CMEPS-BM1 (v0.5) simulations are given in Fig. 1. It is shown that both NEMS-BM1, CMEPS-BM1 (v0.5) simulations produces very similar temporal behavior in the Northern Hemisphere for all four initial condition but they are differs in the Southern Hemisphere especially for July and October initial conditions.
+The comparison of the simulated total ice area time-series for the NEMS-BM1, CMEPS-BM1 simulations are given in Fig. 1. It is shown that both NEMS-BM1, CMEPS-BM1 simulations produce very similar temporal behavior in the Northern Hemisphere for all four initial condition but they differ in the Southern Hemisphere especially for July and October initial conditions.
 
 |   |
 |:-:|
@@ -481,7 +483,7 @@ The comparison of the simulated total ice area time-series for the NEMS-BM1, CME
 | *Figure 1b: Comparison of total ice area time series in the Southern Hemisphere for all initial conditions.* |
 
 
-In addition to the total ice area time-series, sea ice concentration and thickness are also compared for the NEMS-BM1, CMEPS-BM1 (v0.5) simulations (Fig. 2-9) . In general, CMEPS-BM1 (v0.5) is able to reproduce the main characteristics and spatial distribution of the sea ice for both Northern and Southern Hemisphere, when it is compared with NEMS-BM1 and CMEPS-BM1 (v0.5). The results also reveal that the spatial distribution of ice concentration is overestimated by CMEPS-BM1 (v0.5) in the Southern Hemisphere for April and July cases. While the only modified component is the mediator for this milestone, the minor difference in the results relative to the v0.3 is explained with the changes and improvements in the mediator component itself. 
+In addition to the total ice area time-series, sea ice concentration and thickness are also compared for the NEMS-BM1, and CMEPS-BM1 simulations (Fig. 2-9) . In general, CMEPS-BM1 is able to reproduce the main characteristics and spatial distribution of the sea ice for both Northern and Southern Hemisphere, when it is compared with NEMS-BM1 and CMEPS-BM1. The results also reveal that the spatial distribution of ice concentration is overestimated by CMEPS-BM1 in the Southern Hemisphere for April and July cases. While the only modified component is the mediator for this milestone, the minor difference in the results relative to CMEPS v0.3 is explained with the changes in the mediator component itself. 
 
 #### January
 
@@ -550,7 +552,7 @@ In addition to the total ice area time-series, sea ice concentration and thickne
 
 ### Sea Surface Temperature
 
-As a part of analysis of CMEPS-BM1 simulation, both spatial and temporal analysis of SST field is performed. Figure 10a-d shows the SST anomaly maps, which is derived from the results of the NEMS-BM1 and CMEPS-BM1 (v0.5) simulations for January, April, July and October 2012. As it can be seen from spatial plots, CMEPS-BM1 (v0.5) is able to reproduce the main spatial characteristics of NEMS-BM1 simulations along with slight differences but there is no persistent systematic error in the results such as strong negative or positive bias in a particular region.   
+As a part of analysis of CMEPS-BM1 simulation, both spatial and temporal analysis of SST field is performed. Figure 10a-d shows the SST anomaly maps, which is derived from the results of the NEMS-BM1 and CMEPS-BM1 simulations for January, April, July and October 2012. CMEPS-BM1 is able to reproduce the main spatial characteristics of NEMS-BM1 simulations along with slight differences. There is no persistent systematic error in the results such as strong negative or positive bias in a particular region.   
 
 |   |
 |:-:|
@@ -564,7 +566,7 @@ As a part of analysis of CMEPS-BM1 simulation, both spatial and temporal analysi
 | *Figure 10d: SST map of NEMS-BM1 and CMEPS-BM1 v0.5 for 23 October 2012.* |   
 
 
-Figure 11 shows the evolution of SST for each defined sub-region (see Figure 4 on [0.3 milestone page](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.3)). The results of CMEPS-BM1 (v0.5) simulations are consistent with the results of NEMS-BM1 simulation along with slight differences, which might be related to the differences seen in the surface flux component.
+Figure 11 shows the evolution of SST for each defined sub-region (see Figure 4 on [0.3 milestone page](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.3)). The results of CMEPS-BM1 simulations are consistent with the results of NEMS-BM1 simulation along with slight differences, which might be related to the differences seen in the surface flux variables.
 
 |   |
 |:-:|
@@ -577,9 +579,9 @@ Figure 11 shows the evolution of SST for each defined sub-region (see Figure 4 o
 | <img src="images/cmeps_v0.5/plot_1d_sst_201210.png"> | 
 | *Figure 11d: Time series of NEMS-BM1 and CMEPS-BM1 v0.5 for October 2012 initial condition.* | 
 
-### Surface Heat Flux Components
+### Surface Heat Flux Variables
 
-The initial analysis of the surface heat flux components (shortwave and long-wave radiation, latent and sensible heat fluxes) is summarized in following figures for four initial conditions. The comparison of NEMS-BM1 and CMEPS-BM1 (v0.5) indicates that CMEPS-BM1 (v0.5) is able to reproduce main characteristics of the temporal behavior of NEMS-BM1 simulation first two weeks and model results start diverging after that. In this case, the internal variability of the modeling system start to dominate the solution.
+The initial analysis of the surface heat flux variables (shortwave and long-wave radiation, latent and sensible heat fluxes) is summarized in following figures for four initial conditions. The comparison of NEMS-BM1 and CMEPS-BM1 indicates that CMEPS-BM1 is able to reproduce main characteristics of the temporal behavior of NEMS-BM1 simulation first two weeks and model results start diverging after that. In this case, the internal variability of the modeling system starts to dominate the solution.
 
 #### January
 
