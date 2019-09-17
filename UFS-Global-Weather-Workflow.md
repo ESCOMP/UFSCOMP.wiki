@@ -12,6 +12,9 @@ $ git checkout app_fv3gfs
 # Set GIT_AUTHOR_NAME environment variable as Vlab user name
 $ export GIT_AUTHOR_NAME=ufuk.turuncoglu
 
+# Check out all model components and CIME
+$ ./manage_externals/checkout_externals
+
 # Go to CIME scripts directory
 $ cd cime/scripts
 
