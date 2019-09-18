@@ -36,7 +36,8 @@ $ ./case.build
 
 # Change configuration options such as start time, wall clock limit for schedular, simulation time
 $ ./xmlchange DOUT_S=FALSE
-$ ./xmlchange STOP_N=1
+$ ./xmlchange STOP_OPTION=nhours
+$ ./xmlchange STOP_N=36
 $ ./xmlchange RUN_REFDATE=2016-10-03
 $ ./xmlchange RUN_STARTDATE=2016-10-03
 $ ./xmlchange JOB_WALLCLOCK_TIME=00:30:00
