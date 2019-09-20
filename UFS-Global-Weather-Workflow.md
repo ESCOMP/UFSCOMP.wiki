@@ -54,11 +54,11 @@ $ export PROJECT=[PROJECT ID]
 # C shell (csh, tcsh)
 $ setenv PROJECT [PROJECT ID]
 
-# Create UFS Global Weather Workflow case using the name "global_workflow" (the user can choose any name)
-$ ./create_newcase --compset UFS_Weather --res C96 --case global_workflow_4 --workflow-case fv3gfs_global --driver nuopc --run-unsupported
+# Create UFS Global Weather Workflow case using the name "fv3gfs_global_app" (the user can choose any name)
+$ ./create_newcase --compset UFS_Weather --res C96 --case fv3gfs_global_app --workflow-case fv3gfs_global --driver nuopc --run-unsupported
 
 # Setup case
-$ cd global_workflow
+$ cd fv3gfs_global_app
 $ ./case.setup
 
 # Build it (standalone FV3GFS)
