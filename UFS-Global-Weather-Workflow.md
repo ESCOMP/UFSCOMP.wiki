@@ -2,6 +2,7 @@ This page describes a demonstration of the Unified Forecast System (UFS) Global 
 
 This prototype workflow leverages recent capabilities added to CIME that support creating more sophisticated sequences of tasks, such as model runs that include separate pre- and post-processing jobs.  These jobs can be submitted as separate jobs to a batch queuing system, including job dependencies, or a more robust workflow management system, such as Cylc.
 
+In this demonstration workflow, the user will take several steps to download the FV3GFS code, create an experiment "case", build the code, and then submit the 3-step workflow.  The pre-processor used is CHGRES and it will read in a static set of inputs and produce input files for FV3GFS in C96 resolution.  Then a short forecast is run using these inputs.  After the forecast, the post-processor, UPP, is executed to produce grib2 output.
 
 ## Limitations and Known Bugs
 
