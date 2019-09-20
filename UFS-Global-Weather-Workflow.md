@@ -1,6 +1,6 @@
 This page describes a demonstration of the Unified Forecast System (UFS) Global Weather application with the Common Infrastructure for Modeling the Earth (CIME) workflow.  CIME is being considered as a candidate for the upcoming UFS public release and the prototype here provides a working example of a three-step workflow including a pre-processing, forecast, and post-processing step.
 
-This prototype workflow leverages recent capabilities added to CIME that support creating more sophisticated sequences of tasks, such as model runs that include separate pre- and post-processing jobs.  
+This prototype workflow leverages recent capabilities added to CIME that support creating more sophisticated sequences of tasks, such as model runs that include separate pre- and post-processing jobs.  These jobs can be submitted as separate jobs to a batch queuing system, including job dependencies, or a more robust workflow management system, such as Cylc.
 
 
 ## Limitations and Known Bugs
