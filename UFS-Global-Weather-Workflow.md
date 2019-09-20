@@ -25,7 +25,7 @@ $ export PROJECT=[PROJECT ID]
 $ setenv PROJECT [PROJECT ID]
 
 # Create UFS Global Weather Workflow case using the name "global_workflow" (the user can choose any name)
-$ ./create_newcase --compset GLOBAL_WORKFLOW --res C96 --case global_workflow --driver nuopc --run-unsupported
+$ ./create_newcase --compset GLOBAL_WORKFLOW --res C96 --case global_workflow --workflow-case global_workflow --driver nuopc --run-unsupported
 
 # Setup case
 $ cd global_workflow
@@ -42,7 +42,6 @@ $ ./xmlchange RUN_REFDATE=2016-10-03
 $ ./xmlchange RUN_STARTDATE=2016-10-03
 $ ./xmlchange JOB_WALLCLOCK_TIME=00:30:00
 $ ./xmlchange USER_REQUESTED_WALLTIME=00:30:00
-$ ./xmlchange PRERUN_SCRIPT="`./xmlquery -p RUNDIR | awk '{print $2}'`/chgres_cube.sh"
 
 # Add following file to user_nl_cpl
 component_list = "ATM"
@@ -50,10 +49,18 @@ component_list = "ATM"
 # Modify env_mach_specific.xml and add or change following items with appropriate ones
 # On Cheyenne:
 # <env name="UGCSINPUTPATH">/glade/scratch/turuncu/fv3gfs/fv3_gfdlmprad</env>
+# <env name="CHGRES_NML">/glade/scratch/turuncu/fv3gfs/chgres.test/config.C96.nml</env>
 # <env name="CHGRES_BIN">/glade/work/turuncu/UFS/UFS_UTILS/exec/chgres_cube.exe</env>
-# <env name="CHGRES_NPROC">36</env>
+# <env name="NCEP_POST_BIN">/glade/work/turuncu/UFS/GLB_WRKF/sorc/gfs_post.fd/exec/ncep_post</env>
+# <env name="LD_LIBRARY_PATH">/glade/work/turuncu/UFS/REQ_LIBS/jasper-1.900.1/lib:/usr/lib64:/glade/u/apps/ch/os/lib64:$ENV{LD_LIBRARY_PATH}</env>
 
-# Note: You might need to copy C96_mosaic.nc file into fv3_gfdlmprad/INPUT directory
+# Note: You might need to copy following files to input directory (UGCSINPUTPATH)
+# For chgres:
+# - C96_mosaic.nc file into /INPUT
+# For gfs.post:
+# - postxconfig-NT.txt
+# - params_grib2_tbl_new
+# - itaga.012, itaga.024, itaga.036
 
 # To submit simulation,
 $ ./case.submit
