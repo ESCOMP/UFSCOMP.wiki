@@ -2,6 +2,8 @@ This page describes a demonstration of the Unified Forecast System (UFS) Global 
 
 ## Limitations and Known Bugs
 
+The current version of the application can be considered as a prototype to demonstrate the availability of end-to-end workflow for global forecast application and the components of the application uses their own branches.
+
 **chgres:**
 
 * The namelist file such as _config.C96.nml_ is not handled by CIME yet.
