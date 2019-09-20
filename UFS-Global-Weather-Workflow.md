@@ -14,17 +14,11 @@ This prototype workflow leverages recent capabilities added to CIME that support
 **Limited communication to user about workflow status**
 - When the user runs the workflow, three jobs are submitted to the batch queuing system: pre-process, forecast, post-process.  However, there is currently limited information provided to the user about the status of each job. A consistent mechanism is needed to communicate back to the user information about each job in the workflow.
 
-**chgres:**
-
-* The namelist file such as _config.C96.nml_ is not handled by CIME yet.
-
-**FV3GFS:**
-
-* Even CIME could handle _diag\_table_, _input.nml_ and _model\_configure_ files, the files are copied over input directory (defined as _UGCSINPUTPATH_ in _env\_mach\_specific.xml_ file) to be consistent with the pre- and post-processing tools. There is an issue that the changes in the _diag\_table_ could lead to error in post-processing step.  
-
-**gfs.post:**
-
-* The namelist files such as _postxconfig-NT.txt_, _params\_grib2\_tbl\_new_ and _itaga.*_ for post-processing is not handled by CIME yet.  
+**Several namelist files and inputs are hard coded**
+- The namelist and some input files for CHGRES and UPP (gfs.post) are copied in from static directories and do not take into account grid resolutions, forecast period, etc.  CIME needs to be extended to better support these namelist files.
+    - *CHGRES*: The namelist file such as _config.C96.nml_ is not handled by CIME yet.
+    - *FV3GFS:* Even though CIME could handle _diag\_table_, _input.nml_ and _model\_configure_ files, the files are overwritten (defined as _UGCSINPUTPATH_ in _env\_mach\_specific.xml_ file) to be consistent with the pre- and post-processing tools. There is an issue that the changes in the _diag\_table_ could lead to error in post-processing step.  
+    - *gfs.post:* The namelist files such as _postxconfig-NT.txt_, _params\_grib2\_tbl\_new_ and _itaga.*_ for post-processing is not handled by CIME yet.  
 
 ## Supported Platforms
 
