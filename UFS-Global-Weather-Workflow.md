@@ -5,7 +5,8 @@ This prototype workflow leverages recent capabilities added to CIME that support
 
 ## Limitations and Known Bugs
 
-The current version of the application can be considered as a prototype to demonstrate the availability of end-to-end workflow for global forecast application and the components of the application uses their own branches.
+**Proof of concept implementation**
+- This is a _proof of concept implementation_ of the global workflow and has not undergone significant testing, and does not yet meet robustness requirements required for any software release. There are a number of known issues that were intentionally not addressed in order to rapidly deliver an end-to-end workflow suitable for a high-level evaluation.
 
 **chgres:**
 
@@ -22,6 +23,10 @@ The current version of the application can be considered as a prototype to demon
 ## Supported Platforms
 
 * Cheyenne/NCAR
+
+## Prerequisites
+- The user must have access to NOAA's VLab with [SSH keys set up](https://vlab.ncep.noaa.gov/code-review/#/settings/ssh-keys).  This is a temporary requirement and will go away when FV3GFS is on GitHub.
+
 
 ## Download, Build and Run
 
