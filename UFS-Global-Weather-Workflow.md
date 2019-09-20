@@ -1,6 +1,26 @@
 This page describes a demonstration of the Unified Forecast System (UFS) Global Weather application with the Common Infrastructure for Modeling the Earth (CIME) workflow.  CIME is being considered as a candidate for the upcoming UFS public release and the prototype here provides a limited working example of a three-step workflow including a pre-processing, forecast, and post-processing step.
 
-To clone UFSCOMP umbrella repository, checkout its components and run:
+## Limitations and Known Bugs
+
+**chgres:**
+
+* The namelist file such as _config.C96.nml_ is not handled by CIME yet.
+
+**FV3GFS:**
+
+* Even CIME could handle _diag\_table_, _input.nml_ and _model\_configure_ files, the files are copied over input directory (defined as _UGCSINPUTPATH_ in _env\_mach\_specific.xml_ file) to be consistent with the pre- and post-processing tools. There is an issue that the changes in the _diag\_table_ could lead to error in post-processing step.  
+
+**gfs.post:**
+
+* The namelist files such as _postxconfig-NT.txt_, _params\_grib2\_tbl\_new_ and _itaga.*_ for post-processing is not handled by CIME yet.  
+
+## Supported Platforms
+
+* Cheyenne/NCAR
+
+## Download, Build and Run
+
+**To download, run and build:**
 
 ```
 $ git clone https://github.com/ESCOMP/UFSCOMP.git
