@@ -11,6 +11,9 @@ This prototype workflow leverages recent capabilities added to CIME that support
 **Pre-processor, post-processor, and dependent libraries must be on the machine**
 - This workflow assumes that the pre-processor, post-processor and their dependent libraries are already installed on the system. They are not downloaded or built with the model code.  Significant effort was required to install all of the dependencies.
 
+**Limited communication to user about workflow status**
+- When the user runs the workflow, three jobs are submitted to the batch queuing system: pre-process, forecast, post-process.  However, there is currently limited information provided to the user about the status of each job. A consistent mechanism is needed to communicate back to the user information about each job in the workflow.
+
 **chgres:**
 
 * The namelist file such as _config.C96.nml_ is not handled by CIME yet.
