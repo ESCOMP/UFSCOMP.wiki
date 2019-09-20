@@ -8,6 +8,9 @@ This prototype workflow leverages recent capabilities added to CIME that support
 **Proof of concept implementation**
 - This is a _proof of concept implementation_ of the global workflow and has not undergone significant testing, and does not yet meet robustness requirements required for any software release. There are a number of known issues that were intentionally not addressed in order to rapidly deliver an end-to-end workflow suitable for a high-level evaluation.
 
+**Pre-processor, post-processor, and dependent libraries must be on the machine**
+- This workflow assumes that the pre-processor, post-processor and their dependent libraries are already installed on the system. They are not downloaded or built with the model code.  Significant effort was required to install all of the dependencies.
+
 **chgres:**
 
 * The namelist file such as _config.C96.nml_ is not handled by CIME yet.
