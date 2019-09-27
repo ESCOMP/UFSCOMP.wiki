@@ -112,7 +112,7 @@ As a part of the tutorial, the atmospheric model output will be examined briefly
 
 **Alternative 1:**
 
-A simple way to look at the difference is to use the combination of [netCDF Operators (NCO)](http://nco.sourceforge.net) and [Ncview](http://meteora.ucsd.edu/~pierce/ncview_home_page.html). To use those tools, following modules need to be loaded.
+A simple way to look at the difference is to use the combination of [netCDF Operators (NCO)](http://nco.sourceforge.net) and [Ncview](http://meteora.ucsd.edu/~pierce/ncview_home_page.html). To use those tools, the following modules need to be loaded.
 
 ```
 # On Cheyenne: 
@@ -127,20 +127,20 @@ module load nco
 module load ncview
 ```
 
-Then, NCO (ncdiff command) can be used to calculate difference between two different NetCDF file.
+Then, NCO (ncdiff command) can be used to calculate the difference between two different NetCDF files.
 
 ```
 ncdiff /scratch/01118/tg803972/ufs.s2s.c384_t025.sst_2/run/ufs.s2s.c384_t025.sst_2.mom6.sfc._2012_01_04_75600.nc /scratch/01118/tg803972/ufs.s2s.c384_t025.jan.ref/run/ufs.s2s.c384_t025.jan.ref.mom6.sfc._2012_01_04_75600.nc diff.nc
 ```
 
-and the result file (_diff.nc_) can be visualized by ncview
+The resulting file (_diff.nc_) can be visualized by ncview.
 
 ```
 # Do not forget to use -X option when you login using ssh to forward X-window
 ncview diff.nc
 ```
 
-if you get error like following when you run ncview command just log out and log in again,
+If you get an error like the following when you run the ncview command, just log out and log in again.
 
 ```
 Copyright (C) 1993 through 2015, David W. Pierce
@@ -151,23 +151,22 @@ Note: could not open file /home1/01118/tg803972/.ncviewrc for reading
 Error: Can't open display: localhost:58.0
 ```
 
-a simple output of ncview command can be seen as following,
+A simple output of the ncview command can be seen as the following:
 
 | Screenshot of ncview |
 |:-:|
 | <img src="images/cmeps_v0.4/screen_shot_tutorial_2_a.png"> |
 
 
-This alternative method can be applied to any other pair of NetCDF files to look at different datasets and variables, which is not supported by given NCL script. It is also possible to modify NCL scripts to do that but it requires experience in programming and NCL scripting.
+This method can be applied to any other pair of NetCDF files to look at different datasets and variables, which are not supported by a given NCL script. It is also possible to modify NCL scripts to do that but it requires experience in programming and NCL scripting.
 
 **Alternative 2:**
 
-In FV3GFS, the surface variables are stored in the files with _sfcf_ prefix and they are written as hourly interval for first 12-hours of simulation and 3-hourly interval in the rest. In addition, each time step is stored in a separate file. This data output behavior is controlled with the FV3GFS namelist file called (_input.nml_ and _diag.table_) and can be modified to get desired output.
+In FV3GFS, the surface variables are stored in the files with a _sfcf_ prefix and they are written at hourly intervals for the first 12-hours of simulation and at 3-hour intervals for the rest. Each time step is stored in a separate file. This data output behavior is controlled with the FV3GFS namelist file called (_input.nml_ and _diag.table_) and can be modified to get the desired output.
 
-In this analysis, the latent heat flux from atmospheric model output will be processed. For this purpose, NCAR Command Language ([NCL](https://www.ncl.ucar.edu)) can be used. The simple NCL scripts that could be used to create 2d spatial difference plot can be downloaded from **[here](files/cmeps_v0.4/plot_2d_atmos.ncl)**. 
+For this experiment, the latent heat flux from the atmospheric model output will be processed using the NCAR Command Language ([NCL](https://www.ncl.ucar.edu)). The simple NCL scripts needed to create 2d spatial difference plots can be downloaded from **[here](files/cmeps_v0.4/plot_2d_atmos.ncl)**. 
 
-
-The script needs to be slightly modified to create latent heat plot. In this case, it is required to edit _parameters_ section of the script (_plot\_2d\_atmos.ncl_) first as following,
+The script needs to be slightly modified to create the latent heat plot. First edit the _parameters_ section of the script (_plot\_2d\_atmos.ncl_) as follows:
 
 ```
 ...
@@ -177,9 +176,9 @@ The script needs to be slightly modified to create latent heat plot. In this cas
 ...  
 ```
 
-In this case, the _time\_step_ parameter indicates the time step (in hours) to create plot. In this example, it is set to _120_ (end of the 5-days simulation) but it could be changed to analyze other dates (see the run directory for the list of available time steps). _lhtfl\_ave_ is selected as a **_variable_** to create plot but it is also possible select other variables if they are defined in the NCL script. Lastly, **_basedir_** need to be changed to point **_SCRATCH_** directory that stores the simulation results. **This directory will be different and needs to be changed in your case.** Note that NCL script automatically selects the correct file based on the selected option in the _parameters_ section.
+The _time\_step_ parameter indicates the time step (in hours). In this example, it is set to _120_ (end of the 5-days simulation) but it could be changed to analyze other dates (see the run directory for the list of available time steps). _lhtfl\_ave_ is selected as a **_variable_** to create the plot but it is also possible to select other variables if they are defined in the NCL script. Next, the **_basedir_** needs to be changed to point to the **_SCRATCH_** directory that stores the simulation results. **This directory will be different and needs to be changed in your case.** Note that the NCL script automatically selects the correct file based on the selected option in the _parameters_ section.
 
-Then, case names must be changed in the _dataset_ section. The default script uses _ufs.s2s.c384_t025.jan.jun26.ref_ as a nem for REF and _ufs.s2s.c384_t025.jan.jun26.sst\_2_ for SST_2 simulations but these might be changed to case names used in the simulations.   
+The case names must be changed in the _dataset_ section. The default script uses _ufs.s2s.c384_t025.jan.jun26.ref_ as a name for REF and _ufs.s2s.c384_t025.jan.jun26.sst\_2_ for SST_2 simulations but these could be changed to the case names used in the simulations.   
 
 ```
 ...
@@ -188,7 +187,7 @@ Then, case names must be changed in the _dataset_ section. The default script us
 ... 
 ``` 
 
-Then, NCL script can be run with following commands,
+The NCL script can be run with the following commands:
 
 ```
 # Load NCL module 
@@ -203,7 +202,7 @@ module load ncl
 ncl plot_2d_atmos.ncl
 ```
 
-and it will produce a pdf file (_plot\_2d\_atmos\_lhtfl\_ave.pdf_) with the output as shown in Fig. 1a.
+This will produce a pdf file (_plot\_2d\_atmos\_lhtfl\_ave.pdf_) with the output as shown in Fig. 1a.
 
 |   |
 |:-:|
@@ -211,7 +210,7 @@ and it will produce a pdf file (_plot\_2d\_atmos\_lhtfl\_ave.pdf_) with the outp
 | *Figure 1a: Map of latent heat flux (_lhtfl\_ave_, W/m<sup>2</sup>) and the difference for July 2012 initial condition on 2012-01-05.* |
 
 
-Just by changing variable name to _tprcp_ and running provided NCL script creates spatial distribution of the total precipitation and the difference between two runs (Fig. 1b).
+Just by changing the variable name to _tprcp_, running the provided NCL script creates a spatial distribution of the total precipitation and the difference between two runs (Fig. 1b).
 
 |   |
 |:-:|
