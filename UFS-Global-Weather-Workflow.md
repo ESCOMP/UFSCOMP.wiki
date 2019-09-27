@@ -99,3 +99,288 @@ component_list = "ATM"
 # To submit simulation,
 $ ./case.submit
 ```
+
+## FAQ
+
+### How can i add new task to existing workflow?
+
+The workflow called _fv3gfs\_global_ is defined in _config\_workflow.xml_, which is under cime/config/cesm/machines directory. To add new task to the existing workflow, user need to follow certain steps that is explained below 
+
+* Edit _config\_workflow.xml_ and add new task
+
+  The current workflow looks like following,
+
+  ```
+  ...
+   <workflow_jobs case="fv3gfs_global">
+    <!-- order matters, with no-batch jobs will be run in the order listed here -->
+    <job name="case.chgres.run">
+      <template>template.chgres.run</template>
+      <prereq>$BUILD_COMPLETE</prereq>
+      <runtime_parameters>
+        <task_count>36</task_count>
+        <tasks_per_node>36</tasks_per_node>
+        <walltime>0:20:00</walltime>
+      </runtime_parameters>
+    </job>
+    <job name="case.run">
+      <template>template.case.run</template>
+      <dependency>case.chgres.run</dependency>
+      <prereq>$BUILD_COMPLETE and not $TEST</prereq>
+    </job>
+    <job name="case.test">
+      <template>template.case.test</template>
+      <prereq>$BUILD_COMPLETE and $TEST</prereq>
+    </job>
+    <job name="case.gfs_post.run">
+      <template>template.gfs_post.run</template>
+      <dependency>case.run</dependency>
+      <prereq>$BUILD_COMPLETE</prereq>
+      <runtime_parameters>
+        <task_count>8</task_count>
+        <tasks_per_node>8</tasks_per_node>
+        <walltime>0:20:00</walltime>
+      </runtime_parameters>
+    </job>
+    <job name="case.st_archive">
+      <template>template.st_archive</template>
+      <!-- If DOUT_S is true and case.run (or case.test) exits successfully then run st_archive-->
+      <dependency>case.run or case.test</dependency>
+      <prereq>$DOUT_S</prereq>
+      <runtime_parameters>
+        <task_count>1</task_count>
+        <tasks_per_node>1</tasks_per_node>
+        <walltime>0:20:00</walltime>
+      </runtime_parameters>
+    </job>
+  </workflow_jobs>
+  ...
+  ```
+
+  and includes _case.chgres.run_, _case.run_, _case.test_, _case.gfs\_post.run_ and _case.st\_archive_ tasks. In this case,   **template** entry defines the template script to perform specific task and **dependency** and **prereq** entries are used to define dependencies and prerequests among the individual tasks.
+  
+  The following part includes step by step information to add example task (downloading input data for chgres) to the existing workflow. 
+  
+  Lets add following task just before _case.chgres.run_
+  
+  ```
+    <job name="case.getdata.run">
+      <template>template.getdata.run</template>
+      <prereq>$BUILD_COMPLETE</prereq>
+      <runtime_parameters>
+        <task_count>1</task_count>
+        <tasks_per_node>1</tasks_per_node>
+        <walltime>0:20:00</walltime>
+      </runtime_parameters>
+    </job>
+  ```
+  
+  In this case, new _case.getdata.run_ task will run on single core to download data. 
+  
+  It is also neccecary to add dependency to _case.chgres.run_ for _case.getdata.run_ as follows
+  
+  ```
+    <job name="case.chgres.run">
+      <template>template.chgres.run</template>
+      <dependency>case.getdata.run</dependency>
+      <prereq>$BUILD_COMPLETE</prereq>
+      <runtime_parameters>
+        <task_count>36</task_count>
+        <tasks_per_node>36</tasks_per_node>
+        <walltime>0:20:00</walltime>
+      </runtime_parameters>
+    </job>
+  ```  
+  
+* Create appropriate template script for the task
+
+  The _template.cgetdata.run_ script that is defined in the previous step basically downloads most recent data from [NOMADS](https://nomads.ncep.noaa.gov) data server using wget command.
+
+
+  ```
+  #!/bin/bash
+  {{ batchdirectives }}
+
+  # Goto run directory
+  rundir=`./xmlquery --value RUNDIR`
+  echo "run dir is $rundir"
+  cd $rundir
+
+  # Get list of files from NOMAD server
+  rm -f *.html
+  wget -O index.html https://nomads.ncep.noaa.gov/pub/data/nccf/com/gfs/prod
+
+  # Retrive most recent one
+  idir=`cat index.html | grep 'gdas\.' | tail -n 1 | awk -F\" '{print $2}'`
+  wget "https://nomads.ncep.noaa.gov/pub/data/nccf/com/gfs/prod/${idir}00/gdas.t00z.sfcanl.nemsio"
+  wget "https://nomads.ncep.noaa.gov/pub/data/nccf/com/gfs/prod/${idir}00/gdas.t00z.atmanl.nemsio"
+  ```
+
+And, the regular commands that is explained in the Download, Build and Run section can be used to run the workflow with newly added task.
+
+**Note:** In the current implementation, _config.C96.nml_ file is not generated automatically by CIME workflow and it is copied from the directory pointed by **$CHGRES_NML** environment variable. To process new input with **chgres**, _config.C96.nml_ file need to be edited and _data\_dir\_input\_grid_ namelist option must to point the run directory. 
+
+### How can i see/check the steps in my workflow?
+
+A good way to see what _case.submit_ will do, is to first call **_preview\_run_**, which will output the environment for your run along with the batch submit and mpirun commands. The following is the example output for _fv3gfs\_global_ workflow.
+
+```
+# Check out all model components and CIME
+$ cd [CASE_DIRECTORY]
+$ ./preview_run
+
+CASE INFO:
+  nodes: 5
+  total tasks: 150
+  tasks per node: 36
+  thread count: 1
+
+BATCH INFO:
+  FOR JOB: case.getdata.run
+    ENV:
+      module command is /glade/u/apps/ch/opt/lmod/7.5.3/lmod/lmod/libexec/lmod python purge 
+      module command is /glade/u/apps/ch/opt/lmod/7.5.3/lmod/lmod/libexec/lmod python load ncarenv/1.2 intel/19.0.2 esmf_libs mkl mpt/2.19 netcdf-mpi/4.6.1 pnetcdf/1.11.0 ncarcompilers/0.5.0
+      Setting Environment OMP_NUM_THREADS=1
+      Setting Environment OMP_STACKSIZE=1024M
+      Setting Environment TMPDIR=/glade/scratch/turuncu
+      Setting Environment MPI_TYPE_DEPTH=16
+      Setting Environment MPI_IB_CONGESTED=1
+      Setting Environment ESMFMKFILE=/glade/work/turuncu/ESMF/8.0.0b48/lib/libO/Linux.intel.64.mpt.default/esmf.mk
+      Setting Environment ESMF_RUNTIME_PROFILE=ON
+      Setting Environment ESMF_RUNTIME_PROFILE_OUTPUT=SUMMARY
+      Setting Environment UGCSINPUTPATH=/glade/scratch/turuncu/fv3gfs/fv3_gfdlmprad
+      Setting Environment UGCSFIXEDFILEPATH=/glade/work/turuncu/FV3GFS/fix_am
+      Setting Environment UGCSADDONPATH=/glade/work/turuncu/FV3GFS/addon
+      Setting Environment CHGRES_NML=/glade/scratch/turuncu/fv3gfs/chgres.test/config.C96.nml
+      Setting Environment CHGRES_BIN=/glade/work/turuncu/UFS/UFS_UTILS/exec/chgres_cube.exe
+      Setting Environment NCEP_POST_BIN=/glade/work/turuncu/UFS/GLB_WRKF/sorc/gfs_post.fd/exec/ncep_post
+      Setting Environment LD_LIBRARY_PATH=/glade/u/home/dunlap/YAML-INSTALL/lib:/glade/work/turuncu/UFS/REQ_LIBS/jasper-1.900.1/lib:/usr/lib64:/glade/u/apps/ch/os/lib64:/glade/u/apps/ch/opt/mpt_fmods/2.19/intel/19.0.2:/glade/u/apps/ch/opt/mpt/2.19/lib:/glade/u/apps/opt/intel/2019u2/mkl/lib/intel64:/glade/u/apps/opt/intel/2019u2/tbb/lib/intel64/gcc4.7:/glade/u/apps/opt/intel/2019u2/compilers_and_libraries/linux/lib/intel64:/glade/u/home/dunlap/YAML-INSTALL/lib:/glade/u/home/turuncu/progs/esmf-7.1.0b30/install_dir/lib/libO/Linux.intel.64.intelmpi.default:/glade/u/home/turuncu/progs/python-2.7.16/lib:/ncar/opt/slurm/latest/lib:/glade/u/apps/ch/os/usr/lib64:/glade/u/apps/ch/os/usr/lib:/glade/u/apps/ch/os/lib64:/glade/u/apps/ch/os/lib
+      Setting Environment TMPDIR=/glade/scratch/turuncu
+      Setting Environment MPI_USE_ARRAY=false
+      Setting Environment OMP_NUM_THREADS=1
+
+    SUBMIT CMD:
+      qsub -q share -l walltime=0:20:00 -A P93300606  .case.getdata.run
+
+  FOR JOB: case.chgres.run
+    ENV:
+      module command is /glade/u/apps/ch/opt/lmod/7.5.3/lmod/lmod/libexec/lmod python purge 
+      module command is /glade/u/apps/ch/opt/lmod/7.5.3/lmod/lmod/libexec/lmod python load ncarenv/1.2 intel/19.0.2 esmf_libs mkl mpt/2.19 netcdf-mpi/4.6.1 pnetcdf/1.11.0 ncarcompilers/0.5.0
+      Setting Environment OMP_NUM_THREADS=1
+      Setting Environment OMP_STACKSIZE=1024M
+      Setting Environment TMPDIR=/glade/scratch/turuncu
+      Setting Environment MPI_TYPE_DEPTH=16
+      Setting Environment MPI_IB_CONGESTED=1
+      Unsetting Environment MPI_USE_ARRAY
+      Setting Environment ESMFMKFILE=/glade/work/turuncu/ESMF/8.0.0b48/lib/libO/Linux.intel.64.mpt.default/esmf.mk
+      Setting Environment ESMF_RUNTIME_PROFILE=ON
+      Setting Environment ESMF_RUNTIME_PROFILE_OUTPUT=SUMMARY
+      Setting Environment UGCSINPUTPATH=/glade/scratch/turuncu/fv3gfs/fv3_gfdlmprad
+      Setting Environment UGCSFIXEDFILEPATH=/glade/work/turuncu/FV3GFS/fix_am
+      Setting Environment UGCSADDONPATH=/glade/work/turuncu/FV3GFS/addon
+      Setting Environment CHGRES_NML=/glade/scratch/turuncu/fv3gfs/chgres.test/config.C96.nml
+      Setting Environment CHGRES_BIN=/glade/work/turuncu/UFS/UFS_UTILS/exec/chgres_cube.exe
+      Setting Environment NCEP_POST_BIN=/glade/work/turuncu/UFS/GLB_WRKF/sorc/gfs_post.fd/exec/ncep_post
+      Setting Environment LD_LIBRARY_PATH=/glade/u/home/dunlap/YAML-INSTALL/lib:/glade/work/turuncu/UFS/REQ_LIBS/jasper-1.900.1/lib:/usr/lib64:/glade/u/apps/ch/os/lib64:/glade/u/apps/ch/opt/mpt_fmods/2.19/intel/19.0.2:/glade/u/apps/ch/opt/mpt/2.19/lib:/glade/u/apps/opt/intel/2019u2/mkl/lib/intel64:/glade/u/apps/opt/intel/2019u2/tbb/lib/intel64/gcc4.7:/glade/u/apps/opt/intel/2019u2/compilers_and_libraries/linux/lib/intel64:/glade/u/home/dunlap/YAML-INSTALL/lib:/glade/work/turuncu/UFS/REQ_LIBS/jasper-1.900.1/lib:/usr/lib64:/glade/u/home/turuncu/progs/esmf-7.1.0b30/install_dir/lib/libO/Linux.intel.64.intelmpi.default:/glade/u/home/turuncu/progs/python-2.7.16/lib:/ncar/opt/slurm/latest/lib:/glade/u/apps/ch/os/usr/lib64:/glade/u/apps/ch/os/usr/lib:/glade/u/apps/ch/os/lib64:/glade/u/apps/ch/os/lib
+      Setting Environment OMP_NUM_THREADS=1
+
+    SUBMIT CMD:
+      qsub -q regular -l walltime=0:20:00 -A P93300606  -W depend=afterok:0  .case.chgres.run
+
+  FOR JOB: case.run
+    ENV:
+      module command is /glade/u/apps/ch/opt/lmod/7.5.3/lmod/lmod/libexec/lmod python purge 
+      module command is /glade/u/apps/ch/opt/lmod/7.5.3/lmod/lmod/libexec/lmod python load ncarenv/1.2 intel/19.0.2 esmf_libs mkl mpt/2.19 netcdf-mpi/4.6.1 pnetcdf/1.11.0 ncarcompilers/0.5.0
+      Setting Environment OMP_NUM_THREADS=1
+      Setting Environment OMP_STACKSIZE=1024M
+      Setting Environment TMPDIR=/glade/scratch/turuncu
+      Setting Environment MPI_TYPE_DEPTH=16
+      Setting Environment MPI_IB_CONGESTED=1
+      Setting Environment ESMFMKFILE=/glade/work/turuncu/ESMF/8.0.0b48/lib/libO/Linux.intel.64.mpt.default/esmf.mk
+      Setting Environment ESMF_RUNTIME_PROFILE=ON
+      Setting Environment ESMF_RUNTIME_PROFILE_OUTPUT=SUMMARY
+      Setting Environment UGCSINPUTPATH=/glade/scratch/turuncu/fv3gfs/fv3_gfdlmprad
+      Setting Environment UGCSFIXEDFILEPATH=/glade/work/turuncu/FV3GFS/fix_am
+      Setting Environment UGCSADDONPATH=/glade/work/turuncu/FV3GFS/addon
+      Setting Environment CHGRES_NML=/glade/scratch/turuncu/fv3gfs/chgres.test/config.C96.nml
+      Setting Environment CHGRES_BIN=/glade/work/turuncu/UFS/UFS_UTILS/exec/chgres_cube.exe
+      Setting Environment NCEP_POST_BIN=/glade/work/turuncu/UFS/GLB_WRKF/sorc/gfs_post.fd/exec/ncep_post
+      Setting Environment LD_LIBRARY_PATH=/glade/u/home/dunlap/YAML-INSTALL/lib:/glade/work/turuncu/UFS/REQ_LIBS/jasper-1.900.1/lib:/usr/lib64:/glade/u/apps/ch/os/lib64:/glade/u/apps/ch/opt/mpt_fmods/2.19/intel/19.0.2:/glade/u/apps/ch/opt/mpt/2.19/lib:/glade/u/apps/opt/intel/2019u2/mkl/lib/intel64:/glade/u/apps/opt/intel/2019u2/tbb/lib/intel64/gcc4.7:/glade/u/apps/opt/intel/2019u2/compilers_and_libraries/linux/lib/intel64:/glade/u/home/dunlap/YAML-INSTALL/lib:/glade/work/turuncu/UFS/REQ_LIBS/jasper-1.900.1/lib:/usr/lib64:/glade/u/home/turuncu/progs/esmf-7.1.0b30/install_dir/lib/libO/Linux.intel.64.intelmpi.default:/glade/u/home/turuncu/progs/python-2.7.16/lib:/ncar/opt/slurm/latest/lib:/glade/u/apps/ch/os/usr/lib64:/glade/u/apps/ch/os/usr/lib:/glade/u/apps/ch/os/lib64:/glade/u/apps/ch/os/lib
+      Setting Environment OMP_NUM_THREADS=1
+
+    SUBMIT CMD:
+      qsub -q regular -l walltime=12:00:00 -A P93300606  -W depend=afterok:1 -v ARGS_FOR_SCRIPT='--resubmit' .case.run
+
+    MPIRUN (job=case.run):
+      mpiexec_mpt -p "%g:"  -np 150  omplace -tm open64  /glade/scratch/turuncu/fv3gfs_global_app/bld/cesm.exe   >> cesm.log.$LID 2>&1 
+
+  FOR JOB: case.gfs_post.run
+    ENV:
+      module command is /glade/u/apps/ch/opt/lmod/7.5.3/lmod/lmod/libexec/lmod python purge 
+      module command is /glade/u/apps/ch/opt/lmod/7.5.3/lmod/lmod/libexec/lmod python load ncarenv/1.2 intel/19.0.2 esmf_libs mkl mpt/2.19 netcdf-mpi/4.6.1 pnetcdf/1.11.0 ncarcompilers/0.5.0
+      Setting Environment OMP_NUM_THREADS=1
+      Setting Environment OMP_STACKSIZE=1024M
+      Setting Environment TMPDIR=/glade/scratch/turuncu
+      Setting Environment MPI_TYPE_DEPTH=16
+      Setting Environment MPI_IB_CONGESTED=1
+      Setting Environment ESMFMKFILE=/glade/work/turuncu/ESMF/8.0.0b48/lib/libO/Linux.intel.64.mpt.default/esmf.mk
+      Setting Environment ESMF_RUNTIME_PROFILE=ON
+      Setting Environment ESMF_RUNTIME_PROFILE_OUTPUT=SUMMARY
+      Setting Environment UGCSINPUTPATH=/glade/scratch/turuncu/fv3gfs/fv3_gfdlmprad
+      Setting Environment UGCSFIXEDFILEPATH=/glade/work/turuncu/FV3GFS/fix_am
+      Setting Environment UGCSADDONPATH=/glade/work/turuncu/FV3GFS/addon
+      Setting Environment CHGRES_NML=/glade/scratch/turuncu/fv3gfs/chgres.test/config.C96.nml
+      Setting Environment CHGRES_BIN=/glade/work/turuncu/UFS/UFS_UTILS/exec/chgres_cube.exe
+      Setting Environment NCEP_POST_BIN=/glade/work/turuncu/UFS/GLB_WRKF/sorc/gfs_post.fd/exec/ncep_post
+      Setting Environment LD_LIBRARY_PATH=/glade/u/home/dunlap/YAML-INSTALL/lib:/glade/work/turuncu/UFS/REQ_LIBS/jasper-1.900.1/lib:/usr/lib64:/glade/u/apps/ch/os/lib64:/glade/u/apps/ch/opt/mpt_fmods/2.19/intel/19.0.2:/glade/u/apps/ch/opt/mpt/2.19/lib:/glade/u/apps/opt/intel/2019u2/mkl/lib/intel64:/glade/u/apps/opt/intel/2019u2/tbb/lib/intel64/gcc4.7:/glade/u/apps/opt/intel/2019u2/compilers_and_libraries/linux/lib/intel64:/glade/u/home/dunlap/YAML-INSTALL/lib:/glade/work/turuncu/UFS/REQ_LIBS/jasper-1.900.1/lib:/usr/lib64:/glade/u/home/turuncu/progs/esmf-7.1.0b30/install_dir/lib/libO/Linux.intel.64.intelmpi.default:/glade/u/home/turuncu/progs/python-2.7.16/lib:/ncar/opt/slurm/latest/lib:/glade/u/apps/ch/os/usr/lib64:/glade/u/apps/ch/os/usr/lib:/glade/u/apps/ch/os/lib64:/glade/u/apps/ch/os/lib
+      Setting Environment TMPDIR=/glade/scratch/turuncu
+      Setting Environment MPI_USE_ARRAY=false
+      Setting Environment OMP_NUM_THREADS=1
+
+    SUBMIT CMD:
+      qsub -q share -l walltime=0:20:00 -A P93300606  -W depend=afterok:2  .case.gfs_post.run
+
+  FOR JOB: case.st_archive
+    ENV:
+      module command is /glade/u/apps/ch/opt/lmod/7.5.3/lmod/lmod/libexec/lmod python purge 
+      module command is /glade/u/apps/ch/opt/lmod/7.5.3/lmod/lmod/libexec/lmod python load ncarenv/1.2 intel/19.0.2 esmf_libs mkl mpt/2.19 netcdf-mpi/4.6.1 pnetcdf/1.11.0 ncarcompilers/0.5.0
+      Setting Environment OMP_NUM_THREADS=1
+      Setting Environment OMP_STACKSIZE=1024M
+      Setting Environment TMPDIR=/glade/scratch/turuncu
+      Setting Environment MPI_TYPE_DEPTH=16
+      Setting Environment MPI_IB_CONGESTED=1
+      Unsetting Environment MPI_USE_ARRAY
+      Setting Environment ESMFMKFILE=/glade/work/turuncu/ESMF/8.0.0b48/lib/libO/Linux.intel.64.mpt.default/esmf.mk
+      Setting Environment ESMF_RUNTIME_PROFILE=ON
+      Setting Environment ESMF_RUNTIME_PROFILE_OUTPUT=SUMMARY
+      Setting Environment UGCSINPUTPATH=/glade/scratch/turuncu/fv3gfs/fv3_gfdlmprad
+      Setting Environment UGCSFIXEDFILEPATH=/glade/work/turuncu/FV3GFS/fix_am
+      Setting Environment UGCSADDONPATH=/glade/work/turuncu/FV3GFS/addon
+      Setting Environment CHGRES_NML=/glade/scratch/turuncu/fv3gfs/chgres.test/config.C96.nml
+      Setting Environment CHGRES_BIN=/glade/work/turuncu/UFS/UFS_UTILS/exec/chgres_cube.exe
+      Setting Environment NCEP_POST_BIN=/glade/work/turuncu/UFS/GLB_WRKF/sorc/gfs_post.fd/exec/ncep_post
+      Setting Environment LD_LIBRARY_PATH=/glade/u/home/dunlap/YAML-INSTALL/lib:/glade/work/turuncu/UFS/REQ_LIBS/jasper-1.900.1/lib:/usr/lib64:/glade/u/apps/ch/os/lib64:/glade/u/apps/ch/opt/mpt_fmods/2.19/intel/19.0.2:/glade/u/apps/ch/opt/mpt/2.19/lib:/glade/u/apps/opt/intel/2019u2/mkl/lib/intel64:/glade/u/apps/opt/intel/2019u2/tbb/lib/intel64/gcc4.7:/glade/u/apps/opt/intel/2019u2/compilers_and_libraries/linux/lib/intel64:/glade/u/home/dunlap/YAML-INSTALL/lib:/glade/work/turuncu/UFS/REQ_LIBS/jasper-1.900.1/lib:/usr/lib64:/glade/u/home/turuncu/progs/esmf-7.1.0b30/install_dir/lib/libO/Linux.intel.64.intelmpi.default:/glade/u/home/turuncu/progs/python-2.7.16/lib:/ncar/opt/slurm/latest/lib:/glade/u/apps/ch/os/usr/lib64:/glade/u/apps/ch/os/usr/lib:/glade/u/apps/ch/os/lib64:/glade/u/apps/ch/os/lib
+      Setting Environment TMPDIR=/glade/scratch/turuncu
+      Setting Environment MPI_USE_ARRAY=false
+      Setting Environment OMP_NUM_THREADS=1
+
+    SUBMIT CMD:
+      qsub -q share -l walltime=0:20:00 -A P93300606  -W depend=afterok:2 -v ARGS_FOR_SCRIPT='--resubmit' case.st_archive
+
+```
+
+### How can i run individual task in the exiting workflow?
+
+The current implementation of the CIME workflow system allows to define the first job submitted in a workflow by using **--job** option in **case.submit** command but it needs to be extended to include an option to run single task from the workflow. The issue under CIME repository is opened for this new feature and can be found in [here](https://github.com/ESMCI/cime/issues/3250#issuecomment-536020645).
+
+An example use of **--job** option:
+
+```
+$ ./case.submit --job case.chgres.run
+```
+In this case, workflow will start from case.chgres.run task.
+
+
+### How can i define new workflow?
+
+Defining new workflow mainly includes similar steps with adding new task to existing workflow. In this case, the whole workflow needs to be defined by considering inter-dependencies of individual tasks. Also note that the workflow names are unique and needs to have different name for different workflows.
