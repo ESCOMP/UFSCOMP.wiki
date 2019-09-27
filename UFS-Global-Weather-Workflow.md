@@ -160,7 +160,7 @@ The workflow called _fv3gfs\_global_ is defined in _config\_workflow.xml_, which
 
   It includes _case.chgres.run_, _case.run_, _case.test_, _case.gfs\_post.run_ and _case.st\_archive_ tasks. For each task, the **template** entry specifies a template script that executes the specific task and **dependency** and **prereq** entries are used to define dependencies and prerequisites among the individual tasks.
   
-  The following part shows how to add an example task (downloading input data for CHGRES) to the existing workflow. **Note that some HPC platforms do not support connecting to the Internet from compute nodes. To that end, the new task defined here will not currently work on Cheyenne. An update to CIME is required to force this particular task to run on the head node, which can connect to the Internet to retrieve the data.  Nonetheless, the example is still relevant for understanding how to add a workflow task.** 
+  The following part shows how to add an example task (downloading input data for CHGRES) to the existing workflow. _Note that some HPC platforms do not support connecting to the Internet from compute nodes. To that end, the new task defined here will not currently work on Cheyenne. An update to CIME is required to force this particular task to run on the head node, which can connect to the Internet to retrieve the data.  Nonetheless, the example is still relevant for understanding how to add a workflow task._ 
   
   Add following task just before _case.chgres.run_:
   
@@ -378,7 +378,7 @@ An example use of the **--job** parameter:
 ```
 $ ./case.submit --job case.chgres.run
 ```
-In this case, the workflow will start from case.chgres.run task and then complete all of the following tasks.
+In this case, the workflow will start from the `case.chgres.run` task and then complete all of the following tasks.
 
 
 ### How can I define an entirely new workflow?
