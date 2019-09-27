@@ -103,13 +103,13 @@ $ ./case.submit
 
 ## FAQ
 
-### How can i add new task to existing workflow?
+### How can I add a new task to existing workflow?
 
-The workflow called _fv3gfs\_global_ is defined in _config\_workflow.xml_, which is under cime/config/cesm/machines directory. To add new task to the existing workflow, user need to follow certain steps that is explained below 
+The workflow called _fv3gfs\_global_ is defined in _config\_workflow.xml_, which is under the cime/config/cesm/machines directory. To add new task to the existing workflow, you need to follow these steps:
 
-* Edit _config\_workflow.xml_ and add new task
+* Edit _config\_workflow.xml_ and add the new task
 
-  The current workflow looks like following,
+  The current workflow XML looks like following:
 
   ```
   ...
@@ -158,9 +158,9 @@ The workflow called _fv3gfs\_global_ is defined in _config\_workflow.xml_, which
   ...
   ```
 
-  and includes _case.chgres.run_, _case.run_, _case.test_, _case.gfs\_post.run_ and _case.st\_archive_ tasks. In this case,   **template** entry defines the template script to perform specific task and **dependency** and **prereq** entries are used to define dependencies and prerequests among the individual tasks.
+  It includes _case.chgres.run_, _case.run_, _case.test_, _case.gfs\_post.run_ and _case.st\_archive_ tasks. For each task, the **template** entry specifies a template script that executes the specific task and **dependency** and **prereq** entries are used to define dependencies and prerequisites among the individual tasks.
   
-  The following part includes step by step information to add example task (downloading input data for chgres) to the existing workflow. **Note that some HPC platforms does not support connecting internet from compute nodes and has restrictions like Cheyenne and Theia. To that end, the new task defined in here will not work on Cheyenne and CIME might be modified to run some part of tasks on head node.** 
+  The following part lists step-by-step information to add example task (downloading input data for chgres) to the existing workflow. **Note that some HPC platforms does not support connecting internet from compute nodes and has restrictions like Cheyenne and Theia. To that end, the new task defined in here will not work on Cheyenne and CIME might be modified to run some part of tasks on head node.** 
   
   Lets add following task just before _case.chgres.run_
   
