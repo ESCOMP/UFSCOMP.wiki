@@ -160,9 +160,9 @@ The workflow called _fv3gfs\_global_ is defined in _config\_workflow.xml_, which
 
   It includes _case.chgres.run_, _case.run_, _case.test_, _case.gfs\_post.run_ and _case.st\_archive_ tasks. For each task, the **template** entry specifies a template script that executes the specific task and **dependency** and **prereq** entries are used to define dependencies and prerequisites among the individual tasks.
   
-  The following part lists step-by-step information to add example task (downloading input data for chgres) to the existing workflow. **Note that some HPC platforms does not support connecting internet from compute nodes and has restrictions like Cheyenne and Theia. To that end, the new task defined in here will not work on Cheyenne and CIME might be modified to run some part of tasks on head node.** 
+  The following part shows how to add an example task (downloading input data for CHGRES) to the existing workflow. **Note that some HPC platforms do not support connecting to the Internet from compute nodes. To that end, the new task defined here will not currently work on Cheyenne. An update to CIME is required to force this particular task to run on the head node, which can connect to the Internet to retrieve the data.  Nonetheless, the example is still relevant for understanding how to add a workflow task.** 
   
-  Lets add following task just before _case.chgres.run_
+  Add following task just before _case.chgres.run_:
   
   ```
     <job name="case.getdata.run">
@@ -178,7 +178,7 @@ The workflow called _fv3gfs\_global_ is defined in _config\_workflow.xml_, which
   
   In this case, new _case.getdata.run_ task will run on single core to download data. 
   
-  It is also neccecary to add dependency to _case.chgres.run_ for _case.getdata.run_ as follows
+  It is also necessary to add a dependency to _case.chgres.run_ for _case.getdata.run_ as follows:
   
   ```
     <job name="case.chgres.run">
@@ -193,10 +193,9 @@ The workflow called _fv3gfs\_global_ is defined in _config\_workflow.xml_, which
     </job>
   ```  
   
-* Create appropriate template script for the task
+* Create the appropriate template script for the task
 
-  The _template.cgetdata.run_ script that is defined in the previous step basically downloads most recent data from [NOMADS](https://nomads.ncep.noaa.gov) data server using wget command.
-
+  The _template.cgetdata.run_ script that is defined in the previous step downloads the most recent data from the [NOMADS](https://nomads.ncep.noaa.gov) data server using the `wget` command.
 
   ```
   #!/bin/bash
@@ -217,13 +216,13 @@ The workflow called _fv3gfs\_global_ is defined in _config\_workflow.xml_, which
   wget "https://nomads.ncep.noaa.gov/pub/data/nccf/com/gfs/prod/${idir}00/gdas.t00z.atmanl.nemsio"
   ```
 
-And, the regular commands that is explained in the Download, Build and Run section can be used to run the workflow with newly added task.
+Now, the commands listed in the Download, Build and Run section can be used to run the workflow with the newly added task.
 
-**Note:** In the current implementation, _config.C96.nml_ file is not generated automatically by CIME workflow and it is copied from the directory pointed by **$CHGRES_NML** environment variable. To process new input with **chgres**, _config.C96.nml_ file need to be edited and _data\_dir\_input\_grid_ namelist option must to point the run directory. 
+**Note:** In the current implementation, _config.C96.nml_ file is not generated automatically by the CIME workflow and it is copied from the directory pointed by the **$CHGRES_NML** environment variable. To process new input with **chgres**, the _config.C96.nml_ file needs to be edited and _data\_dir\_input\_grid_ namelist option must to point the run directory. 
 
-### How can i see/check the steps in my workflow?
+### How can I see/check the steps in my workflow?
 
-A good way to see what _case.submit_ will do, is to first call **_preview\_run_**, which will output the environment for your run along with the batch submit and mpirun commands. The following is the example output for _fv3gfs\_global_ workflow.
+A good way to see what _case.submit_ will do, is to first call **_preview\_run_**, which will output the environment for your run along with the batch submit and mpirun commands. The following is example output for the _fv3gfs\_global_ workflow:
 
 ```
 # Check out all model components and CIME
@@ -370,18 +369,18 @@ BATCH INFO:
 
 ```
 
-### How can i run individual task in the exiting workflow?
+### How can I run an individual task in the exiting workflow?
 
-The current implementation of the CIME workflow system allows to define the first job submitted in a workflow by using **--job** option in **case.submit** command but it needs to be extended to include an option to run single task from the workflow. The issue under CIME repository is opened for this new feature and can be found in [here](https://github.com/ESMCI/cime/issues/3250#issuecomment-536020645).
+The current implementation of the CIME workflow system allows you to define the first job submitted in a workflow by supplying the **--job** parameter to the **case.submit** command.  CIME needs to be extended to include an option to run a single task from the workflow. The issue under CIME repository is opened for this new feature and can be found [here](https://github.com/ESMCI/cime/issues/3250#issuecomment-536020645).
 
-An example use of **--job** option:
+An example use of the **--job** parameter:
 
 ```
 $ ./case.submit --job case.chgres.run
 ```
-In this case, workflow will start from case.chgres.run task.
+In this case, the workflow will start from case.chgres.run task and then complete all of the following tasks.
 
 
-### How can i define new workflow?
+### How can I define an entirely new workflow?
 
-Defining new workflow mainly includes similar steps with adding new task to existing workflow. In this case, the whole workflow needs to be defined by considering inter-dependencies of individual tasks. Also note that the workflow names are unique and needs to have different name for different workflows.
+Defining a new workflow mainly includes similar steps to that of adding a new task to existing workflow. In this case, the whole workflow needs to be defined in the workflow XML file, considering all inter-dependencies of individual tasks. Each workflow must have a unique name.
