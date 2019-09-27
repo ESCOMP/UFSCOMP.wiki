@@ -160,7 +160,7 @@ The workflow called _fv3gfs\_global_ is defined in _config\_workflow.xml_, which
 
   and includes _case.chgres.run_, _case.run_, _case.test_, _case.gfs\_post.run_ and _case.st\_archive_ tasks. In this case,   **template** entry defines the template script to perform specific task and **dependency** and **prereq** entries are used to define dependencies and prerequests among the individual tasks.
   
-  The following part includes step by step information to add example task (downloading input data for chgres) to the existing workflow. 
+  The following part includes step by step information to add example task (downloading input data for chgres) to the existing workflow. **Note that some HPC platforms does not support connecting internet from compute nodes and has restrictions like Cheyenne and Theia. To that end, the new task defined in here will not work on Cheyenne and CIME might be modified to run some part of tasks on head node.** 
   
   Lets add following task just before _case.chgres.run_
   
