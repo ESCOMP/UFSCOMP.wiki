@@ -95,6 +95,7 @@ component_list = "ATM"
 # - postxconfig-NT.txt
 # - params_grib2_tbl_new
 # - itaga.012, itaga.024, itaga.036
+# - nemsfile
 
 # To submit simulation,
 $ ./case.submit
