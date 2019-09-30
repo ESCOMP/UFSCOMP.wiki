@@ -77,7 +77,7 @@ $ ./xmlchange RUN_STARTDATE=2016-10-03
 $ ./xmlchange JOB_WALLCLOCK_TIME=00:30:00
 $ ./xmlchange USER_REQUESTED_WALLTIME=00:30:00
 
-# Add following file to user_nl_cpl
+# Add following line to user_nl_cpl file
 component_list = "ATM"
 
 # Modify env_mach_specific.xml and add or change following items with appropriate ones
