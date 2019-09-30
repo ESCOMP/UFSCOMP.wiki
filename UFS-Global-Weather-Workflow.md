@@ -384,3 +384,23 @@ In this case, the workflow will start from the `case.chgres.run` task and then c
 ### How can I define an entirely new workflow?
 
 Defining a new workflow mainly includes similar steps to that of adding a new task to existing workflow. In this case, the whole workflow needs to be defined in the workflow XML file, considering all inter-dependencies of individual tasks. Each workflow must have a unique name.
+
+### How can I change wall clock time of specific task in the workflow?
+
+This can be done by using _xmlchange_ command as following 
+
+```
+./xmlchange JOB_WALLCLOCK_TIME=0:10 --subgroup case.chgres.run
+```
+
+### How can I change project account that will be used to submit jobs?
+
+There are multiple ways to change project account that is used to submit job:
+
+* Set **PROJECT** environment variable before creating case
+
+* Use _xmlchange_ command to change project account. For example, following command can be used to change project account for **chgres** task (please replace PROJECT ID with an appropriate project number). 
+
+  ```
+  ./xmlchange CHARGE_ACCOUNT=[PROJECT ID] --subgroup case.chgres.run
+  ```
