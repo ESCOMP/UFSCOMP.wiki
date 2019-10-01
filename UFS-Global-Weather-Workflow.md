@@ -390,7 +390,7 @@ Defining a new workflow mainly includes similar steps to that of adding a new ta
 This can be done by using _xmlchange_ command as following 
 
 ```
-./xmlchange JOB_WALLCLOCK_TIME=0:10 --subgroup case.chgres.run
+./xmlchange JOB_WALLCLOCK_TIME=00:10:00 --subgroup case.chgres.run
 ```
 
 ### How can I change project account that will be used to submit jobs?
