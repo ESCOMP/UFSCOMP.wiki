@@ -181,6 +181,8 @@ The workflow called _fv3gfs\_global_ is defined in _config\_workflow.xml_, which
   
   In this case, new _case.getdata_ task will run on single core to download data. 
   
+  Note that the job name used by the scheduler will be the combination of suffix after last dot symbol (.) and the case name. The _case.getdata_ task will be show as _getdata.fv3gfs\_global\_app_ in the job submission script.
+  
   It is also necessary to add a dependency to _case.chgres_ for _case.getdata_ as follows:
   
   ```
