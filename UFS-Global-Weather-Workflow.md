@@ -116,9 +116,9 @@ The workflow called _fv3gfs\_global_ is defined in _config\_workflow.xml_, which
 
   ```
   ...
-   <workflow_jobs case="fv3gfs_global">
+  <workflow_jobs case="fv3gfs_global">
     <!-- order matters, with no-batch jobs will be run in the order listed here -->
-    <job name="case.chgres.run">
+    <job name="case.chgres">
       <template>template.chgres.run</template>
       <prereq>$BUILD_COMPLETE</prereq>
       <runtime_parameters>
@@ -136,7 +136,7 @@ The workflow called _fv3gfs\_global_ is defined in _config\_workflow.xml_, which
       <template>template.case.test</template>
       <prereq>$BUILD_COMPLETE and $TEST</prereq>
     </job>
-    <job name="case.gfs_post.run">
+    <job name="case.gfs_post">
       <template>template.gfs_post.run</template>
       <dependency>case.run</dependency>
       <prereq>$BUILD_COMPLETE</prereq>
@@ -161,14 +161,14 @@ The workflow called _fv3gfs\_global_ is defined in _config\_workflow.xml_, which
   ...
   ```
 
-  It includes _case.chgres.run_, _case.run_, _case.test_, _case.gfs\_post.run_ and _case.st\_archive_ tasks. For each task, the **template** entry specifies a template script that executes the specific task and **dependency** and **prereq** entries are used to define dependencies and prerequisites among the individual tasks.
+  It includes _case.chgres_, _case.run_, _case.test_, _case.gfs\_post_ and _case.st\_archive_ tasks. For each task, the **template** entry specifies a template script that executes the specific task and **dependency** and **prereq** entries are used to define dependencies and prerequisites among the individual tasks.
   
   The following part shows how to add an example task (downloading input data for CHGRES) to the existing workflow. _Note that some HPC platforms do not support connecting to the Internet from compute nodes. To that end, the new task defined here will not currently work on Cheyenne. An update to CIME is required to force this particular task to run on the head node, which can connect to the Internet to retrieve the data.  Nonetheless, the example is still relevant for understanding how to add a workflow task._ 
   
-  Add following task just before _case.chgres.run_:
+  Add following task just before _case.chgres_:
   
   ```
-    <job name="case.getdata.run">
+    <job name="case.getdata">
       <template>template.getdata.run</template>
       <prereq>$BUILD_COMPLETE</prereq>
       <runtime_parameters>
@@ -179,14 +179,14 @@ The workflow called _fv3gfs\_global_ is defined in _config\_workflow.xml_, which
     </job>
   ```
   
-  In this case, new _case.getdata.run_ task will run on single core to download data. 
+  In this case, new _case.getdata_ task will run on single core to download data. 
   
-  It is also necessary to add a dependency to _case.chgres.run_ for _case.getdata.run_ as follows:
+  It is also necessary to add a dependency to _case.chgres_ for _case.getdata_ as follows:
   
   ```
     <job name="case.chgres.run">
       <template>template.chgres.run</template>
-      <dependency>case.getdata.run</dependency>
+      <dependency>case.getdata</dependency>
       <prereq>$BUILD_COMPLETE</prereq>
       <runtime_parameters>
         <task_count>36</task_count>
@@ -198,7 +198,7 @@ The workflow called _fv3gfs\_global_ is defined in _config\_workflow.xml_, which
   
 * Create the appropriate template script for the task
 
-  The _template.cgetdata.run_ script that is defined in the previous step downloads the most recent data from the [NOMADS](https://nomads.ncep.noaa.gov) data server using the `wget` command.
+  The _template.getdata.run_ script that is defined in the previous step downloads the most recent data from the [NOMADS](https://nomads.ncep.noaa.gov) data server using the `wget` command.
 
   ```
   #!/bin/bash
@@ -239,7 +239,7 @@ CASE INFO:
   thread count: 1
 
 BATCH INFO:
-  FOR JOB: case.getdata.run
+  FOR JOB: case.getdata
     ENV:
       module command is /glade/u/apps/ch/opt/lmod/7.5.3/lmod/lmod/libexec/lmod python purge 
       module command is /glade/u/apps/ch/opt/lmod/7.5.3/lmod/lmod/libexec/lmod python load ncarenv/1.2 intel/19.0.2 esmf_libs mkl mpt/2.19 netcdf-mpi/4.6.1 pnetcdf/1.11.0 ncarcompilers/0.5.0
@@ -263,9 +263,9 @@ BATCH INFO:
       Setting Environment OMP_NUM_THREADS=1
 
     SUBMIT CMD:
-      qsub -q share -l walltime=0:20:00 -A P93300606  .case.getdata.run
+      qsub -q share -l walltime=0:20:00 -A P93300606  .case.getdata
 
-  FOR JOB: case.chgres.run
+  FOR JOB: case.chgres
     ENV:
       module command is /glade/u/apps/ch/opt/lmod/7.5.3/lmod/lmod/libexec/lmod python purge 
       module command is /glade/u/apps/ch/opt/lmod/7.5.3/lmod/lmod/libexec/lmod python load ncarenv/1.2 intel/19.0.2 esmf_libs mkl mpt/2.19 netcdf-mpi/4.6.1 pnetcdf/1.11.0 ncarcompilers/0.5.0
@@ -288,7 +288,7 @@ BATCH INFO:
       Setting Environment OMP_NUM_THREADS=1
 
     SUBMIT CMD:
-      qsub -q regular -l walltime=0:20:00 -A P93300606  -W depend=afterok:0  .case.chgres.run
+      qsub -q regular -l walltime=0:20:00 -A P93300606  -W depend=afterok:0  .case.chgres
 
   FOR JOB: case.run
     ENV:
@@ -317,7 +317,7 @@ BATCH INFO:
     MPIRUN (job=case.run):
       mpiexec_mpt -p "%g:"  -np 150  omplace -tm open64  /glade/scratch/turuncu/fv3gfs_global_app/bld/cesm.exe   >> cesm.log.$LID 2>&1 
 
-  FOR JOB: case.gfs_post.run
+  FOR JOB: case.gfs_post
     ENV:
       module command is /glade/u/apps/ch/opt/lmod/7.5.3/lmod/lmod/libexec/lmod python purge 
       module command is /glade/u/apps/ch/opt/lmod/7.5.3/lmod/lmod/libexec/lmod python load ncarenv/1.2 intel/19.0.2 esmf_libs mkl mpt/2.19 netcdf-mpi/4.6.1 pnetcdf/1.11.0 ncarcompilers/0.5.0
@@ -341,7 +341,7 @@ BATCH INFO:
       Setting Environment OMP_NUM_THREADS=1
 
     SUBMIT CMD:
-      qsub -q share -l walltime=0:20:00 -A P93300606  -W depend=afterok:2  .case.gfs_post.run
+      qsub -q share -l walltime=0:20:00 -A P93300606  -W depend=afterok:2  .case.gfs_post
 
   FOR JOB: case.st_archive
     ENV:
@@ -379,21 +379,21 @@ The current implementation of the CIME workflow system allows you to define the 
 An example use of the **--job** parameter:
 
 ```
-$ ./case.submit --job case.chgres.run
+$ ./case.submit --job case.chgres
 ```
-In this case, the workflow will start from the `case.chgres.run` task and then complete all of the following tasks.
+In this case, the workflow will start from the `case.chgres` task and then complete all of the following tasks.
 
 
 ### How can I define an entirely new workflow?
 
 Defining a new workflow mainly includes similar steps to that of adding a new task to existing workflow. In this case, the whole workflow needs to be defined in the workflow XML file, considering all inter-dependencies of individual tasks. Each workflow must have a unique name.
 
-### How can I change wall clock time of specific task in the workflow?
+### How can I change wall clock time for specific task in the workflow?
 
 This can be done by using _xmlchange_ command as following 
 
 ```
-./xmlchange JOB_WALLCLOCK_TIME=00:10:00 --subgroup case.chgres.run
+./xmlchange JOB_WALLCLOCK_TIME=00:10:00 --subgroup case.chgres
 ```
 
 ### How can I change project account that will be used to submit jobs?
@@ -405,5 +405,5 @@ There are multiple ways to change project account that is used to submit job:
 * Use _xmlchange_ command to change project account. For example, following command can be used to change project account for **chgres** task (please replace PROJECT ID with an appropriate project number). 
 
   ```
-  ./xmlchange CHARGE_ACCOUNT=[PROJECT ID] --subgroup case.chgres.run
+  ./xmlchange CHARGE_ACCOUNT=[PROJECT ID] --subgroup case.chgres
   ```
