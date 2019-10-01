@@ -22,7 +22,10 @@ In this demonstration workflow, the user will take several steps to download the
     - *gfs.post:* The namelist files such as _postxconfig-NT.txt_, _params\_grib2\_tbl\_new_ and _itaga.*_ for post-processing is not handled by CIME yet.
 
 **Limited communication to user about workflow status**
-- When the user runs the workflow, three jobs are submitted to the batch queuing system: pre-process, forecast, post-process.  However, there is currently limited information provided to the user about the status of each job. A consistent mechanism is needed to communicate back to the user information about each job in the workflow.  
+- When the user runs the workflow, three jobs are submitted to the batch queuing system: pre-process, forecast, post-process.  However, there is currently limited information provided to the user about the status of each job. A consistent mechanism is needed to communicate back to the user information about each job in the workflow. 
+
+**Custom Python environment might cause error when running workflow**
+- Currently, custom Python installation that has no required modules (os, sys etc.) and Conda environment that loads the Cheyenne python/3 module lead an error in CIME side and it prevents to run the workflow.
 
 ## Supported Platforms
 
