@@ -106,7 +106,7 @@ $ ./case.submit
 
 ## FAQ
 
-### How does the CIME Case Control System (CCS) related to existing build systems?
+### How does the CIME Case Control System (CCS) relate to existing build systems?
 
 A complete modeling system such as the UFS has a lot of dependent software.  This includes at least the dependent libraries, tools used for pre-processing and post-processing, and the model code itself.  Most of the dependent libraries change infrequently and do not need to be re-built regularly and are typically installed in a single location available to all users.  The same is typically true of tools such as a pre-processor, which can be installed and maintained by a system administrator, and then re-used by all users on a platform.  The CIME CCS assumes that these kinds of dependent software are already installed on a system and have been built using their own native build systems.  CIME CCS will not be used to build these parts of the code.
 
