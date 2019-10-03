@@ -106,6 +106,16 @@ $ ./case.submit
 
 ## FAQ
 
+### How does the CIME Case Control System (CCS) related to existing build systems?
+
+A complete modeling system such as the UFS has a lot of dependent software.  This includes at least the dependent libraries, tools used for pre-processing and post-processing, and the model code itself.  Most of the dependent libraries change infrequently and do not need to be re-built regularly and are typically installed in a single location available to all users.  The same is typically true of tools such as a pre-processor, which can be installed and maintained by a system administrator, and then re-used by all users on a platform.  The CIME CCS assumes that these kinds of dependent software are already installed on a system and have been built using their own native build systems.  CIME CCS will not be used to build these parts of the code.
+
+For the model code itself, each component model may have its own build system using make, autoconf, cmake, etc.   That build system is linked to the CIME CCS with a file _buildlib_ which provides the inputs to the component's build system and invokes it.  In this way the CIME CCS controls when each component is built and links it into the final executable.
+
+### Do I always need to rebuild the code as part of the workflow, even if I am cycling the same executable?
+
+No, the CIME CCS will only rebuild code when it has changed.  Once an executable has been generated, it can be run in a cycled fashion without calling into the build.  Additionally, if there are code changes to the model, only those files that are changed are re-built if the build command is invoked.
+
 ### How can I add a new task to existing workflow?
 
 The workflow called _fv3gfs\_global_ is defined in _config\_workflow.xml_, which is under the cime/config/cesm/machines directory. To add new task to the existing workflow, you need to follow these steps:
