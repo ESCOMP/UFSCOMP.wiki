@@ -114,7 +114,7 @@ For the model code itself, each component model may have its own build system us
 
 ### Do I always need to rebuild the code as part of the workflow, even if I am cycling the same executable?
 
-No, the CIME CCS will only rebuild code when it has changed.  Once an executable has been generated, it can be run in a cycled fashion without calling into the build.  Additionally, if there are code changes to the model, only those files that are changed are re-built if the build command is invoked.
+The CIME CCS will only rebuild code when it has changed, assuming that the underlying model components' build systems support this (i.e., if they are using a tool like make, which is aware of dependencies between source files).  Once an executable has been generated, it can be run in a cycled fashion without rebuilding.  
 
 ### How can I add a new task to existing workflow?
 
