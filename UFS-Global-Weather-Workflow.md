@@ -110,7 +110,7 @@ $ ./case.submit
 
 A complete modeling system such as the UFS has a lot of dependent software.  This includes at least the dependent libraries, tools used for pre-processing and post-processing, and the model code itself.  Most of the dependent libraries change infrequently and do not need to be re-built regularly and are typically installed in a single location available to all users.  The same is typically true of tools such as a pre-processor, which can be installed and maintained by a system administrator, and then re-used by all users on a platform.  The CIME CCS assumes that these kinds of dependent software are already installed on a system and have been built using their own native build systems.  CIME CCS will not be used to build these parts of the code.
 
-For the model code itself, each component model may have its own build system using make, autoconf, cmake, etc.   That build system is linked to the CIME CCS with a file _buildlib_ which provides the inputs to the component's build system and invokes it.  In this way the CIME CCS controls when each component is built and links it into the final executable.
+For the model code itself, each component model may have its own build system using make, autoconf, cmake, etc.   That build system is linked to the CIME CCS with a file _buildlib_ which provides the inputs to the component's build system and invokes it.  In this way the CIME CCS controls when each model component is built and links it into the final executable.
 
 ### Do I always need to rebuild the code as part of the workflow, even if I am cycling the same executable?
 
