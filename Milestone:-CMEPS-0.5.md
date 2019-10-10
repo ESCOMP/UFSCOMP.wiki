@@ -143,7 +143,7 @@ To clone UFSCOMP umbrella repository and checkout its components,
 $ git clone https://github.com/ESCOMP/UFSCOMP.git
 $ cd UFSCOMP
 # To checkout the tag for this milestone:
-$ git checkout cmeps_v0.5
+$ git checkout cmeps_v0.5.1
 
 # Check out all model components and CIME
 # Note that there is no need to use separate Externals.cfg file for Stampede2 and Theia anymore
@@ -199,6 +199,7 @@ $ ./xmlchange STOP_N=1
 
 # Build case
 $ ./case.build # on Cheyenne $ qcmd -- ./case.build
+
 ```
 
 | Screenshot for successful build | 
@@ -382,9 +383,9 @@ Cheyenne:
 <env name="UGCSADDONPATH">/glade/work/turuncu/FV3GFS/addon</env>
 
 Stampede2:
-<env name="UGCSINPUTPATH">/work/06242/tg855414/stampede2/FV3GFS/benchmark-inputs/2012010100/gfs/fcst</env>
-<env name="UGCSFIXEDFILEPATH">/work/06242/tg855414/stampede2/FV3GFS/fix_am</env>
-<env name="UGCSADDONPATH">/work/06242/tg855414/stampede2/FV3GFS/addon</env>
+<env name="UGCSINPUTPATH">/scratch/01118/tg803972/FV3GFS/benchmark-inputs/2012010100/gfs/fcst</env>
+<env name="UGCSFIXEDFILEPATH">/scratch/01118/tg803972/FV3GFS/fix_am</env>
+<env name="UGCSADDONPATH">/scratch/01118/tg803972/FV3GFS/addon</env>
 
 Theia:
 <env name="UGCSINPUTPATH">/scratch4/NCEPDEV/nems/noscrub/Rocky.Dunlap/INPUTDATA/benchmark-inputs/2012010100/gfs/fcst</env>
