@@ -15,10 +15,10 @@ Changes relative to [CMEPS 0.3](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone
 
 This milestone uses the same versions of model components as CMEPS 0.3, but has an updated mediator code. The specified tags for the components are as follows: 
 
-   * **UFSCOMP**: cmeps\_v0.5
+   * **UFSCOMP**: cmeps\_v0.5.1
    
      * **CMEPS**: cmeps\_v0.4.2 (new version of mediator but to create numerically stable modeling system and to be consistent with 0.3 release, _flux\_convergence=0_ and _flux\_max\_iteration=2_ are used)
-     * **CIME**: cmeps_v0.4.3
+     * **CIME**: cmeps_v0.4.4 (updated to fix Stampede2 file permission issue)
      * **FV3GFS CIME interface**: cmeps\_v0.4.3 (h2o_phys is set as .false. to be consistent with 0.3 release)
      * **FV3GFS**: cmeps\_v0.3
      * **MOM CIME interface**: cmeps_v0.4
