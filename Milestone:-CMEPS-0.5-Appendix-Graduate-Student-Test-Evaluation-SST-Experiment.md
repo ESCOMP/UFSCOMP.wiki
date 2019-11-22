@@ -72,6 +72,7 @@ module load nco/4.7.9
 module load ncview/2.1.7
 # On Stampede2:
 module load nco/4.6.9
+module load netcdf
 module load hdf5 udunits ncview/2.1.7
 # On Theia:
 module load intel
