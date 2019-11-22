@@ -100,9 +100,15 @@ Edit the _mom\_cap\_methods.F90_ file under _SourceMods/src.mom_ directory and m
 
 ```   
 
-**4.** Change model parameters to make 1-hour cold start run. Don't forget to change the ice initial condition file.
+**4.** Change model parameters to make 1-hour cold start run. Don't forget to change the ice initial condition file. The model also needs to be build again to create executable.
 
-**5.** After successful cold start run, run model for 5-days with warm start. Please also note that you need to increase job wall clock time (_JOB\_WALLCLOCK\_TIME_ and _USER\_REQUESTED\_WALLTIME_) for longer run.
+**5.** After successful cold start run, run model for 5-days with warm start. Please also note that you need to increase job wall clock time (_JOB\_WALLCLOCK\_TIME_ and _USER\_REQUESTED\_WALLTIME_) for longer run. For example,
+
+```
+$ ./xmlchange JOB_WALLCLOCK_TIME=06:00:00
+$ ./xmlchange USER_REQUESTED_WALLTIME=06:00:00
+
+```
 
 ### Looking at Outputs
 
