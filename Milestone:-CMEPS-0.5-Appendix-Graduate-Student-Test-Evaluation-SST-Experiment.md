@@ -107,7 +107,6 @@ Edit the _mom\_cap\_methods.F90_ file under _SourceMods/src.mom_ directory and m
 ```
 $ ./xmlchange JOB_WALLCLOCK_TIME=06:00:00
 $ ./xmlchange USER_REQUESTED_WALLTIME=06:00:00
-
 ```
 
 ### Looking at Outputs
