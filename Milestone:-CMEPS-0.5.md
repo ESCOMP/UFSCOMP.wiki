@@ -181,6 +181,17 @@ To setup case, change its configuration (e.g. start time, wall clock limit for s
 $ cd ufs.s2s.c384_t025  # this is your "case root" directory selected above, and can be whatever name you choose
 $ ./case.setup
 
+# To check that the files will be copied to RUN directory successfully or not
+$ ./preview_namelists  
+
+# To check the RUN directory
+# Query RUN dırectory
+$ ./xmlquery -p RUNDIR
+# List the files, RUN_DIR needs to be replaced with the directory name retrieved by previous command
+$ ls [RUN_DIR]
+# The previous two commands can be combined together with following one 
+$ ls `./xmlquery -p RUNDIR | awk '{print $2}'`
+
 # Set start time
 $ ./xmlchange RUN_REFDATE=2012-01-01
 $ ./xmlchange RUN_STARTDATE=2012-01-01
