@@ -40,65 +40,12 @@ $ cp ../../../components/mom/./MOM6/config_src/nuopc_driver/mom_cap_methods.F90 
 
 **3.** Next the SST will be modified in the MOM6 cap. [Documentation for the MOM6 cap](https://ncar.github.io/MOM6/APIs/nuopc_cap.html) shows the complete list of export fields from that component, including SST. To expedite the modification, the specific changes that need to be made are outlined below.
  
-Edit the _mom\_cap\_methods.F90_ file under _SourceMods/src.mom_ directory and modify the SST variable as shown. The lines with + show added code and the lines with ! show modified code.
+Edit the _mom\_cap\_methods.F90_ file under _SourceMods/src.mom_ directory and modify the SST variable as shown. The green lines with + show added and the red lines with - show removed code.
 
    
-**diff command output:**
-   
-```diff
-*** ../../../components/mom/./MOM6/config_src/nuopc_driver/mom_cap_methods.F90	2019-06-26 10:38:40.000000000 -0500
---- SourceMods/src.mom/mom_cap_methods.F90	2019-06-26 15:24:45.000000000 -0500
-***************
-*** 374,379 ****
---- 374,380 ----
-      real                            :: inv_dt_int  !< The inverse of coupling time interval in s-1.
-      type(ESMF_StateItem_Flag)       :: itemFlag
-      real(ESMF_KIND_R8), allocatable :: omask(:,:)
-+     real(ESMF_KIND_R8), allocatable :: sst_mod(:,:)
-      real(ESMF_KIND_R8), allocatable :: melt_potential(:,:)
-      real(ESMF_KIND_R8), allocatable :: ocz(:,:), ocm(:,:)
-      real(ESMF_KIND_R8), allocatable :: ocz_rot(:,:), ocm_rot(:,:)
-***************
-*** 435,447 ****
-      ! -------
-      ! Sea surface temperature
-      ! -------
-      call State_SetExport(exportState, 'sea_surface_temperature', &
-!          isc, iec, jsc, jec, ocean_public%t_surf, ocean_grid, rc=rc)
-      if (ESMF_LogFoundError(rcToCheck=rc, msg=ESMF_LOGERR_PASSTHRU, &
-           line=__LINE__, &
-           file=__FILE__)) &
-           return  ! bail out
-  
-      ! -------
-      ! Sea surface salinity
-      ! -------
---- 436,458 ----
-      ! -------
-      ! Sea surface temperature
-      ! -------
-+ 
-+     allocate(sst_mod(isc:iec, jsc:jec))
-+     do j = jsc, jec
-+        do i = isc, iec
-+           sst_mod(i,j) = ocean_public%t_surf(i,j)+2.0_ESMF_KIND_R8
-+        end do
-+     end do
-+ 
-      call State_SetExport(exportState, 'sea_surface_temperature', &
-!          isc, iec, jsc, jec, sst_mod, ocean_grid, rc=rc)
-      if (ESMF_LogFoundError(rcToCheck=rc, msg=ESMF_LOGERR_PASSTHRU, &
-           line=__LINE__, &
-           file=__FILE__)) &
-           return  ! bail out
-  
-+     deallocate(sst_mod)
-+ 
-      ! -------
-      ! Sea surface salinity
-      ! -------
-
-```   
+| Screenshot for difference between original source file and the modified one | 
+|:-:|
+| <img src="images/cmeps_v0.5/sst_diff.png"> |  
 
 **4.** Change model parameters to make 1-hour cold start run. Don't forget to change the ice initial condition file. The model also needs to be build again to create executable.
 
