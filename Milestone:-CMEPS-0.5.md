@@ -181,7 +181,9 @@ To setup case, change its configuration (e.g. start time, wall clock limit for s
 $ cd ufs.s2s.c384_t025  # this is your "case root" directory selected above, and can be whatever name you choose
 $ ./case.setup
 
-# To check that the files will be copied to RUN directory successfully or not
+# To check the files will be copied to RUN directory successfully or not
+# If the command returns error, there is a possibility to have something wrong with the previous commands 
+# or there could be a simple permission issue related with the input folders
 $ ./preview_namelists  
 
 # To check the RUN directory
