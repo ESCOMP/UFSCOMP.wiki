@@ -181,18 +181,22 @@ To setup case, change its configuration (e.g. start time, wall clock limit for s
 $ cd ufs.s2s.c384_t025  # this is your "case root" directory selected above, and can be whatever name you choose
 $ ./case.setup
 
-# To check the files will be copied to RUN directory successfully or not
-# If the command returns error, there is a possibility to have something wrong with the previous commands 
-# or there could be a simple permission issue related with the input folders
-$ ./preview_namelists  
+# At this point you can check that files have been copied to the RUN directory successfully, 
+# in two different ways.
+# The first is by looking at namelists.
+$ ./preview_namelists 
+# You should see a log of successful file transfers.
 
-# To check the RUN directory
-# Query RUN dırectory
+# The second is by querying the run directory. The following command lists the namelist options that match the RUNDIR,
+# and retrieves a specific directory name associated with RUNDIR.
 $ ./xmlquery -p RUNDIR
-# List the files, RUN_DIR needs to be replaced with the directory name retrieved by previous command
+# Now you can list the files. The RUN_DIR needs to be replaced with the directory name retrieved using the previous command.
 $ ls [RUN_DIR]
 # The previous two commands can be combined together with following one 
 $ ls `./xmlquery -p RUNDIR | awk '{print $2}'`
+
+# If the previous command returns an error, or preview_namelists does not appear successful, 
+there could be a permission issue related with the input folders. Contact ufsfocusgroupcontact@gmail.com.
 
 # Set start time
 $ ./xmlchange RUN_REFDATE=2012-01-01
@@ -204,7 +208,8 @@ $ ./xmlchange USER_REQUESTED_WALLTIME=00:30:00 # to be consistent with JOB_WALLC
 $ ./xmlchange DOUT_S=FALSE
 
 # Submit a 1-hour cold start run to generate mediator restart
-$ ./xmlchange STOP_OPTION=nhours
+$ ./xmlchange ST
+OP_OPTION=nhours
 $ ./xmlchange STOP_N=1
 
 # To use correct initial condition for CICE, edit user_nl_cice and add following line
