@@ -1,5 +1,7 @@
 ## Test I: Modifying SST provided by the ocean component
 
+This test has closed! For information about how to join Graduate Student Tests that are currently open, please see [the GST page on the UFS Portal](https://ufscommunity.org/science/gst/).
+
 ### Test Description
 
 This test assesses how easy it is to access, run, and modify source code to perform a sensitivity experiment with a coupled atmosphere-ocean-ice model. It is an example of a code evaluation following the "[graduate student test](https://ufscommunity.org/#/science/gst)" protocol developed for the [Unified Forecast System (UFS)](https://ufscommunity.org/index.html). 
