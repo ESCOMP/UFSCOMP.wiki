@@ -1,6 +1,6 @@
 ## Test I: Modifying SST provided by the ocean component
 
-This test has closed! For information about how to join Graduate Student Tests that are currently open, please see [the GST page on the UFS Portal](https://ufscommunity.org/science/gst/).
+**This test has closed! For information about how to join Graduate Student Tests that are currently open, please see [the GST page on the UFS Portal](https://ufscommunity.org/science/gst/).**
 
 ### Test Description
 
